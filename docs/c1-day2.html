@@ -7,25 +7,50 @@
 <header class="top"><button class="menu" aria-label="메뉴" onclick="document.body.classList.toggle('nav-open')">☰</button>
 <a class="brand" href="index.html">국립환경과학원 연구자 대상 AI 전문교육</a><span class="upd">갱신 2026-12-13</span></header>
 <nav class="side"><a class="home" href="index.html">처음 화면</a>
-<div class="grp">수업 진행 — 그날 켜 두기</div>
+<details class="ng" data-g="class" open><summary class="grp">수업 진행 — 그날 켜 두기</summary>
 <a class="" href="class-c1-day1.html">12-14(월) 과정 1 · 1일차</a>
 <a class="" href="class-c1-day2.html">12-15(화) 과정 1 · 2일차</a>
 <a class="" href="class-c2-day1.html">12-16(수) 과정 2 · 1일차</a>
 <a class="" href="class-c2-day2.html">12-17(목) 과정 2 · 2일차</a>
-<div class="grp">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</div>
+</details>
+<details class="ng" data-g="c1" open><summary class="grp">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</summary>
 <a class="" href="c1-map.html">개념 지도 (먼저 보기)</a>
 <a class="" href="c1-labs.html">실습 안내서 (따라 하기)</a>
 <a class="" href="c1-day1.html">1일차 · 모듈 1~4</a>
 <a class="on" href="c1-day2.html">2일차 · 모듈 5~8</a>
 <a class="" href="c1-worksheet.html">워크시트 (입력·저장)</a>
-<div class="grp">과정 2 · 폐쇄망 LLM 구축·활용 (12-16~17)</div>
+</details>
+<details class="ng" data-g="c2" open><summary class="grp">과정 2 · 폐쇄망 LLM 구축·활용 (12-16~17)</summary>
 <a class="" href="c2-map.html">개념 지도 (먼저 보기)</a>
 <a class="" href="c2-labs.html">실습 안내서 (따라 하기)</a>
 <a class="" href="c2-day1.html">1일차 · 모듈 1~4</a>
 <a class="" href="c2-day2.html">2일차 · 모듈 5~8</a>
 <a class="" href="c2-worksheet.html">워크시트 (입력·저장)</a>
-<div class="grp">참고</div>
-<a class="" href="sources.html">출처 목록</a></nav>
+</details>
+<details class="ng" data-g="ref" open><summary class="grp">참고</summary>
+<a class="" href="sources.html">출처 목록</a>
+</details>
+<style>
+.ng>summary.grp{cursor:pointer;list-style:none;border:0;background:none;padding:0;border-radius:0}.ng>summary.grp::-webkit-details-marker{display:none}
+.ng>summary.grp::before{content:"▾ ";font-size:11px}.ng:not([open])>summary.grp::before{content:"▸ "}
+.ng:not([open])>summary.grp::after{content:" — 펼치기";font-weight:400}
+.today{margin:10px 0 4px;border:1px solid var(--acc);border-radius:8px;padding:4px 4px 6px;background:var(--bg)}
+.today .grp{color:var(--acc)!important;margin-top:6px!important}
+.today a.now{font-weight:700}
+</style><script>(function(){
+var nav=document.currentScript.parentNode, D={"2026-12-14": ["c1", 1, "12-14(월) 과정 1 · 1일차"], "2026-12-15": ["c1", 2, "12-15(화) 과정 1 · 2일차"], "2026-12-16": ["c2", 1, "12-16(수) 과정 2 · 1일차"], "2026-12-17": ["c2", 2, "12-17(목) 과정 2 · 2일차"]};
+var q=(location.search.match(/[?&]day=(\d{4}-\d{2}-\d{2})/)||[])[1];
+var n=new Date(), t=q||(n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2));
+var d=D[t]; if(!d) return;
+var c=d[0], k=d[1], cur=location.pathname.split('/').pop()||'index.html', inst=/^instructor-/.test(cur);
+var L=[[(inst?'instructor-':'')+'class-'+c+'-day'+k+'.html','수업 진행 — 켜 두기','now'],[c+'-day'+k+'.html',k+'일차 안내 (모듈 · 명령)'],[c+'-map.html','개념 지도'],
+ [(inst?'instructor-':'')+c+'-labs.html','실습 안내서'],[c+'-worksheet.html','워크시트 (입력 · 저장)'],['slides-'+c+'-day'+k+'.html','발표 화면']];
+var box=document.createElement('div');box.className='today';
+box.innerHTML='<div class="grp">오늘 · '+d[2]+'</div>'+L.map(function(x){return '<a class="'+(x[2]||'')+(x[0]===cur?' on':'')+'" href="'+x[0]+'">'+x[1]+'</a>'}).join('');
+var home=nav.querySelector('a.home'); home?home.parentNode.insertBefore(box,home.nextSibling):nav.insertBefore(box,nav.firstChild);
+[].forEach.call(nav.querySelectorAll('details.ng'),function(g){var key=g.getAttribute('data-g');
+ if((key==='class'||((key==='c1'||key==='c2')&&key!==c))&&!g.querySelector('a.on')) g.open=false});
+})();</script></nav>
 <main><div class="crumb">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</div><article><h1 id="과정-1-2일차-설정을-바꿔-보고-우리-과제로-고른다">과정 1 · 2일차 — 「설정을 바꿔 보고, 우리 과제로 고른다」</h1><details class="toc" open><summary>이 페이지</summary><ol><li><a href="#오늘-시간표-12-15화">오늘 시간표 — 12-15(화)</a></li><li><a href="#모듈-5-질문-형식생성-설정-2h-이론-30-실습-70">모듈 5. 질문 형식·생성 설정 (2H · 이론 30 / 실습 70)</a></li><li><a href="#모듈-6-최신-모델-비교-실습-3h-이론-20-실습-80">모듈 6. 최신 모델 비교 실습 (3H · 이론 20 / 실습 80)</a></li><li><a href="#모듈-7-임베딩-모델-기초비교-2h-이론-30-실습-70">모듈 7. 임베딩 모델 기초·비교 (2H · 이론 30 / 실습 70)</a></li><li><a href="#모듈-8-연구-업무-적용-정리qa-1h-이론-50-실습-50">모듈 8. 연구 업무 적용 정리·Q&amp;A (1H · 이론 50 / 실습 50)</a></li><li><a href="#참고문헌출처">참고문헌·출처</a></li></ol></details>
 <h2 id="오늘-시간표-12-15화">오늘 시간표 — 12-15(화)</h2>
 <p>09:00~17:50 · 점심 12:00~13:00 · 교시 = 50분 수업 + 10분 쉬기 · 수업 진행 웹가이드 맨 위 띠와 같습니다</p>
