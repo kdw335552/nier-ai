@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과정 2 워크시트 — 폐쇄망 LLM 구축·활용 · 국립환경과학원 연구자 대상 AI 전문교육</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><button class="menu" aria-label="메뉴" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<a class="brand" href="index.html">국립환경과학원 연구자 대상 AI 전문교육</a><span class="upd">갱신 2026-12-13</span></header>
+<nav class="side"><a class="home" href="index.html">처음 화면</a>
+<div class="grp">수업 진행 — 그날 켜 두기</div>
+<a class="" href="class-c1-day1.html">12-14(월) 과정 1 · 1일차</a>
+<a class="" href="class-c1-day2.html">12-15(화) 과정 1 · 2일차</a>
+<a class="" href="class-c2-day1.html">12-16(수) 과정 2 · 1일차</a>
+<a class="" href="class-c2-day2.html">12-17(목) 과정 2 · 2일차</a>
+<div class="grp">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</div>
+<a class="" href="c1-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c1-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c1-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c1-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c1-worksheet.html">워크시트 (입력·저장)</a>
+<div class="grp">과정 2 · 폐쇄망 LLM 구축·활용 (12-16~17)</div>
+<a class="" href="c2-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c2-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c2-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c2-day2.html">2일차 · 모듈 5~8</a>
+<a class="on" href="c2-worksheet.html">워크시트 (입력·저장)</a>
+<div class="grp">참고</div>
+<a class="" href="sources.html">출처 목록</a></nav>
+<main><div class="crumb">과정 2 · 폐쇄망 LLM 구축·활용 (12-16~17)</div><article><h1 id="과정-2-워크시트-폐쇄망-llm-구축활용">과정 2 워크시트 — 폐쇄망 LLM 구축·활용</h1><details class="toc" open><summary>이 페이지</summary><ol><li><a href="#1일차-인터넷-없이-서버를-세운다">1일차 — 인터넷 없이 서버를 세운다</a></li><li><a href="#2일차-연구-문서에-붙여-쓴다">2일차 — 연구 문서에 붙여 쓴다</a></li></ol></details><div class="ws-tools" role="toolbar" aria-label="워크시트 도구">
+<span class="ws-state" aria-live="polite">입력하면 이 브라우저에 자동 저장됩니다</span>
+<button type="button" data-act="print">인쇄 · PDF 저장</button>
+<button type="button" data-act="md">문서(.md) 저장</button>
+<button type="button" data-act="doc">Word(.doc) 저장</button>
+<button type="button" data-act="json">백업 저장</button>
+<label class="btn">백업 불러오기<input type="file" accept=".json,application/json" data-act="load" hidden></label>
+<button type="button" data-act="clear" class="danger">모두 지우기</button>
+</div>
+<blockquote>
+<p>내 번호(sNN): <input type="text" class="wi" data-k="k1" style="width:8ch" aria-label="빈칸">  공용 GPU 서버: gpu__  이름: <input type="text" class="wi" data-k="k2" style="width:14ch" aria-label="빈칸"><br />
+내 실습 서버에서 실행하고 이 종이를 채웁니다. 화면 값을 그대로 옮깁니다.<br />
+<strong>연구 문서 도우미 진행판</strong>: 1일차 = 인터넷 없는 서버에 세우기 · 2일차 = 일괄 요약 + 근거 답변 + 평가로 완성  </p>
+</blockquote>
+<hr />
+<h2 id="1일차-인터넷-없이-서버를-세운다">1일차 — 인터넷 없이 서버를 세운다</h2>
+<h3 id="모듈-1-반입-대상-목록-results반입대상_목록md">모듈 1. 반입 대상 목록 (<code>results/반입대상_목록.md</code>)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>이름</th>
+<th>형식 · 정밀도</th>
+<th>크기(GB)</th>
+<th>라이선스</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>생성 모델</td>
+<td class="in"><textarea data-k="k3" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k4" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k5" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k6" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>임베딩 모델</td>
+<td class="in"><textarea data-k="k7" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k8" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k9" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k10" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>추가 후보(바꿔 보기)</td>
+<td class="in"><textarea data-k="k11" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k12" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k13" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k14" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+</tbody>
+</table></div>
+<p>모델 합계 <input type="text" class="wi" data-k="k15" style="width:8ch" aria-label="빈칸"> GB · 추가 후보를 넣으면 <input type="text" class="wi" data-k="k16" style="width:8ch" aria-label="빈칸"> GB</p>
+<p><strong>1-3. 망분리 완화와 이 과정</strong> (생각만, 판정은 기관이 함)
+- 우리 부서 자료 중 공개(O)일 것 같은 것: <input type="text" class="wi" data-k="k17" style="width:16ch" aria-label="빈칸"> · 민감(S)일 것 같은 것: <input type="text" class="wi" data-k="k18" style="width:16ch" aria-label="빈칸">
+- 담당 부서에 물을 질문: <input type="text" class="wi" data-k="k19" style="width:42ch" aria-label="빈칸"></p>
+<p>우리 기관 반입 절차 (아는 만큼)
+| 단계 | 우리 기관에서는 |
+|---|---|
+| 반입 매체 · 망연계 장치 | |
+| 승인자 | |
+| 악성코드 검사 | |
+| 반입 뒤 검증 담당 | |</p>
+<h3 id="모듈-2-번들-살펴보기해시-검증">모듈 2. 번들 살펴보기·해시 검증</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>폴더</th>
+<th>파일 수</th>
+<th>크기(MB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>models</td>
+<td class="in"><textarea data-k="k20" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k21" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>wheels</td>
+<td class="in"><textarea data-k="k22" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k23" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>docs</td>
+<td class="in"><textarea data-k="k24" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k25" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+</tbody>
+</table></div>
+<p>chromadb·pypdf 를 설치하려고 따라온 휠: <input type="text" class="wi" data-k="k26" style="width:8ch" aria-label="빈칸"> 개</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>번들</th>
+<th>전체 파일</th>
+<th>일치</th>
+<th>문제 파일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정상 번들</td>
+<td class="in"><textarea data-k="k27" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k28" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k29" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>변조 번들</td>
+<td class="in"><textarea data-k="k30" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k31" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k32" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+</tbody>
+</table></div>
+<p>바뀐 파일에서 무엇이 바뀌었나: <input type="text" class="wi" data-k="k33" style="width:23ch" aria-label="빈칸"> → <input type="text" class="wi" data-k="k34" style="width:23ch" aria-label="빈칸">
+이 파일이 RAG에 들어갔다면 생길 일: <input type="text" class="wi" data-k="k35" style="width:42ch" aria-label="빈칸"></p>
+<h3 id="모듈-3-오프라인-설치-results설치_점검csv">모듈 3. 오프라인 설치 (<code>results/설치_점검.csv</code>)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>항목</th>
+<th>결과</th>
+<th>걸린 시간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>망 확인</td>
+<td>외부 세 곳</td>
+<td><input type="checkbox" class="wc" data-k="k36" aria-label="고르기"> 막힘 <input type="checkbox" class="wc" data-k="k37" aria-label="고르기"> 연결됨</td>
+<td class="in"><textarea data-k="k38" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>오프라인 설치</td>
+<td>가상환경 만들기</td>
+<td class="in"><textarea data-k="k39" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k40" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>오프라인 설치</td>
+<td>패키지 설치(--no-index)</td>
+<td class="in"><textarea data-k="k41" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k42" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>오프라인 설치</td>
+<td>내 서버 Ollama 켜기(11500)</td>
+<td class="in"><textarea data-k="k43" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k44" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>오프라인 설치</td>
+<td>작은 모델 등록(nier-mini)</td>
+<td class="in"><textarea data-k="k45" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k46" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>설치 확인</td>
+<td>chromadb·pypdf</td>
+<td class="in"><textarea data-k="k47" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k48" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>3-C. 내 모델과 공용 모델 견주기</strong> — 질문 「폐쇄망이 무엇인지 한 문장으로」
+| 모델 | 어디서 | 걸린 초 | 초당 토큰 | 답이 맞고 자연스러운가 |
+|---|---|---|---|---|
+| nier-mini (1.5B, 내가 등록) | 내 서버 CPU | | | |
+| nier-llm (4B, 강사가 등록) | 공용 GPU | | | |</p>
+<p>강사 화면의 등록 명령과 내 화면의 <code>$</code> 줄에서 다른 곳: <input type="text" class="wi" data-k="k49" style="width:24ch" aria-label="빈칸"></p>
+<p>강사 시연에서 빠진 휠 이름: <input type="text" class="wi" data-k="k50" style="width:10ch" aria-label="빈칸"> — 폐쇄망에서 이 오류가 나면 할 일: <input type="text" class="wi" data-k="k51" style="width:24ch" aria-label="빈칸"></p>
+<h3 id="모듈-4-api-호출동시-요청">모듈 4. API 호출·동시 요청</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>방식</th>
+<th>걸린 초</th>
+<th>답이 사실과 맞는가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① /api/chat</td>
+<td class="in"><textarea data-k="k52" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k53" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>② /v1/chat/completions</td>
+<td class="in"><textarea data-k="k54" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k55" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>4-B. 반 전체가 동시에 부르면</strong> (<code>40_api_call.py</code> ① /api/chat 걸린 초)
+| 언제 | 걸린 초 |
+|---|---|
+| 혼자 실행했을 때 | |
+| 반 전체가 「하나, 둘, 셋」에 동시에 | |</p>
+<p>강사 화면(<code>41_load_test --levels 1,4,8,16</code>)
+| 동시 요청 | 요청당 평균 초 | 전체 초당 토큰 |
+|---|---|---|
+| 1 | | |
+| 4 | | |
+| 8 | | |
+| 16 | | |</p>
+<p>한 줄 정리: 동시에 부르면 한 사람 몫은 <input type="text" class="wi" data-k="k56" style="width:8ch" aria-label="빈칸">, 서버 전체 처리량은 <input type="text" class="wi" data-k="k57" style="width:8ch" aria-label="빈칸"> → 기관에서 정할 것: <input type="text" class="wi" data-k="k58" style="width:16ch" aria-label="빈칸"></p>
+<p>폐쇄망 반입 체크리스트 자동 확인 <input type="text" class="wi" data-k="k59" style="width:8ch" aria-label="빈칸"> /6 · 우리 기관이 채울 빈칸 중 가장 어려운 것: <input type="text" class="wi" data-k="k60" style="width:16ch" aria-label="빈칸"></p>
+<hr />
+<h2 id="2일차-연구-문서에-붙여-쓴다">2일차 — 연구 문서에 붙여 쓴다</h2>
+<h3 id="모듈-5-일괄-요약-results일괄요약csv">모듈 5. 일괄 요약 (<code>results/일괄요약.csv</code>)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>문서</th>
+<th>JSON 정상</th>
+<th>분야(모델)</th>
+<th>분야가 맞나</th>
+<th>핵심수치 원문 대조</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>r01</td>
+<td class="in"><textarea data-k="k61" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k62" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k63" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k64" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>r02</td>
+<td class="in"><textarea data-k="k65" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k66" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k67" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k68" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>r03</td>
+<td class="in"><textarea data-k="k69" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k70" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k71" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k72" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>r04</td>
+<td class="in"><textarea data-k="k73" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k74" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k75" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k76" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>r05</td>
+<td class="in"><textarea data-k="k77" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k78" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k79" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k80" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>r06</td>
+<td class="in"><textarea data-k="k81" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k82" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k83" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k84" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>r07~r11 (선택)</td>
+<td class="in"><textarea data-k="k85" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k86" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k87" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k88" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+</tbody>
+</table></div>
+<p>칸을 정하지 않았을 때(--no-schema) 달라진 점: <input type="text" class="wi" data-k="k89" style="width:29ch" aria-label="빈칸"></p>
+<p>내 업무 과제 한 줄(과정 1 8-B): <input type="text" class="wi" data-k="k90" style="width:41ch" aria-label="빈칸">
+그 문서에서 뽑고 싶은 칸 네 개: ① <input type="text" class="wi" data-k="k91" style="width:10ch" aria-label="빈칸"> ② <input type="text" class="wi" data-k="k92" style="width:10ch" aria-label="빈칸"> ③ <input type="text" class="wi" data-k="k93" style="width:10ch" aria-label="빈칸"> ④ <input type="text" class="wi" data-k="k94" style="width:10ch" aria-label="빈칸"></p>
+<p><strong>5-3. 사람이 원문과 대조한 칸</strong> — 일괄 요약표에서 직접 원문을 열어 확인한 칸에 ✓
+| 문서 | 숫자 | 분류 | 고유명사·단위 | 틀린 곳 |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |</p>
+<h3 id="모듈-6-벡터db">모듈 6. 벡터DB</h3>
+<p>문서 <input type="text" class="wi" data-k="k95" style="width:8ch" aria-label="빈칸"> 건 (그중 PDF <input type="text" class="wi" data-k="k96" style="width:8ch" aria-label="빈칸"> 건)</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>조각 크기</th>
+<th>조각 수</th>
+<th>걸린 초</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>300자</td>
+<td class="in"><textarea data-k="k97" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k98" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>800자</td>
+<td class="in"><textarea data-k="k99" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k100" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>PDF 글자 꺼내기 (62_pdf_view)</strong> — 표 3이 어떻게 보였나: <input type="checkbox" class="wc" data-k="k101" aria-label="고르기"> 표 모양 그대로 <input type="checkbox" class="wc" data-k="k102" aria-label="고르기"> 한 칸씩 줄바꿈된 글
+이 모양으로 조각나면 생길 문제: <input type="text" class="wi" data-k="k103" style="width:40ch" aria-label="빈칸"></p>
+<p><strong>검색과 꼬리표 거르기</strong>
+| 질문 | 거르기 | 1위 문서(거리) | 2위 문서 | 3위 문서 |
+|---|---|---|---|---|
+| 녹조 경보는 언제 처음 발령됐나요? | 없음 | | | |
+| 2024년 PM2.5 연평균 농도는? | 없음 | | | |
+| 2024년 PM2.5 연평균 농도는? | year=2024 | | | |
+| (직접) | | | | |</p>
+<h3 id="모듈-7-rag">모듈 7. RAG</h3>
+<p><strong>7-A. 직접 만든 질문</strong>
+| 질문 | 자료에 있나 | 답 요약 | 출처 표시 | 맞았나 |
+|---|---|---|---|---|
+| | <input type="checkbox" class="wc" data-k="k104" aria-label="고르기"> 있음 <input type="checkbox" class="wc" data-k="k105" aria-label="고르기"> 없음 | | | |
+| | <input type="checkbox" class="wc" data-k="k106" aria-label="고르기"> 있음 <input type="checkbox" class="wc" data-k="k107" aria-label="고르기"> 없음 | | | |
+| | <input type="checkbox" class="wc" data-k="k108" aria-label="고르기"> 있음 <input type="checkbox" class="wc" data-k="k109" aria-label="고르기"> 없음 | | | |</p>
+<p>「모름」 규칙을 뺐을 때 달라진 점: <input type="text" class="wi" data-k="k110" style="width:33ch" aria-label="빈칸"></p>
+<p><strong>7-B. 설정 비교 — 우리 조: <input type="text" class="wi" data-k="k111" style="width:8ch" aria-label="빈칸">조 (접속 안내지의 조 칸), 맡은 설정: 조각 <input type="text" class="wi" data-k="k112" style="width:8ch" aria-label="빈칸"> · top-k <input type="text" class="wi" data-k="k113" style="width:8ch" aria-label="빈칸"> · 거르기 <input type="text" class="wi" data-k="k114" style="width:8ch" aria-label="빈칸"></strong>
+같은 조 사람들과 결과가 같았나: <input type="checkbox" class="wc" data-k="k115" aria-label="고르기"> 모두 같음 <input type="checkbox" class="wc" data-k="k116" aria-label="고르기"> 다른 사람 있음 → 다른 칸: <input type="text" class="wi" data-k="k117" style="width:16ch" aria-label="빈칸"></p>
+<p>칠판 표 옮겨 적기 (<code>results/rag_compare.csv</code> + 다른 조 결과)
+| 조각 | top-k | 거르기 | 검색 적중 /25 | 답 정확 /25 | 연도 /5 | 지역 /4 | 긴 문서 /4 | 모름 /3 | 질문당 초 |
+|---|---|---|---|---|---|---|---|---|---|
+| 300 | 1 | 아니오 | | | | | | | |
+| 300 | 3 | 아니오 | | | | | | | |
+| 800 | 1 | 아니오 | | | | | | | |
+| 800 | 3 | 아니오 | | | | | | | |
+| 300 | 3 | <strong>예</strong> | | | | | | | |</p>
+<p>반 전체 결과로 고른 설정: 조각 <input type="text" class="wi" data-k="k118" style="width:8ch" aria-label="빈칸"> · top-k <input type="text" class="wi" data-k="k119" style="width:8ch" aria-label="빈칸"> · 거르기 <input type="text" class="wi" data-k="k120" style="width:8ch" aria-label="빈칸"> — 이유: <input type="text" class="wi" data-k="k121" style="width:24ch" aria-label="빈칸"></p>
+<p><strong>7-4. 내 질문 세트 시작</strong> (7-A에서 만든 질문 + 우리 문서에서 헷갈리기 쉬운 유형)
+| 질문 | 정답(핵심어·숫자) | 정답 문서 | 유형(기본·연도·지역·표·자료 밖) |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |</p>
+<p><strong>7-C. 틀린 질문 뜯어보기</strong>
+| 질문(유형) | 찾은 문서 | 원인(찾기 / 읽기 / 판정 / PDF 표) | 고칠 방법(설정 / 거르기 / 문서 손질) |
+|---|---|---|---|
+| | | | |</p>
+<h3 id="모듈-8-운영-점검적용-계획-results운영_점검표md">모듈 8. 운영 점검·적용 계획 (<code>results/운영_점검표.md</code>)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>자동 점검</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ollama 서버</td>
+<td class="in"><textarea data-k="k122" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>반입 모델 등록</td>
+<td class="in"><textarea data-k="k123" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>GPU 메모리</td>
+<td class="in"><textarea data-k="k124" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>디스크</td>
+<td class="in"><textarea data-k="k125" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>벡터DB</td>
+<td class="in"><textarea data-k="k126" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>이틀간 결과 표</td>
+<td>/6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>8-B. 우리 기관 적용 계획</strong> (<code>운영_점검표.md</code> 3절과 같은 칸)
+- 업무 과제 한 줄: <input type="text" class="wi" data-k="k127" style="width:31ch" aria-label="빈칸">
+- 넣을 문서와 분량 · 자료 등급(판정은 기관): <input type="text" class="wi" data-k="k128" style="width:31ch" aria-label="빈칸"></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>지금 (As-Is)</th>
+<th>도우미를 쓰면 (To-Be)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>하는 일 · 순서</td>
+<td class="in"><textarea data-k="k129" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k130" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>걸리는 시간</td>
+<td class="in"><textarea data-k="k131" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k132" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+<tr>
+<td>사람이 확인하는 곳</td>
+<td class="in"><textarea data-k="k133" rows="1" aria-label="적는 칸"></textarea></td>
+<td class="in"><textarea data-k="k134" rows="1" aria-label="적는 칸"></textarea></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>성공 기준: <input type="text" class="wi" data-k="k135" style="width:31ch" aria-label="빈칸"></li>
+<li>그만둘 기준: <input type="text" class="wi" data-k="k136" style="width:31ch" aria-label="빈칸"></li>
+<li>서버 사양(GPU 메모리) · 동시 사용 인원 · 1인 몫: <input type="text" class="wi" data-k="k137" style="width:31ch" aria-label="빈칸"></li>
+<li>다음 달까지 할 일 세 가지: 1) <input type="text" class="wi" data-k="k138" style="width:12ch" aria-label="빈칸"> 2) <input type="text" class="wi" data-k="k139" style="width:12ch" aria-label="빈칸"> 3) <input type="text" class="wi" data-k="k140" style="width:12ch" aria-label="빈칸"></li>
+</ul>
+<p>마지막 질문 — 「우리 기관 안에서, 자료를 밖으로 내보내지 않고, 연구 업무에 AI를 쓸 수 있는가?」 내 한 문장: <input type="text" class="wi" data-k="k141" style="width:31ch" aria-label="빈칸"></p>
+<p>마무리 발표 — 체크리스트·점검표 중 우리 기관에서 가장 먼저 막힐 칸: <input type="text" class="wi" data-k="k142" style="width:23ch" aria-label="빈칸"></p>
+<hr />
+<h3 id="시간이-모자랄-때">시간이 모자랄 때</h3>
+<p><code>python course2/check.py &lt;모듈 번호&gt;</code> 로 결과를 확인하고, 강사 안내에 따라 <code>python course2/reset.py &lt;다음 모듈 번호&gt;</code> 로 기준 결과를 받아 다음 모듈을 시작합니다.</p></article>
+<footer>원고·그림 원본은 강사 저장소에서 관리합니다 · 실습 숫자 가운데 「강사 PC 시험값」은 실습 서버 값과 다를 수 있습니다</footer></main>
+<script src="assets/site.js"></script>
+</body></html>

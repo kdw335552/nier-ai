@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과정 2 · 1일차 — 「인터넷 없이 서버를 세운다」 · 국립환경과학원 연구자 대상 AI 전문교육</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><button class="menu" aria-label="메뉴" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<a class="brand" href="index.html">국립환경과학원 연구자 대상 AI 전문교육</a><span class="upd">갱신 2026-12-13</span></header>
+<nav class="side"><a class="home" href="index.html">처음 화면</a>
+<div class="grp">수업 진행 — 그날 켜 두기</div>
+<a class="" href="class-c1-day1.html">12-14(월) 과정 1 · 1일차</a>
+<a class="" href="class-c1-day2.html">12-15(화) 과정 1 · 2일차</a>
+<a class="" href="class-c2-day1.html">12-16(수) 과정 2 · 1일차</a>
+<a class="" href="class-c2-day2.html">12-17(목) 과정 2 · 2일차</a>
+<div class="grp">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</div>
+<a class="" href="c1-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c1-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c1-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c1-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c1-worksheet.html">워크시트 (입력·저장)</a>
+<div class="grp">과정 2 · 폐쇄망 LLM 구축·활용 (12-16~17)</div>
+<a class="" href="c2-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c2-labs.html">실습 안내서 (따라 하기)</a>
+<a class="on" href="c2-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c2-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c2-worksheet.html">워크시트 (입력·저장)</a>
+<div class="grp">참고</div>
+<a class="" href="sources.html">출처 목록</a></nav>
+<main><div class="crumb">과정 2 · 폐쇄망 LLM 구축·활용 (12-16~17)</div><article><h1 id="과정-2-1일차-인터넷-없이-서버를-세운다">과정 2 · 1일차 — 「인터넷 없이 서버를 세운다」</h1><details class="toc" open><summary>이 페이지</summary><ol><li><a href="#오늘-시간표-12-16수">오늘 시간표 — 12-16(수)</a></li><li><a href="#과정-2-한눈에">과정 2 한눈에</a></li><li><a href="#모듈-1-폐쇄망-llm-구성과-반입-절차-2h-이론-80-실습-20">모듈 1. 폐쇄망 LLM 구성과 반입 절차 (2H · 이론 80 / 실습 20)</a></li><li><a href="#모듈-2-반입-번들-살펴보기검증-2h-이론-30-실습-70">모듈 2. 반입 번들 살펴보기·검증 (2H · 이론 30 / 실습 70)</a></li><li><a href="#모듈-3-망-차단-장비에-오프라인-설치-2h-이론-20-실습-80">모듈 3. 망 차단 장비에 오프라인 설치 (2H · 이론 20 / 실습 80)</a></li><li><a href="#모듈-4-ollama-서빙과-api-호출-2h-이론-30-실습-70">모듈 4. Ollama 서빙과 API 호출 (2H · 이론 30 / 실습 70)</a></li><li><a href="#참고문헌출처">참고문헌·출처</a></li></ol></details>
+<h2 id="오늘-시간표-12-16수">오늘 시간표 — 12-16(수)</h2>
+<p>09:00~17:50 · 점심 12:00~13:00 · 교시 = 50분 수업 + 10분 쉬기 · 수업 진행 웹가이드 맨 위 띠와 같습니다</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>시간</th>
+<th>교시</th>
+<th>모듈</th>
+<th>남는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09:00~10:50</td>
+<td>1 · 2</td>
+<td>모듈 1 구성 · 반입 절차</td>
+<td>① 우리 기관 반입 목록</td>
+</tr>
+<tr>
+<td>11:00~11:50 · 점심 · 13:00~13:50</td>
+<td>3 · 4</td>
+<td>모듈 2 번들 · 해시 검증</td>
+<td>② 해시 검증 기록</td>
+</tr>
+<tr>
+<td>14:00~15:50</td>
+<td>5 · 6</td>
+<td>모듈 3 오프라인 설치</td>
+<td>③ 설치 점검 통과</td>
+</tr>
+<tr>
+<td>16:00~17:50</td>
+<td>7 · 8</td>
+<td>모듈 4 API · 서빙</td>
+<td>④ 폐쇄망 반입 체크리스트</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="과정-2-한눈에">과정 2 한눈에</h2>
+<figure><a href="assets/img/c2_01.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c2_01.png" alt="그림 C2-0. 과정 2 전체 흐름" loading="lazy"></a><figcaption>그림 C2-0. 과정 2 전체 흐름</figcaption></figure>
+<p class="read"><strong>그림 C2-0 읽는 법</strong> — 위 줄이 1일차(서버 세우기), 아래 줄이 2일차(연구 문서에 붙여 쓰기)입니다. 맨 왼쪽 「과정 1 반입 목록」에서 출발해, 상자마다 실행하는 스크립트 번호(10·21·31…)와 남는 결과 표가 적혀 있습니다. 1일차 끝의 「반입 체크리스트」와 2일차 끝의 「운영 점검표」 두 문서가 기관으로 가져가는 결과물입니다.</p>
+<p><strong>이 과정의 약속</strong> — 실습 서버는 인터넷이 열려 있어도 <strong>인터넷을 쓰지 않는 방법으로만</strong> 설치·실행합니다. 그래야 기관 폐쇄망에서도 똑같이 됩니다.</p>
+<p><strong>우리 교실 구성 다시 보기(과정 1 그림 2-0)</strong> — 내 실습 서버(CPU)는 「연구자가 쓰는 폐쇄망 안 장비」, 공용 GPU 서버는 「기관이 세운 LLM 서버」 역할입니다. 오늘 내 서버에는 패키지와 <strong>작은 모델</strong>을 직접 설치·등록해 보고, 큰 모델은 강사가 같은 방법으로 공용 서버에 등록해 둔 것(<code>nier-llm</code>)을 모두 함께 씁니다.</p>
+<p><strong>기대 결과 읽는 법</strong> — 실습의 「기대 결과」 숫자는 <strong>기준 환경</strong>(공용 GPU 한 장을 다수의 이용자가 함께 쓰고, 각자 CPU 실습 서버를 쓰는 구성 · 12-04 측정: 16GB급 T4 한 장)에서 잰 예시입니다. 「수업 서버」라고 적은 값은 이번 수업에 쓰는 서버에서 12-12~13에 잰 값입니다. 수업 날 서버의 사양이나 GPU를 함께 쓰는 인원이 다르면 숫자도 달라집니다. 그래서 숫자가 같은지보다 <strong>경향이 같은지</strong>를 봅니다(예: 정밀도를 낮추면 메모리가 줄어드는가, 동시 요청을 늘리면 한 요청이 오래 걸리는가). <strong>공용 GPU는 그날 받은 GPU의 종류와, GPU 한 장에 연결되는 이용자 수가 상황에 따라 달라집니다. 그래서 한 사람이 쓸 수 있는 GPU 메모리, 기다리는 시간, 답이 나오는 속도의 범위가 큽니다.</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>결과</th>
+<th>무엇에 따라 달라지나</th>
+<th>서버가 달라도 같은 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>답이 나오는 속도(초당 토큰) · 모델 불러오기 시간</td>
+<td>공용 GPU의 종류 · GPU를 함께 쓰는 인원</td>
+<td>작은 모델이 큰 모델보다 빠르다는 순서</td>
+</tr>
+<tr>
+<td>GPU 메모리 사용량</td>
+<td>모델과 정밀도(GPU가 달라도 크게 변하지 않음)</td>
+<td>정밀도를 낮추면 줄어든다</td>
+</tr>
+<tr>
+<td>1인 몫 GPU 메모리 · 기다리는 시간</td>
+<td>GPU 메모리 크기 · 동시에 실행하는 사람 수</td>
+<td>1인 몫 = (GPU 메모리 − 공용 모델 몫) ÷ 동시 실행 수</td>
+</tr>
+<tr>
+<td>내 서버(CPU)에서 도는 실습의 시간(임베딩·색인 등)</td>
+<td>실습 서버의 CPU 사양</td>
+<td>문서가 많을수록 오래 걸린다</td>
+</tr>
+<tr>
+<td>답의 내용 · 정답 수 · 형식 맞음 여부</td>
+<td>모델과 설정(서버가 달라도 크게 변하지 않음)</td>
+<td>같은 모델·같은 설정이면 비슷한 결과</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="모듈-1-폐쇄망-llm-구성과-반입-절차-2h-이론-80-실습-20">모듈 1. 폐쇄망 LLM 구성과 반입 절차 (2H · 이론 80 / 실습 20)</h2>
+<blockquote>
+<p><strong>도우미 진행판</strong> — 과정 1에서 도우미의 <strong>모델 · 임베딩 · 기본 지시문</strong>을 정했습니다. 오늘은 그것을 <strong>인터넷 없는 서버에 세웁니다</strong></p>
+<p><strong>남는 것</strong> — <strong><code>results/반입대상_목록.md</code></strong> — 우리 기관 반입 목록 · <strong>순서</strong> — 과정 1 돌아보기 → 폐쇄망 구성 → 망분리 완화(N2SF) → 반입 다섯 단계 → 모델 파일 하나가 아니다 → 1-A 반입 대상 목록 → 확인 문제</p>
+</blockquote>
+<h3 id="이-모듈을-마치면">이 모듈을 마치면</h3>
+<ul>
+<li>폐쇄망 LLM이 「인터넷 쪽 준비 → 반입 → 폐쇄망 쪽 설치·운영」으로 이루어진다는 것을 그림으로 설명할 수 있습니다</li>
+<li>N2SF 이후에도 기관 안에 LLM을 직접 세우는 경우가 언제인지 말할 수 있습니다</li>
+<li>반입 절차 다섯 단계를 순서대로 말하고, 과정 1에서 고른 모델로 「파일 단위」 반입 대상 목록을 만들 수 있습니다</li>
+</ul>
+<h3 id="1-1-과정-1-돌아보기-10분">1-1. 과정 1 돌아보기 (10분)</h3>
+<p>과정 1에서 남긴 <code>반입목록_초안.md</code> 를 엽니다. 생성 모델 하나, 임베딩 모델 하나와 「고른 이유」(6-5의 세 줄)가 들어 있습니다. 워크시트 5번의 <strong>네 칸 지시문</strong>과 8-B의 <strong>내 업무 과제 한 줄</strong>도 꺼내 둡니다 — 내일 RAG와 적용 계획서에서 다시 씁니다.</p>
+<h3 id="1-2-폐쇄망-llm의-구성-20분">1-2. 폐쇄망 LLM의 구성 (20분)</h3>
+<figure><a href="assets/img/c2_02.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c2_02.png" alt="그림 C2-1. 폐쇄망 LLM의 구성" loading="lazy"></a><figcaption>그림 C2-1. 폐쇄망 LLM의 구성</figcaption></figure>
+<p class="read"><strong>그림 C2-1 읽는 법</strong> — 가운데 굵은 선이 망의 경계입니다. 왼쪽(인터넷 쪽)에서 모델·도구·패키지를 받아 <strong>번들(꾸러미)</strong> 로 묶고, 가운데 「반입」(승인된 매체·자료 전송)으로 경계를 넘깁니다. 오른쪽(폐쇄망 쪽)에서는 서버 한 대에 LLM 서버(Ollama)와 벡터DB를 두고, 연구자 PC는 브라우저·프로그램으로 그 서버만 부릅니다. <strong>경계를 넘는 화살표가 하나뿐</strong>이라는 것이 핵심입니다 — 폐쇄망 서버는 밖으로 나가지 않고, 필요한 것은 모두 반입으로 들어옵니다.</p>
+<p><strong>비유 — 남극 기지 보급.</strong> 남극 기지에서는 필요할 때 마트에 갈 수 없습니다. 출발 전에 필요한 것을 빠짐없이 목록으로 만들고, 상자에 무엇이 들었는지 적어 봉인하고, 도착하면 목록과 맞춰 봅니다. 하나라도 빠지면 다음 보급선까지 기다려야 합니다. 폐쇄망 반입이 이와 같습니다.</p>
+<h3 id="1-3-망분리-완화와-이-과정-15분">1-3. 망분리 완화와 이 과정 (15분)</h3>
+<p>과정 1 첫 시간의 한 장을 조금 더 펼칩니다(근거: <code>261202_N2SF_근거정리_v02.md</code>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td><strong>무엇이 바뀌었나</strong> — 공공기관 망분리(2006년~)에서, 업무 정보를 등급으로 나눠 보호하는 N2SF로. 가이드라인 1.0(2025-09) [R-13], 지침 개정 2026-05 시행 보도 [R-15]</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>등급 기준</strong> — 정보공개법 제9조(비공개 대상 정보)에 근거. 기밀(C) = 제1~4호(비밀·안보·국민 안전·수사 등), 민감(S) = 제5~8호(기술개발·연구개발 관련 비공개 정보, 개인정보, 영업 비밀 등)와 로그, 공개(O) = 그 밖의 모든 정보 [R-13]</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>두 길</strong> — ① 업무 단말 → 외부 생성형 AI: <strong>공개(O) 정보만</strong>(부록2 모델 2·6) [R-14] ② 업무 단말 → <strong>기관 안 LLM 서버</strong>: 민감 자료도 기관 안에서 처리 — 이 과정의 방식 <strong>[해석]</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>생각해 보기</strong> — 우리 부서 자료 중 공개·민감에 해당할 만한 것 하나씩(판정은 기관이 함) · 기관 담당 부서에 물을 질문: 「우리 원의 N2SF 적용 단계와, 내부 AI 서버를 둘 때의 보안성 검토 절차」</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>외부 서비스로 충분한 경우</th>
+<th>기관 안에 직접 세우는 것이 맞는 경우</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>자료</td>
+<td>공개 자료 요약 · 번역 · 일반 질문</td>
+<td>민감 · 기밀 자료, 외부 전송이 허용되지 않는 자료</td>
+</tr>
+<tr>
+<td>운영</td>
+<td>장비·운영 인력 없이 바로</td>
+<td>같은 모델을 오래 · 같은 방식으로 써야 하는 연구(재현성)</td>
+</tr>
+<tr>
+<td>이 과정</td>
+<td>과정 1 모듈 1의 Spaces 체험</td>
+<td><strong>오늘과 내일 전부</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>망과 망 사이로 자료를 옮기는 장치(망연계)는 가이드라인 부록2 모델 11 「정보 연계를 위한 CDS 구성」에서 따로 다룹니다 — 1-4의 ③ 단계가 기관에서 실제로 어떻게 되는지는 이 장치와 기관 절차에 달려 있습니다.</p>
+</blockquote>
+<h3 id="1-4-반입-절차-다섯-단계-20분">1-4. 반입 절차 다섯 단계 (20분)</h3>
+<figure><a href="assets/img/c2_03.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c2_03.png" alt="그림 C2-2. 반입 절차 다섯 단계" loading="lazy"></a><figcaption>그림 C2-2. 반입 절차 다섯 단계</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>하는 일</th>
+<th>오늘 실습</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 목록</td>
+<td>무엇을 들고 갈지 — 모델·실행 도구·패키지·자료, 크기·라이선스</td>
+<td>모듈 1 (<code>10_import_plan</code>)</td>
+</tr>
+<tr>
+<td>② 묶기</td>
+<td>인터넷 쪽에서 내려받아 번들로 묶고 파일마다 해시를 적음</td>
+<td>강사 시연 (<code>bundle_make</code>)</td>
+</tr>
+<tr>
+<td>③ 승인·검사</td>
+<td>기관 절차에 따라 반입 승인, 악성코드 검사</td>
+<td>체크리스트에 칸만</td>
+</tr>
+<tr>
+<td>④ 검증</td>
+<td>들어온 파일의 해시를 목록과 맞춰 봄</td>
+<td>모듈 2 (<code>21_hash_verify</code>)</td>
+</tr>
+<tr>
+<td>⑤ 설치·확인</td>
+<td>인터넷 없이 설치하고 동작 확인</td>
+<td>모듈 3 (<code>31</code>·<code>32</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="read"><strong>그림 C2-2 읽는 법</strong> — 다섯 상자가 왼쪽에서 오른쪽으로 이어지고, 상자 아래에 그 단계에서 남는 문서가 적혀 있습니다. ③ 승인·검사는 기관마다 절차가 달라 실습하지 않고 체크리스트 칸으로만 남깁니다. ④에서 문제가 나오면 점선 화살표를 따라 ②로 돌아갑니다 — <strong>고쳐 쓰지 않고 다시 받는다</strong>가 규칙입니다.</p>
+<h3 id="1-5-모델-파일-하나가-아니다-10분">1-5. 「모델 파일 하나」가 아니다 (10분)</h3>
+<p>반입 목록에는 모델 말고도 들어갈 것이 많습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>예 (이 수업의 번들)</th>
+<th>빠지면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>모델 파일</td>
+<td>qwen3:4b-instruct (GGUF, 2.50GB) · bge-m3 (1.16GB) · 등록 연습용 qwen2.5:1.5b-instruct (0.99GB)</td>
+<td>답을 만들 수 없음</td>
+</tr>
+<tr>
+<td>실행 설정</td>
+<td>모델마다 Modelfile (대화 형식·설정)</td>
+<td>같은 모델이 다르게 동작</td>
+</tr>
+<tr>
+<td>실행 도구</td>
+<td>Ollama 설치 파일</td>
+<td>모델을 돌릴 수 없음</td>
+</tr>
+<tr>
+<td>파이썬 패키지</td>
+<td>chromadb·pypdf 와 <strong>의존 패키지 수십 개</strong></td>
+<td>2일차 벡터DB·PDF 읽기를 쓸 수 없음</td>
+</tr>
+<tr>
+<td>자료</td>
+<td>연구 문서</td>
+<td>RAG에 넣을 것이 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="실습-1-a-반입-대상-목록-만들기-20분">실습 1-A. 반입 대상 목록 만들기 (20분)</h3>
+<pre><code class="language-bash">python course2/10_import_plan.py
+python course2/10_import_plan.py --add exaone3.5:7.8b     # 바꿔 보기: 후보를 하나 더 넣으면?
+</code></pre>
+<ul>
+<li>결과: <code>results/반입대상_목록.md</code> — 모델마다 형식·정밀도·파라미터·크기·라이선스, 실행 도구·패키지</li>
+<li>기대 결과(참고 환경, 노트북 GPU 4GB): qwen3:4b-instruct GGUF·Q4_K_M·4.0B·2.50GB·Apache-2.0, bge-m3 GGUF·F16·566.70M·1.16GB·MIT — 모델 합계 3.66GB</li>
+<li>바꿔 보기에서 볼 것: 크기 합계가 얼마나 늘었는지, <strong>라이선스 칸이 「연구 목적만」(NC)으로 바뀌는 모델</strong>이 섞였는지</li>
+<li>문서 끝 「반입 전에 정할 것」 네 칸(반입 매체·승인자·라이선스·검증 담당)은 각자 우리 기관 기준으로 적습니다</li>
+</ul>
+<h3 id="확인-문제-5분">확인 문제 (5분)</h3>
+<ol>
+<li>반입 절차에서 해시를 「적는」 단계와 「맞춰 보는」 단계는 각각 몇 번째입니까?</li>
+<li>반입 목록에 모델 파일만 적으면 폐쇄망에서 어떤 일이 생깁니까?</li>
+<li>N2SF 이후 외부 생성형 AI가 허용됐는데도 기관 안에 LLM을 세우는 까닭은 무엇입니까?</li>
+</ol>
+<h3 id="현장-적용-체크리스트">현장 적용 체크리스트</h3>
+<ul>
+<li>[ ] 우리 기관의 반입 승인 절차(신청서·승인자·매체·망연계 장치)를 알고 있는가</li>
+<li>[ ] 쓰려는 모델의 라이선스가 기관 업무를 허용하는가</li>
+<li>[ ] 우리 원의 N2SF 적용 단계를 담당 부서에 확인했는가</li>
+</ul>
+<h3 id="결과-확인하기">결과 확인하기</h3>
+<ul>
+<li>[ ] <code>반입대상_목록.md</code> 가 생겼다</li>
+<li>[ ] 바꿔 보기에서 라이선스 칸이 달라지는 모델을 찾았다</li>
+<li>[ ] 「반입 전에 정할 것」 네 칸을 우리 기관 기준으로 적었다</li>
+<li>[ ] <code>check.py 1</code> 이 <code>[OK]</code></li>
+</ul>
+<p><strong>남는 것</strong> — <code>results/반입대상_목록.md</code> — <strong>우리 기관 반입 목록</strong></p>
+<p><strong>다음으로</strong> — 3교시 모듈 2 에서 이 목록대로 묶은 <strong>번들</strong>이 제대로 들어왔는지 해시로 확인합니다</p>
+<h2 id="모듈-2-반입-번들-살펴보기검증-2h-이론-30-실습-70">모듈 2. 반입 번들 살펴보기·검증 (2H · 이론 30 / 실습 70)</h2>
+<blockquote>
+<p><strong>도우미 진행판</strong> — 도우미의 재료가 담긴 <strong>꾸러미(번들)</strong> 가 제대로 들어왔는지 확인합니다</p>
+<p><strong>남는 것</strong> — <strong><code>results/번들_검증.csv</code></strong> · 워크시트 모듈 2 의 두 표 · <strong>순서</strong> — 번들 만들기 시연 → 해시 = 지문 → 2-A 번들 살펴보기(점심 사이) → 2-B 정상 번들 검증 → 2-C 바뀐 파일 찾기 → 정리</p>
+</blockquote>
+<h3 id="이-모듈을-마치면_1">이 모듈을 마치면</h3>
+<ul>
+<li>반입 번들이 무엇으로 이루어졌는지 폴더별로 말할 수 있습니다</li>
+<li>해시(SHA-256)가 무엇이고, 왜 반입 뒤에 맞춰 보는지 설명할 수 있습니다</li>
+<li>일부러 바꾼 파일을 해시로 찾아낼 수 있습니다</li>
+</ul>
+<h3 id="2-1-번들-만들기-강사-시연-20분">2-1. 번들 만들기 — 강사 시연 (20분)</h3>
+<p>인터넷 쪽에서 강사가 번들을 만드는 과정을 화면으로 보여 줍니다.</p>
+<pre><code class="language-bash">python course2/bundle_make.py --tamper     # [강사] 수강생 서버에는 미리 만들어 둠(/opt/lab/bundle)
+</code></pre>
+<ol>
+<li>Ollama가 받아 둔 모델 원본(GGUF)을 꺼내고, 실행 설정(Modelfile)을 함께 적습니다 — 공용 서버용 두 개(생성·임베딩)와 <strong>수강생 등록 연습용 하나</strong>(qwen2.5:1.5b-instruct)</li>
+<li><code>pip download</code> 로 chromadb와 의존 패키지 휠(설치 파일)을 모두 받습니다</li>
+<li>연구 문서를 넣습니다</li>
+<li><strong>파일마다 SHA-256을 계산해 <code>MANIFEST.sha256</code> 에 적습니다</strong></li>
+</ol>
+<h3 id="2-2-해시-파일의-지문-15분">2-2. 해시 — 파일의 지문 (15분)</h3>
+<figure><a href="assets/img/c2_04.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c2_04.png" alt="그림 C2-3. 해시 — 한 글자만 바뀌어도 지문이 달라진다" loading="lazy"></a><figcaption>그림 C2-3. 해시 — 한 글자만 바뀌어도 지문이 달라진다</figcaption></figure>
+<p class="read"><strong>그림 C2-3 읽는 법</strong> — 위 줄은 원본 문서, 아래 줄은 숫자 하나만 바꾼 문서입니다. 두 문서를 SHA-256에 넣으면 64글자짜리 값이 나오는데, 한 글자 차이인데도 값이 처음부터 끝까지 완전히 다릅니다. 그래서 「값이 같다 = 파일이 한 바이트도 다르지 않다」고 봅니다. 오른쪽 상자처럼 번들을 만들 때 적은 값과 반입 뒤 계산한 값을 맞춰 보는 것이 검증입니다.</p>
+<p><strong>비유 — 지문.</strong> 사람마다 지문이 다르듯 파일마다 해시가 다릅니다. 반입 전에 지문을 찍어 두고, 들어온 뒤 다시 찍어 맞춰 보면 바꿔치기·손상을 알 수 있습니다. 파일 내용을 하나하나 읽어 비교할 필요가 없습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>해시로 잡을 수 있는 것</th>
+<th>잡을 수 없는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>옮기는 중 손상, 누군가 바꾼 파일, 빠진 파일</td>
+<td><strong>처음부터</strong> 나쁜 파일(원본 자체의 문제) — 그래서 ③ 악성코드 검사와 원본 출처 기록이 따로 필요</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="실습-2-a-번들-살펴보기-25분">실습 2-A. 번들 살펴보기 (25분)</h3>
+<pre><code class="language-bash">python course2/20_bundle_view.py
+python course2/20_bundle_view.py --show models/Modelfile_qwen2.5_1.5b-instruct   # 바꿔 보기: 모듈 3에서 등록할 모델의 실행 설정
+</code></pre>
+<ul>
+<li>기대 결과(참고 환경(노트북 WSL, 12-02)에서 만든 번들): models <strong>6개 파일</strong>(GGUF 3 + Modelfile 3, 약 4.6GB) · wheels <strong>85개</strong>(chromadb·pypdf와 의존 패키지) · docs 12개(문서 11건 + 꼬리표 <code>_meta.json</code>) — MANIFEST 103개(수업 서버 번들도 103개 · 12-12)</li>
+<li>볼 것: <strong>chromadb·pypdf 두 개를 설치하려고 85개 휠이 따라옵니다</strong>. 이것이 「모델 파일 하나만 들고 가면 된다」가 아닌 이유입니다</li>
+<li>Modelfile 에는 모델 파일 위치(FROM)와 대화 형식(TEMPLATE)이 들어 있습니다 — 이 파일이 있어야 같은 모델이 같은 방식으로 돌아갑니다. 모듈 3에서 이 파일로 직접 등록합니다</li>
+</ul>
+<h3 id="실습-2-b-해시-검증-정상-번들-15분">실습 2-B. 해시 검증 — 정상 번들 (15분)</h3>
+<pre><code class="language-bash">python course2/21_hash_verify.py
+</code></pre>
+<ul>
+<li>결과: <code>results/번들_검증.csv</code> · 기대 결과: 103개 파일 모두 「일치」, <code>[OK] … 반입해도 됩니다</code></li>
+<li>약 4.6GB를 계산하는 데 15.2초(수업 서버 1명 · 12-12) (참고 환경 3.6GB 수 초). 30명이 각자 자기 서버 디스크에서 계산하므로 서로 느려지지 않습니다</li>
+</ul>
+<h3 id="실습-2-c-바뀐-파일-찾기-20분">실습 2-C. 바뀐 파일 찾기 (20분)</h3>
+<pre><code class="language-bash">python course2/21_hash_verify.py --tampered
+</code></pre>
+<ol>
+<li>「불일치」 파일이 무엇인지 찾습니다</li>
+<li>그 파일을 정상 번들의 같은 파일과 나란히 열어 <strong>무엇이 바뀌었는지</strong> 찾습니다</li>
+<li>이 파일을 RAG에 넣었다면 어떤 답이 나왔을지 생각해 보고, 희망자 2~3명이 이야기합니다</li>
+</ol>
+<h3 id="정리-5분">정리 (5분)</h3>
+<ul>
+<li>워크시트 모듈 2의 두 표(번들 폴더 · 해시 검증)를 채웠는지 확인합니다</li>
+<li>한 줄 정리: 번들은 「모델 + 패키지 + 문서 + 지문 목록(MANIFEST)」 한 묶음입니다. 반입한 뒤 지문을 다시 계산해 하나라도 다르면 고쳐 쓰지 않고 다시 받습니다(확인 문제 2)</li>
+<li>오후 모듈 3에서 이 번들로 인터넷 없이 실제 설치를 합니다</li>
+</ul>
+<h3 id="확인-문제">확인 문제</h3>
+<ol>
+<li>해시가 「일치」라면 그 파일에 대해 무엇을 말할 수 있고, 무엇은 말할 수 없습니까?</li>
+<li>해시가 맞지 않는 파일을 발견했습니다. 내용을 보니 숫자 하나만 틀려서 고치면 될 것 같습니다. 어떻게 해야 합니까?</li>
+</ol>
+<h3 id="현장-적용-체크리스트_1">현장 적용 체크리스트</h3>
+<ul>
+<li>[ ] 반입 매체와 해시 목록을 서로 다른 경로로 전달하는가 (둘이 함께 바뀌면 검증이 의미 없음)</li>
+<li>[ ] 반입 뒤 검증을 누가 하고 어디에 기록하는가</li>
+</ul>
+<h3 id="결과-확인하기_1">결과 확인하기</h3>
+<ul>
+<li>[ ] 번들 폴더 표(models · wheels · docs 개수)를 채웠다</li>
+<li>[ ] 정상 번들 103개 「일치」를 확인했다</li>
+<li>[ ] 바뀐 파일과 바뀐 내용을 찾았다</li>
+<li>[ ] <code>check.py 2</code> 가 <code>[OK]</code></li>
+</ul>
+<p><strong>남는 것</strong> — <code>results/번들_검증.csv</code> — <strong>해시 검증 기록</strong> · 워크시트 모듈 2 두 표</p>
+<p><strong>다음으로</strong> — 5교시 모듈 3 에서 이 번들로 <strong>인터넷 없이</strong> 패키지를 설치하고 모델을 등록합니다</p>
+<h2 id="모듈-3-망-차단-장비에-오프라인-설치-2h-이론-20-실습-80">모듈 3. 망 차단 장비에 오프라인 설치 (2H · 이론 20 / 실습 80)</h2>
+<blockquote>
+<p><strong>도우미 진행판</strong> — 도우미가 돌아갈 <strong>패키지와 모델을 내 서버에 직접 설치·등록</strong>합니다</p>
+<p><strong>남는 것</strong> — <strong><code>results/설치_점검.csv</code></strong> · 내 서버의 <code>nier-mini</code> · <strong>순서</strong> — 설치하는 두 길 → 3-A 망 연결 확인 → 3-B 패키지 오프라인 설치 → 실패 원인 찾기 시연 → 3-3 모델 등록 → 3-C 설치 확인</p>
+</blockquote>
+<h3 id="이-모듈을-마치면_2">이 모듈을 마치면</h3>
+<ul>
+<li>이 장비가 외부와 끊겨 있는지 확인할 수 있습니다</li>
+<li>번들만으로 파이썬 패키지를 설치(<code>--no-index</code>)하고, 강사를 따라 모델을 등록(<code>ollama create</code>)할 수 있습니다</li>
+<li>설치가 제대로 됐는지 확인하고, 내가 등록한 작은 모델과 공용 서버의 큰 모델을 견줄 수 있습니다</li>
+</ul>
+<h3 id="3-1-인터넷-없이-설치하는-두-길-15분">3-1. 인터넷 없이 설치하는 두 길 (15분)</h3>
+<figure><a href="assets/img/c2_05.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c2_05.png" alt="그림 C2-4. 번들에서 오프라인 설치" loading="lazy"></a><figcaption>그림 C2-4. 번들에서 오프라인 설치</figcaption></figure>
+<p class="read"><strong>그림 C2-4 읽는 법</strong> — 왼쪽 번들의 두 폴더가 각각 다른 길로 설치됩니다. 위 길: <code>wheels/</code> → <code>pip install --no-index --find-links wheels</code> → 새 가상환경. <code>--no-index</code> 는 「인터넷 저장소(PyPI)를 아예 보지 마라」는 뜻이라, 번들에 빠진 휠이 있으면 그 자리에서 실패합니다 — 폐쇄망에서 생길 일을 미리 겪는 것입니다. 아래 길: <code>models/</code> 의 GGUF + Modelfile → <code>ollama create</code> → Ollama에 새 이름으로 등록. 수강생은 내 서버에 작은 모델을 <code>nier-mini</code> 로, 강사는 공용 GPU 서버에 큰 모델을 <code>nier-llm</code> 으로 — <strong>명령은 같고 이름과 장소만 다릅니다.</strong> 오른쪽 끝 두 확인(패키지 불러오기·모델 응답)이 모두 통과해야 설치 완료입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>명령</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python -m venv ~/offline_lab/venv</code></td>
+<td>빈 가상환경(독립된 파이썬 공간) 만들기</td>
+</tr>
+<tr>
+<td><code>pip install --no-index --find-links 번들/wheels chromadb pypdf</code></td>
+<td>인터넷 저장소를 보지 않고 번들 폴더에서만 찾아 설치 [R-10]</td>
+</tr>
+<tr>
+<td><code>ollama create nier-mini -f Modelfile_qwen2.5_1.5b-instruct</code></td>
+<td>번들의 GGUF 파일을 「nier-mini」라는 이름으로 등록</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="실습-3-a-망-연결-확인-10분">실습 3-A. 망 연결 확인 (10분)</h3>
+<pre><code class="language-bash">python course2/30_net_check.py
+</code></pre>
+<ul>
+<li>결과: <code>results/설치_점검.csv</code> — 외부 세 곳(PyPI·Hugging Face·Ollama 저장소)과 안쪽(공용 Ollama)</li>
+<li>기대 결과(이번 수업): 외부 세 곳 「막힘」 · 안쪽(공용 Ollama) 「연결됨」 — 점심시간에 강사가 클라우드 보안 그룹에서 실습 서버의 <strong>나가는 통신(아웃바운드)</strong> 을 VPC 안쪽만 남기고 막았습니다. 들어오는 요청의 응답(JupyterLab 화면)과 안쪽 공용 Ollama는 그대로 됩니다</li>
+<li>오전까지는 「연결됨」이었습니다(12-12 시험에서도 세 곳 모두 연결됨). 공인 IP가 없는 서버도 밖으로 나갈 수 있었다는 뜻입니다 — <strong>「공인 IP가 없으니 폐쇄망」이라고 가정하지 말고, 이렇게 직접 확인</strong>합니다</li>
+<li>수업 중 사정으로 막은 것을 풀어 「연결됨」이 나와도, 다음 설치는 인터넷을 쓰지 않는 옵션으로 진행하므로 결과는 같습니다</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>흔한 가정</th>
+<th>이렇게 확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>공인 IP가 없으니 밖으로 못 나간다</td>
+<td><code>30_net_check</code> 로 직접 불러 본다 — 12-12 시험: 공인 IP 없는 실습 서버도 외부 세 곳 「연결됨」</td>
+</tr>
+<tr>
+<td>막았다고 들었으니 막혔다</td>
+<td>막은 뒤 「막힘 3 · 연결됨 1」을 화면으로 확인하고, 날짜와 결과를 반입 기록에 남김</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="실습-3-b-패키지-오프라인-설치-30분">실습 3-B. 패키지 오프라인 설치 (30분)</h3>
+<pre><code class="language-bash">python course2/31_offline_install.py --only pip
+</code></pre>
+<ul>
+<li>화면에 실제로 실행되는 명령(<code>$ ...</code>)이 그대로 나옵니다 — 기관에서 손으로 칠 명령과 같습니다</li>
+<li>기대 결과: 가상환경 · 패키지 설치 모두 「성공」. 걸리는 시간: 패키지 1.8초 · 모델 등록 1.0초(수업 서버 1명 · 12-12), 31명이 각자 서버에서 동시에 설치 · 확인까지 해도 10명 중 9명이 33초 안(12-13) (참고 환경: 가상환경 10.5초 · 패키지 82.8초)</li>
+<li>각자 자기 서버에서 설치하므로 서로 느려지지 않습니다</li>
+</ul>
+<h3 id="3-2-실패-원인-찾기-강사-시연-15분">3-2. 실패 원인 찾기 — 강사 시연 (15분)</h3>
+<p>강사가 번들에서 휠 하나를 빼고 다시 설치해 실패 화면을 보여 줍니다.</p>
+<pre><code class="language-bash"># [강사] 시연용 복사본에서
+mkdir -p ~/bundle_시연 &amp;&amp; cp -r /opt/lab/bundle/wheels ~/bundle_시연/ &amp;&amp; mv ~/bundle_시연/wheels/numpy-* /tmp/
+python -m pip install --no-index --find-links ~/bundle_시연/wheels chromadb
+# → ERROR: Could not find a version that satisfies the requirement numpy ...
+</code></pre>
+<p><strong>읽는 법</strong>: 오류 문장 속 패키지 이름(numpy)이 빠진 휠입니다. 폐쇄망에서는 이 이름을 적어 <strong>인터넷 쪽에서 받아 다시 반입</strong>해야 합니다 — 그래서 반입 전에 인터넷 쪽에서 같은 명령으로 미리 설치해 보는 것이 가장 확실한 점검입니다.</p>
+<h3 id="3-3-모델-등록-강사를-따라-각자-15분">3-3. 모델 등록 — 강사를 따라 각자 (15분)</h3>
+<p><strong>먼저 강사 화면</strong>: 공용 GPU 서버에서 큰 모델을 등록합니다(수업 전에 해 두었고, 같은 명령을 다시 보여 줌).</p>
+<pre><code class="language-bash"># [강사] 공용 GPU 서버
+cd /opt/lab/bundle/models
+ollama create nier-llm -f Modelfile_qwen3_4b-instruct
+ollama list                    # nier-llm 이 보이면 등록 완료
+</code></pre>
+<p><strong>이제 각자</strong>: 내 서버에 작은 모델을 같은 방법으로 등록합니다.</p>
+<pre><code class="language-bash">python course2/31_offline_install.py --only model
+</code></pre>
+<p>화면에 나오는 <code>$</code> 줄이 스크립트가 대신 친 명령입니다 — 강사 화면의 명령과 비교해 봅니다.
+1. 내 서버에 Ollama를 켭니다 — <code>OLLAMA_HOST=127.0.0.1:11500 ollama serve</code> (내 계정으로, GPU 없이 CPU로)
+2. <code>ollama create nier-mini -f …/Modelfile_qwen2.5_1.5b-instruct</code> — 번들의 작은 모델을 등록</p>
+<p>바꿔 보기(직접 쳐 보기):</p>
+<pre><code class="language-bash">OLLAMA_HOST=127.0.0.1:11500 ollama list
+OLLAMA_HOST=127.0.0.1:11500 ollama run nier-mini &quot;폐쇄망을 한 문장으로 설명하세요&quot;
+</code></pre>
+<ul>
+<li>기대 결과(참고 환경(노트북 WSL, 12-02)): 등록 2.0초 「성공」 · <code>~/offline_lab/ollama_models</code> 941MB</li>
+<li>왜 작은 모델인가: 30명이 각자 큰 모델(2.5GB)을 등록하면 서버마다 디스크와 시간을 많이 씁니다. <strong>등록하는 방법은 모델 크기와 관계없이 같습니다</strong> — 기관에서는 큰 모델을 같은 명령으로 등록합니다</li>
+</ul>
+<h3 id="실습-3-c-설치-확인-내-모델과-공용-모델-견주기-15분">실습 3-C. 설치 확인 — 내 모델과 공용 모델 견주기 (15분)</h3>
+<pre><code class="language-bash">python course2/32_install_check.py
+</code></pre>
+<ul>
+<li>세 줄이 나옵니다: ① 오프라인 가상환경 chromadb·pypdf ② <strong>내가 등록한 nier-mini (내 서버 CPU)</strong> ③ <strong>강사가 등록한 nier-llm (공용 GPU)</strong> — 같은 질문 「폐쇄망이 무엇인지 한 문장으로」의 답과 속도</li>
+<li>기대 결과(참고 환경(노트북 WSL, 12-02)): ① 성공 · pypdf 7.1.0 · chromadb 1.5.9 ② 성공 · 1.94초 · 초당 14.9토큰 ③ 성공 / 수업 서버(12-12): ② 6.03초 · 초당 4.8토큰(내 서버 CPU) ③ 0.72초 · 초당 56.9토큰(공용 GPU)</li>
+<li>읽는 법: 수업 서버에서 공용 GPU의 4B가 내 CPU의 1.5B보다 초당 토큰이 약 12배였습니다(56.9 · 4.8). 모델이 더 큰데도 빠른 것은 GPU 덕분이고, 그래서 기관은 GPU 서버 한 대를 여럿이 나눠 쓰는 구성을 택합니다</li>
+<li>볼 것: 작은 모델(1.5B · CPU)도 답은 합니다. 답의 품질과 속도가 큰 모델(4B · GPU)과 어떻게 다른지 워크시트에 적습니다 — <strong>모듈 4부터는 모두 공용 nier-llm 을 씁니다</strong></li>
+<li><code>[X]</code> 면 화면의 오류 끝부분을 봅니다. 「No matching distribution」 → 번들에 그 휠이 빠졌다는 뜻입니다</li>
+</ul>
+<h3 id="확인-문제_1">확인 문제</h3>
+<ol>
+<li><code>pip install</code> 에 <code>--no-index</code> 를 붙이는 이유는 무엇입니까?</li>
+<li><code>ollama create</code> 에 쓰는 Modelfile 이 없으면 어떤 문제가 생길 수 있습니까?</li>
+</ol>
+<h3 id="결과-확인하기_2">결과 확인하기</h3>
+<ul>
+<li>[ ] 외부 「막힘」 · 안쪽 「연결됨」을 확인했다</li>
+<li>[ ] 패키지 설치 「성공」</li>
+<li>[ ] <code>nier-mini</code> 를 등록했다</li>
+<li>[ ] 내 모델과 공용 모델의 속도 · 답을 워크시트에 적었다</li>
+<li>[ ] <code>check.py 3</code> 이 <code>[OK]</code></li>
+</ul>
+<p><strong>남는 것</strong> — <code>results/설치_점검.csv</code> — <strong>설치 점검 통과</strong> · 내 서버의 <code>nier-mini</code>(오늘만 씀)</p>
+<p><strong>다음으로</strong> — 7교시 모듈 4 에서 도우미를 <strong>주소로 부르는 법</strong>을 익힙니다 — 내일 RAG 와 일괄 요약이 이 주소를 씁니다</p>
+<h2 id="모듈-4-ollama-서빙과-api-호출-2h-이론-30-실습-70">모듈 4. Ollama 서빙과 API 호출 (2H · 이론 30 / 실습 70)</h2>
+<blockquote>
+<p><strong>도우미 진행판</strong> — 도우미를 <strong>주소로 부르는 법</strong>을 익힙니다. 내일 RAG와 일괄 요약이 이 주소를 씁니다</p>
+<p><strong>남는 것</strong> — <code>results/api_call.csv</code> · <strong><code>results/폐쇄망_반입_체크리스트.md</code></strong> — 기관에 그대로 가져가는 1일차 결과물 · <strong>순서</strong> — LLM 서버 = 주방 → 4-A 두 가지 API → OpenAI 호환이 중요한 까닭 → 4-B 반 전체가 동시에 → vLLM 시연 → 4-C 체크리스트 → 정리</p>
+</blockquote>
+<h3 id="이-모듈을-마치면_3">이 모듈을 마치면</h3>
+<ul>
+<li>LLM 서버가 하는 일(모델을 올려 두고 요청을 받아 답을 돌려주기)을 설명할 수 있습니다</li>
+<li>같은 서버를 두 가지 API(Ollama 고유 · OpenAI 호환)로 부르고, OpenAI 호환이 왜 중요한지 말할 수 있습니다</li>
+<li>여러 명이 동시에 부를 때 무엇이 달라지는지 반 전체 실험으로 확인하고, 1일차 결과로 폐쇄망 반입 체크리스트를 완성합니다</li>
+</ul>
+<h3 id="4-1-llm-서버-식당-주방-10분">4-1. LLM 서버 — 식당 주방 (10분)</h3>
+<figure><a href="assets/img/c2_06.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c2_06.png" alt="그림 C2-5. LLM 서버 한 대를 여러 프로그램이 부른다" loading="lazy"></a><figcaption>그림 C2-5. LLM 서버 한 대를 여러 프로그램이 부른다</figcaption></figure>
+<p class="read"><strong>그림 C2-5 읽는 법</strong> — 가운데가 폐쇄망 서버의 Ollama입니다. 모델을 GPU에 올려 두고 주소로 요청을 기다립니다. 왼쪽의 여러 프로그램(파이썬 스크립트, 브라우저 화면, 기존 OpenAI용 프로그램)은 모두 <strong>주소로 질문을 보내고 답을 받을 뿐</strong> 모델을 직접 갖지 않습니다. 위 길은 Ollama 고유 주소(<code>/api/chat</code>), 아래 길은 OpenAI와 같은 모양의 주소(<code>/v1/chat/completions</code>)입니다. <strong>지금 여러분의 실습 서버가 바로 왼쪽 「프로그램」 자리</strong>이고, 공용 GPU 서버의 Ollama가 가운데 자리입니다.</p>
+<p><strong>비유 — 식당 주방.</strong> 손님(프로그램)은 주방(GPU)에 들어가지 않고 주문서(요청)를 넣고 음식(답)을 받습니다. 주문서 양식이 두 가지(Ollama식·OpenAI식)라도 같은 주방이 요리합니다. 손님이 한꺼번에 몰리면 한 그릇 나오는 시간이 길어집니다 — 실습 4-B.</p>
+<p><strong>Ollama와 vLLM — 둘 다 「LLM 서버 프로그램」.</strong> 모델 파일만으로는 답이 나오지 않습니다. 파일을 GPU 메모리에 올려 두고, 주소를 열어 질문을 받고, 계산해서 답을 돌려주는 프로그램이 있어야 합니다. 우리 수업의 공용 서버는 <strong>Ollama</strong>를 씁니다 — 설치가 쉽고, 4bit로 줄인 GGUF 파일 하나로 작은 GPU나 CPU에서도 돌아갑니다. 4-3에서는 여럿이 함께 쓰는 서비스용 주방인 <strong>vLLM</strong>을 봅니다.</p>
+<h3 id="실습-4-a-두-가지-api로-부르기-25분">실습 4-A. 두 가지 API로 부르기 (25분)</h3>
+<pre><code class="language-bash">python course2/40_api_call.py
+python course2/40_api_call.py --q &quot;BOD가 무엇인지 두 문장으로&quot;     # 바꿔 보기
+</code></pre>
+<ul>
+<li>결과: <code>results/api_call.csv</code> — 방식별 걸린 초·생성 토큰·답 앞부분, 그리고 다른 PC에서 부를 <code>curl</code> 명령</li>
+<li>기대 결과(참고 환경, nier-llm): ① <code>/api/chat</code> 3.01초 · ② <code>/v1</code> 3.54초 — 수업 서버 공용 GPU(12-12, 1명): ① 2.06초 · ② 2.01초</li>
+<li>⚠️ <strong>같은 모델인데 두 답이 달랐습니다.</strong> 시험에서 ②는 「총인은 … 질소의 형태」라고 틀리게 답했습니다(총인은 인(P)의 총량). 두 주소는 받는 설정 칸이 조금씩 달라(예: 문맥 길이는 <code>/v1</code> 로 정할 수 없음 [R-9]) 답이 달라질 수 있습니다 — <strong>어느 주소로 부르든 사실은 원문으로 확인합니다</strong>(과정 1 모듈 6과 같은 교훈)</li>
+</ul>
+<h3 id="4-2-openai-호환이-중요한-까닭-10분">4-2. OpenAI 호환이 중요한 까닭 (10분)</h3>
+<p>OpenAI 호환 주소(<code>/v1/…</code>)는 <strong>「주문서 양식의 표준」</strong> 입니다. 이 양식을 받는 서버라면 어느 것이든, 이 양식으로 만든 프로그램을 그대로 붙일 수 있습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>붙일 수 있는 것</th>
+<th>예</th>
+<th>바꿀 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>채팅 화면</td>
+<td>브라우저에서 쓰는 사내 챗 화면(오픈소스 도구 다수)</td>
+<td>서버 주소 한 줄</td>
+</tr>
+<tr>
+<td>문서 도구·개발 도구</td>
+<td>OpenAI용 파이썬 라이브러리로 만든 프로그램</td>
+<td>주소(<code>base_url</code>)와 모델 이름</td>
+</tr>
+<tr>
+<td>다른 서빙 도구</td>
+<td>4-3의 vLLM</td>
+<td>프로그램은 그대로</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>기관에서 얻는 것</strong>: 처음에는 Ollama로 작게 시작하고, 사용자가 늘면 서빙 도구를 바꾸고, 더 좋은 모델이 나오면 모델을 바꿔도 — <strong>연구자가 쓰는 프로그램은 그대로</strong> 둘 수 있습니다 <span class="tag op">의견</span>.</p>
+<h3 id="실습-4-b-반-전체가-동시에-부르면-20분">실습 4-B. 반 전체가 동시에 부르면 (20분)</h3>
+<p>기준 환경에서는 공용 GPU 한 장의 Ollama를 다수의 이용자가 함께 씁니다(이용자 수는 그날 받은 GPU와 배정에 따라 달라짐). 이 구성 자체를 실험 장비로 씁니다.</p>
+<ol>
+<li><strong>혼자일 때</strong> — 각자 <code>python course2/40_api_call.py</code> 를 한 번 실행하고 ① 걸린 초를 워크시트에 적습니다(사람마다 시각이 달라 대개 혼자)</li>
+<li><strong>다 함께</strong> — 강사 신호 「하나, 둘, 셋」에 맞춰 <strong>반 전체가 동시에</strong> 같은 명령을 실행하고 걸린 초를 적습니다</li>
+<li><strong>강사 화면</strong> — 강사가 한 GPU에 일부러 몰아 봅니다
+   <code>bash
+   python course2/41_load_test.py --levels 1,4,8,16     # [강사]</code>
+   동시 요청 수가 늘 때 요청당 시간과 전체 처리량(초당 토큰)이 어떻게 바뀌는지 봅니다 — 수업 서버 12-13(qwen3:4b-instruct = nier-llm과 같은 4B · 동시 처리 4 · 답 200토큰): 동시 1 · 4 · 8 · 16개에 요청당 3.0 · 5.2 · 7.9 · 13.3초, 전체 초당 토큰 66 · 153 · 152 · 149 — <strong>동시 4개부터 약 150에서 평평</strong> (기준 환경 12-04 · 동시 처리 8: 요청당 1.8→7.9초, 전체 초당 토큰 65.9→147.3)</li>
+</ol>
+<ul>
+<li>결과: <code>results/api_call.csv</code> (각자) · <code>results/load_test.csv</code> (강사)</li>
+<li>볼 것: 함께 부르면 한 사람 몫은 느려지지만, 서버 전체가 처리하는 양은 늘어나는가? — 이것이 <strong>「동시 사용 인원 × 기대 응답 시간」을 정해야 하는 까닭</strong>입니다(체크리스트 4번)</li>
+<li>참고 환경(노트북 GPU 4GB): 동시 1개 요청당 3.2초 → 2개 4.2초 → 4개 7.1초, 전체 초당 토큰 36.5~38.2로 거의 같음 — 참고 환경은 동시에 처리하지 않고 줄을 세웠습니다. 공용 서버는 GPU마다 동시 처리 수(<code>OLLAMA_NUM_PARALLEL</code>, 수업 서버 4)를 정해 두었고, 그보다 많은 요청은 줄을 섭니다 — 4-3에서 이 곡선을 vLLM과 나란히 놓습니다</li>
+</ul>
+<h3 id="4-3-큰-규모-서빙-vllm-강사-시연-15분">4-3. 큰 규모 서빙 — vLLM 강사 시연 (15분)</h3>
+<p>연구실 수십 명이 함께 쓰면 Ollama 대신 <strong>vLLM</strong> 같은 서빙 전용 도구를 씁니다. 비유하면 Ollama는 <strong>캡슐 커피머신</strong>(누구나 바로 쓰고 한 번에 몇 잔), vLLM은 <strong>카페의 대형 에스프레소 머신</strong>(설치와 관리는 어렵지만 여러 잔을 함께)입니다.</p>
+<p>vLLM이 여럿을 함께 받는 비결은 두 가지입니다 [R-16].
+- <strong>여러 요청을 묶어 한 번에 계산</strong> — 주방장이 주문을 하나씩 만들지 않고 같은 냄비에 여러 그릇을 함께 끓이는 것과 같습니다
+- <strong>답을 만드는 동안 쌓이는 중간 계산값을 메모리에 빈틈없이 배치</strong> — 같은 GPU 메모리로 더 많은 요청을 함께 받습니다</p>
+<p>대신 원본(safetensors) 모델과 큰 GPU 메모리, 서로 맞는 드라이버 · 패키지 판이 필요합니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Ollama</th>
+<th>vLLM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>모델 파일</td>
+<td>GGUF 하나</td>
+<td>safetensors (원본)</td>
+</tr>
+<tr>
+<td>반입·설치</td>
+<td>쉬움</td>
+<td>패키지·드라이버 조건이 까다로움</td>
+</tr>
+<tr>
+<td>동시 사용</td>
+<td>소수</td>
+<td>다수(묶어서 처리)</td>
+</tr>
+<tr>
+<td>API</td>
+<td>고유 + OpenAI 호환</td>
+<td>OpenAI 호환</td>
+</tr>
+</tbody>
+</table></div>
+<p>공통점: <strong>둘 다 OpenAI 호환 주소를 내므로</strong>(4-2), 처음에 Ollama로 만든 프로그램을 나중에 vLLM으로 옮겨도 주소만 바꾸면 됩니다.</p>
+<p>수업 서버에서 잰 예(12-13, T4 한 장, 같은 질문에 200토큰씩 답, <code>/v1</code> 주소로 같은 프로그램):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>동시 요청</th>
+<th>vLLM · Qwen3-1.7B 원본(fp16) 요청당</th>
+<th>전체 초당 토큰</th>
+<th>공용 Ollama · qwen3:4b-instruct 요청당</th>
+<th>전체 초당 토큰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3.5초</td>
+<td>57</td>
+<td>3.0초</td>
+<td>66</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3.9초</td>
+<td>206</td>
+<td>5.2초</td>
+<td>153</td>
+</tr>
+<tr>
+<td>8</td>
+<td>4.0초</td>
+<td>396</td>
+<td>7.9초</td>
+<td>152</td>
+</tr>
+<tr>
+<td>16</td>
+<td>4.4초</td>
+<td>724</td>
+<td>13.3초</td>
+<td>149</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>읽는 법: 두 모델은 크기와 파일 형식이 달라 한 요청의 빠르기를 견주는 표가 아닙니다. <strong>동시 요청이 늘 때의 모양</strong>을 봅니다 — vLLM은 요청을 묶어 계산해 요청당 시간이 거의 그대로이고 전체 처리량이 함께 늘었습니다. Ollama는 동시 4개부터 전체 처리량이 약 150에서 멈추고 나머지는 줄을 섭니다(4-B와 같은 곡선)</li>
+<li>혼자 물을 때는 차이가 없거나 오히려 Ollama가 조금 빨랐습니다(3.0초 · 3.5초). vLLM의 장점은 <strong>여럿이 함께 쓸 때</strong> 나타납니다</li>
+<li>이 표의 한계: 질문 한 종류로, GPU 한 장(T4)에서 잰 값입니다. Ollama가 약 150에서 멈춘 데는 동시 처리 수를 4로 정해 둔 영향도 있습니다</li>
+<li>설치 조건도 결과입니다: 수업 서버의 GPU 드라이버로는 최신 vLLM을 쓸 수 없어 예전 판(0.8.5)을 따로 설치했고, 함께 깔린 패키지(transformers) 판도 내려야 켜졌습니다. T4에서는 fp16만 됩니다. 폐쇄망이라면 이렇게 서로 맞는 판을 <strong>한 벌로</strong> 반입해야 합니다 — 모듈 1-5 「모델 파일 하나가 아니다」와 같은 이야기입니다</li>
+</ul>
+<p><strong>이 시연에서 가져갈 것</strong>
+1. 몇 명이 쓰면 Ollama로 충분하고, 수십 명이 함께 쓰는 서비스라면 서빙 도구를 생각합니다 — 판단 기준은 현장 적용 체크리스트의 「동시에 쓸 인원과 기대 응답 시간」입니다
+2. vLLM은 정해 준 비율만큼 GPU 메모리를 <strong>처음부터 잡아 두고, 쉬는 동안에도 놓지 않습니다</strong>(수업 서버: 켜자 5.75GB → 11.5GB). GPU를 나눠 쓰는 곳에서는 미리 계획합니다
+3. 설치 조건이 곧 비용입니다 — 드라이버 · 패키지 · GPU 세대가 맞아야 켜집니다
+4. 처리량이 품질은 아닙니다 — 시연의 1.7B 답에 한자가 섞여 나왔습니다(12-13). 빨리 많이 답하는 것과 답이 맞는 것은 따로 봅니다</p>
+<h3 id="실습-4-c-폐쇄망-반입-체크리스트-완성-15분">실습 4-C. 폐쇄망 반입 체크리스트 완성 (15분)</h3>
+<pre><code class="language-bash">python course2/42_checklist.py
+</code></pre>
+<ul>
+<li>결과: <code>results/폐쇄망_반입_체크리스트.md</code> — 1일차 결과 표로 확인되는 6칸은 자동으로 [x], 기관이 정할 칸은 [ ]</li>
+<li>기대 결과: <code>자동 확인 6/6</code>. 빈칸(승인자·악성코드 검사·접근 범위…)은 각자 우리 기관 기준으로 채웁니다 — <strong>기관에 그대로 가져가는 1일차 결과물</strong></li>
+</ul>
+<h3 id="정리-5분_1">정리 (5분)</h3>
+<ul>
+<li>워크시트 모듈 4의 두 표(API 호출 · 동시 요청)를 채웠는지 확인합니다</li>
+<li>한 줄 정리: 서버는 주소로 부릅니다 → OpenAI 호환이면 프로그램은 그대로입니다 → 함께 부르면 줄을 섭니다 → 쓰는 사람이 많아지면 서빙 도구를 바꿉니다</li>
+<li>처음에는 Ollama로 작게 시작하고, 쓰는 사람이 많아지면 같은 프로그램 그대로 서버만 vLLM으로 바꿀 수 있습니다. 다만 설치 조건과 GPU 메모리를 미리 계획합니다 <span class="tag op">의견</span></li>
+</ul>
+<h3 id="확인-문제_2">확인 문제</h3>
+<ol>
+<li>OpenAI 호환 주소(<code>/v1</code>)가 있으면 무엇이 편합니까?</li>
+<li>서버 밖 PC에서 Ollama를 부를 수 있게 열면 무엇을 함께 정해야 합니까?</li>
+<li>동시 요청이 16개로 늘었을 때 vLLM과 Ollama의 요청당 시간은 어떻게 달랐고, 왜 그렇습니까? (4-3 시연)</li>
+</ol>
+<h3 id="현장-적용-체크리스트_2">현장 적용 체크리스트</h3>
+<ul>
+<li>[ ] 서버를 부를 수 있는 PC를 방화벽으로 정해 두었는가</li>
+<li>[ ] 동시에 쓸 인원과 기대 응답 시간을 정했는가</li>
+</ul>
+<h3 id="결과-확인하기_3">결과 확인하기</h3>
+<ul>
+<li>[ ] 두 API 의 걸린 초와 답을 적었다</li>
+<li>[ ] 혼자 · 다 함께의 걸린 초를 워크시트에 적었다</li>
+<li>[ ] vLLM 시연에서 동시 16개일 때 차이를 적었다</li>
+<li>[ ] 체크리스트 자동 확인 6/6 · 빈칸을 채웠다</li>
+<li>[ ] <code>check.py 4</code> 가 <code>[OK]</code></li>
+</ul>
+<p><strong>남는 것</strong> — <code>results/api_call.csv</code> · <code>results/폐쇄망_반입_체크리스트.md</code> — <strong>기관에 가져가는 1일차 결과물</strong></p>
+<p><strong>다음으로</strong> — 내일(12-17)은 오늘 세운 서버를 <strong>연구 문서에 붙여</strong> 일괄 요약과 RAG 를 만듭니다. 결과는 강사가 모아 내일 아침 서버에 되돌려 넣습니다</p>
+<h2 id="참고문헌출처">참고문헌·출처</h2>
+<ul>
+<li>[R-1]~[R-5]: <code>과정1_1일차.md</code>·<code>과정1_2일차.md</code> 참조 (Qwen3 Apache-2.0, EXAONE NC, bge-m3 MIT)</li>
+<li>[R-9] Ollama 문서 「OpenAI compatibility」 — 2026-11-16 확인: <code>/v1/chat/completions</code>·<code>/v1/embeddings</code> 등 지원, 요청 칸 temperature·max_tokens·seed 지원, 문맥 길이(num_ctx)는 OpenAI 방식에 칸이 없어 Modelfile 로 정함 (https://docs.ollama.com/api/openai-compatibility) [1차]</li>
+<li>[R-10] pip 문서 「pip install」 — 2026-11-16 확인: <code>--no-index</code> 「Ignore package index (only looking at --find-links URLs instead)」 (https://pip-python3.readthedocs.io/en/latest/reference/pip_install.html — pip 공식 문서의 사본 사이트) [2차 · 원문 pip.pypa.io 로 다시 확인 권장]</li>
+<li>[R-16] Kwon 외 「Efficient Memory Management for Large Language Model Serving with PagedAttention」(SOSP 2023, https://arxiv.org/abs/2309.06180) — 2026-12-13 확인: vLLM 원 논문, 요청을 묶어 처리하고 중간 계산값(KV 캐시) 메모리 낭비를 줄임</li>
+<li>[R-17] 카카오클라우드 문서 「Security Group」(https://docs.kakaocloud.com/en/service/networking/vpc/main/vpc-security-group) — 2026-12-13 확인: 보안 그룹은 상태 기반, 허용한 요청의 응답은 규칙과 관계없이 허용</li>
+<li>[R-13]~[R-15]: <code>과정1_1일차.md</code> 참조 (N2SF 가이드라인 본문 · 부록2 모델 2·6 · 기본지침 개정 보도). 부록2 모델 11 「정보 연계를 위한 CDS 구성」은 파일 제목만 확인(<code>00_받은것/(부록2)…zip</code>, 2025-09-23)</li>
+<li>qwen2.5:1.5b-instruct 라이선스 Apache-2.0 — <code>10_실습/common/config.json</code> licenses 메모(Qwen2.5 0.5B·1.5B·7B 등)</li>
+</ul></article>
+<footer>원고·그림 원본은 강사 저장소에서 관리합니다 · 실습 숫자 가운데 「강사 PC 시험값」은 실습 서버 값과 다를 수 있습니다</footer></main>
+<script src="assets/site.js"></script>
+</body></html>

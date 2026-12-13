@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과정 2 · 폐쇄망 LLM 구축·활용 · 2일차 수업 진행 · 국립환경과학원 연구자 대상 AI 전문교육</title>
+<style>
+:root{--bg:#fff;--fg:#1f2328;--sub:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--acc:#0f6e56;--acc-d:#0a4f3e;--acc-s:#e3f2ec;--acc2:#534ab7;--acc2-s:#eeedfa;--warn:#9a6700;--warnbg:#fff8c5;--chk:#a32d2d;--chkbg:#fcebeb;--r:12px}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--sub:#9198a1;--line:#30363d;--soft:#161b22;--acc:#3fb68b;--acc-d:#2a8a68;--acc-s:#10291f;--acc2:#a5a0f0;--acc2-s:#1d1b3a;--warn:#d29922;--warnbg:#2b2110;--chk:#f47067;--chkbg:#2d1414}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--acc)}
+button{font:inherit;cursor:pointer}
+code{font-family:"D2Coding",Consolas,"SFMono-Regular",monospace;font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:.05em .35em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+/* 머리 */
+.hd{background:var(--acc-d);color:#fff}
+.hd .wrap{display:flex;align-items:flex-end;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.hd .k{font-size:14px;opacity:.85}
+.hd h1{margin:2px 0 2px;font-size:30px;line-height:1.3}
+.hd .m{font-size:15px;opacity:.9}
+.hd .sp{flex:1}
+.tg{display:flex;gap:4px;background:rgba(255,255,255,.14);border-radius:999px;padding:4px}
+.tg button{border:0;background:transparent;color:#fff;border-radius:999px;padding:7px 16px;font-size:15px}
+.tg button.on{background:#fff;color:var(--acc-d);font-weight:700}
+.home-b{border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:999px;padding:7px 16px}
+.home-b.on{background:#fff;color:var(--acc-d);font-weight:700}
+.bar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:44px;font-size:14px}
+.bar .brand{font-weight:700;color:var(--fg);text-decoration:none}
+.bar details{position:relative}
+.bar summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:2px 10px;background:var(--soft)}
+.bar summary::-webkit-details-marker{display:none}
+.bar nav{position:absolute;top:34px;left:0;width:330px;max-height:70vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.bar nav a{display:block;padding:4px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+.bar nav a.on{background:var(--acc);color:#fff}
+.bar nav .grp{margin:10px 8px 2px;color:var(--sub);font-size:12px;font-weight:700}
+.now{margin-left:auto;color:var(--sub)}
+.now b{color:var(--acc)}
+/* 시간표 띠 */
+.tl{border-bottom:1px solid var(--line);background:var(--bg)}
+.tl .wrap{padding-top:16px;padding-bottom:14px}
+.track{display:grid;gap:6px;position:relative}
+.slot{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--soft);text-align:left;color:var(--fg);min-height:86px;position:relative}
+.slot .t{font-size:13px;color:var(--sub)}
+.slot .n{font-weight:700;font-size:15px}
+.slot .x{font-size:13px;line-height:1.4;margin-top:2px}
+.slot.m1{border-top:4px solid var(--acc)}.slot.m2{border-top:4px solid var(--acc2)}
+.slot.on{outline:3px solid var(--acc);background:var(--acc-s)}
+.slot.lunch{background:transparent;border-style:dashed;text-align:center;color:var(--sub);cursor:default}
+.slot .live{position:absolute;top:6px;right:8px;font-size:11px;font-weight:700;color:#fff;background:var(--chk);border-radius:999px;padding:0 7px}
+.slot .out{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:0 7px}
+.bands{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.band{flex:1;min-width:260px;border-radius:8px;padding:6px 12px;font-size:14px;background:var(--soft)}
+.band.w{background:var(--warnbg)}
+.band b{margin-right:4px}
+/* 본문 */
+main .wrap{padding-top:22px;padding-bottom:80px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;background:var(--bg)}
+.card.soft{background:var(--soft);border-color:transparent}
+.card h3{margin:0 0 8px;font-size:17px}
+.card .lab{font-size:13px;font-weight:700;color:var(--acc)}
+.prog{font-size:26px;font-weight:800;color:var(--acc);margin:2px 0}
+.pbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:10px}
+.pbar i{display:block;height:100%;background:var(--acc);width:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+.chk input{width:18px;height:18px;margin-top:4px;accent-color:var(--acc);flex:none}
+.chk.done span{color:var(--sub);text-decoration:line-through}
+.field{display:block;margin:6px 0}
+.field span{display:block;font-size:13px;font-weight:700}
+.field input{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;background:var(--bg);color:var(--fg)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 12px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:8px 12px;border-bottom:3px solid transparent;color:var(--sub);font-weight:700}
+.tabs button.on{color:var(--fg);border-color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft)}
+.scroll{overflow-x:auto}
+.mh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.mh h2{margin:0;font-size:28px;line-height:1.3}
+.mh .tm{color:var(--sub)}
+.goals{margin:6px 0 16px;color:var(--sub);font-size:15px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:16px;align-items:start}
+.side{display:flex;flex-direction:column;gap:14px;position:sticky;top:56px}
+.side .card{padding:14px 16px}
+.side h3{font-size:16px}
+.side ul{margin:0;padding-left:18px}
+.step{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 18px;margin-bottom:12px;background:var(--bg);display:grid;grid-template-columns:40px 1fr;gap:12px}
+.step.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-s)}
+.step .no{width:34px;height:34px;border-radius:50%;background:var(--acc-d);color:#fff;display:grid;place-items:center;font-weight:700}
+.step.listen .no{background:var(--sub)}
+.step.demo .no{background:var(--acc2)}
+.step h4{margin:0;font-size:19px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.step .clk{font-size:14px;color:var(--sub);font-weight:400}
+.kind{font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;vertical-align:2px}
+.kind.k-listen{background:var(--soft);color:var(--sub)}
+.kind.k-do{background:var(--acc-s);color:var(--acc)}
+.kind.k-demo{background:var(--acc2-s);color:var(--acc2)}
+.kind.k-check{background:var(--warnbg);color:var(--warn)}
+.scr{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.scr span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;background:var(--soft)}
+.scr span::before{content:"●";color:var(--acc);margin-right:5px;font-size:10px;vertical-align:1px}
+.scr em{font-style:normal;font-size:13px;font-weight:700;color:var(--chk);margin-right:2px;align-self:center}
+.do{margin:6px 0 0;padding-left:20px}
+.do li{margin:2px 0}
+.do li b.sc{font-size:12px;color:var(--acc2);background:var(--acc2-s);border-radius:4px;padding:0 6px;margin-right:6px;font-weight:700}
+pre{position:relative;background:#0d1117;color:#e6edf3;border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.55;margin:10px 0;font-size:14px}
+pre code{background:none;border:0;padding:0;color:inherit}
+pre .c{color:#8b949e}
+.copy{position:absolute;top:8px;right:8px;border:1px solid #30363d;background:#21262d;color:#e6edf3;border-radius:6px;font-size:12px;padding:3px 9px}
+.box{border-radius:8px;padding:10px 14px;margin-top:10px;font-size:15px}
+.box.exp{background:var(--soft)}
+.box.wait{background:var(--warnbg)}
+.box.read{background:var(--acc-s)}
+.box .h{font-weight:700;font-size:13px;display:block;margin-bottom:2px}
+.box ul{margin:2px 0 0;padding-left:18px}
+.teach{border:1px dashed var(--chk);background:var(--chkbg);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:14px}
+.teach b{color:var(--chk)}
+.nav2{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}
+.nav2 button{border:1px solid var(--acc);background:var(--bg);color:var(--acc);border-radius:999px;padding:7px 18px;font-weight:700}
+.nav2 button.pri{background:var(--acc);color:#fff}
+.nav2 button:disabled{opacity:.35;cursor:default}
+.pstep{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.pstep i{display:block;height:100%;background:var(--acc)}
+.next{border-left:4px solid var(--acc2);background:var(--acc2-s);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:16px}
+.ops{margin-top:22px}
+.ops h3{color:var(--chk)}
+.badge{display:inline-block;margin:0 0 12px;padding:4px 10px;border-radius:6px;background:var(--chkbg);color:var(--chk);font-weight:700;font-size:14px}
+footer{color:var(--sub);font-size:13px;border-top:1px solid var(--line);margin-top:40px;padding-top:12px}
+@media (max-width:600px){.now{display:none}.bar .brand{font-size:13px}}
+@media (max-width:980px){.layout{grid-template-columns:1fr}.side{position:static}.grid3{grid-template-columns:1fr}.track{grid-template-columns:repeat(3,1fr)!important}.hd h1{font-size:24px}}
+@media print{.bar,.tg,.home-b,.copy,.nav2{display:none}.side{position:static}}
+</style>
+</head><body>
+<div class="bar"><div class="wrap">
+<details><summary>☰ 메뉴</summary><nav><a class="home" href="index.html">처음 화면</a>
+<div class="grp">수업 진행 — 그날 켜 두기</div>
+<a class="" href="class-c1-day1.html">12-14(월) 과정 1 · 1일차</a>
+<a class="" href="class-c1-day2.html">12-15(화) 과정 1 · 2일차</a>
+<a class="" href="class-c2-day1.html">12-16(수) 과정 2 · 1일차</a>
+<a class="on" href="class-c2-day2.html">12-17(목) 과정 2 · 2일차</a>
+<div class="grp">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</div>
+<a class="" href="c1-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c1-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c1-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c1-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c1-worksheet.html">워크시트 (입력·저장)</a>
+<div class="grp">과정 2 · 폐쇄망 LLM 구축·활용 (12-16~17)</div>
+<a class="" href="c2-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c2-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c2-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c2-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c2-worksheet.html">워크시트 (입력·저장)</a>
+<div class="grp">참고</div>
+<a class="" href="sources.html">출처 목록</a></nav></details>
+<a class="brand" id="brand" href="index.html"></a>
+<span class="now" id="now"></span>
+</div></div>
+<header class="hd"><div class="wrap">
+<div><div class="k" id="hk"></div><h1 id="ht"></h1><div class="m" id="hm"></div></div>
+<div class="sp"></div>
+<button class="home-b" id="bHome">처음</button>
+<div class="tg" role="group" aria-label="보기 방식"><button id="bAll">전체 보기</button><button id="bOne">한 단계씩</button></div>
+</div></header>
+<section class="tl"><div class="wrap"><div class="track" id="track"></div><div class="bands" id="bands"></div></div></section>
+<main><div class="wrap" id="main">가이드를 불러오는 중입니다.</div></main>
+<script>
+const DATA={"id": "c2d2", "course": "과정 2 · 폐쇄망 LLM 구축·활용", "day": "2일차", "title": "연구 문서에 붙여 쓴다", "date": "12-17(목)", "iso": "2026-12-17", "hours": "09:00~17:50 · 점심 12:00~13:00", "periods": [{"start": "09:00", "label": "일괄 요약 · JSON"}, {"start": "10:00", "label": "우리 업무 칸 · 사람 확인"}, {"start": "11:00", "label": "벡터DB 만들기 · 찾기"}, {"start": "13:00", "label": "PDF · 꼬리표 → RAG", "mod": 6}, {"start": "14:00", "label": "RAG 질문 · 근거 규칙"}, {"start": "15:00", "label": "조별 설정 비교"}, {"start": "16:00", "label": "틀린 질문 → 운영 네 가지", "mod": 7}, {"start": "17:00", "label": "운영 점검 · 계획서 · 결과 받기"}], "lunch": {"after": 3, "time": "12:00~13:00"}, "bands": [{"label": "공용 GPU 몰림 구간", "note": "1교시 5-A 일괄 요약 · 5~6교시 7-B 조별 비교 — 반 전체가 공용 nier-llm 을 함께 부릅니다", "warn": true}, {"label": "마지막 날", "note": "8교시 마무리에 내 결과 전체를 `내결과.zip` 하나로 내려받습니다"}], "outputs": [{"no": "①", "name": "일괄 요약표", "short": "일괄 요약", "where": "`results/일괄요약.csv` · `.json`", "period": 1}, {"no": "②", "name": "색인(벡터DB)", "short": "색인", "where": "내 서버 `vectordb/` · `results/index_info.csv`", "period": 3}, {"no": "③", "name": "RAG 평가표", "short": "평가표", "where": "`results/rag_compare.csv` · 칠판 표", "period": 6}, {"no": "④", "name": "업무 적용 계획서", "short": "계획서", "where": "`results/운영_점검표.md` 3절", "period": 8}, {"no": "⑤", "name": "내 결과 전체", "short": "내결과.zip", "where": "JupyterLab 에서 내려받기", "period": 8}], "prep": {"title": "시작 전 (1교시 첫 5분)", "items": ["같은 안내지 주소로 접속 · JupyterLab 에서 Terminal", "`cd ~/lab` → `python course2/check.py` → 어제 모듈 1~4 줄이 `[OK]`(오늘 모듈은 아직 `[X]` 가 정상)", "접속 안내지에서 내 **조**(1~4조)를 확인 — 7-B 에서 씁니다", "과정 1 워크시트 5번 네 칸 문장 · 8-B 업무 과제 한 줄을 옆에 둠"], "note": "어제 결과는 강사가 모아 두었다가 오늘 아침 서버에 되돌려 넣었습니다. 모듈 1~4 가 `[X]` 면 손을 듭니다"}, "me": [{"key": "s", "label": "내 서버 번호", "ph": "예: s07"}, {"key": "gpu", "label": "내 공용 GPU 서버 (점검 첫 줄의 gpuN)", "ph": "예: gpu1"}, {"key": "memo", "label": "메모", "ph": "선택"}], "screens": {"강사 화면": {"where": "앞 화면", "how": "듣는 단계 — 손을 놓고 봅니다"}, "수업 가이드": {"where": "이 페이지(브라우저 탭 하나)", "how": "명령의 「복사」를 누르는 곳"}, "접속 안내지": {"where": "책상 위 종이 한 장", "how": "내 번호(sNN) · 주소 · 토큰 — 토큰은 다른 사람에게 보여 주지 않습니다"}, "JupyterLab": {"where": "안내지 주소를 연 브라우저 탭", "how": "왼쪽 파일 목록(`course1/` · `results/`) · 오른쪽 작업 칸"}, "터미널": {"where": "JupyterLab → File → New → Terminal", "how": "검은 화면 · 명령을 붙여 넣고(Ctrl + V, 안 되면 Shift + Insert) Enter"}, "결과 표": {"where": "JupyterLab 왼쪽 `results/` 폴더", "how": "`.csv` 를 두 번 누르면 표로 열림"}, "워크시트": {"where": "이 사이트 「워크시트」(입력하면 자동 저장) 또는 인쇄본", "how": "실습 번호(1-A · 2-A …)로 칸을 찾음"}, "결과 문서(.md)": {"where": "JupyterLab 왼쪽 `results/` 의 `운영_점검표.md`", "how": "두 번 누르면 고치는 화면 · 마우스 오른쪽 → Open With → Markdown Preview 로 보기"}, "원본 PDF": {"where": "JupyterLab 왼쪽 `course2/data/` 의 PDF(종합보고서)", "how": "두 번 누르면 새 탭에 열림 — 6-C 에서 꺼낸 글자와 나란히 봄"}}, "rules": ["**모든 실습은 세 단계** — ① 실행(명령 「복사」 → 터미널에 붙여 넣기 → Enter) ② 확인(끝의 `[OK]` / `[X]`) ③ 바꿔 보기(「바꿔 보기」 명령 한두 개만)", "`[X]` 가 나오면 화면의 「해결:」 문장을 먼저 읽고, 그래도 안 되면 **서버 번호를 말하고** 손을 듭니다", "과정 2 는 `gpu_run` 을 쓰지 않습니다 — 생성은 공용 서버의 `nier-llm` 을 주소로 부릅니다", "**이 과정의 약속** — 인터넷이 열려 있어도 **인터넷을 쓰지 않는 방법으로만** 설치 · 실행합니다(기관 폐쇄망에서도 똑같이 되게)", "모듈이 끝나면 `python course2/check.py <모듈 번호>` · 앞 모듈을 못 끝냈으면 강사 안내 뒤 `python course2/reset.py <다음 모듈 번호>`", "기관 자료 · 실제 연구 자료는 넣지 않습니다 — 실습 문서는 모두 연습용 가상 문서입니다"], "stuck": [["주소를 열면 「연결이 비공개로 설정되어 있지 않습니다」", "수업용 인증서라서 나옵니다 — 「고급」 → 맨 아래 「…(으)로 이동」(엣지는 「계속」)"], ["토큰(비밀번호)을 묻는 화면", "접속 안내지의 토큰을 붙여 넣습니다"], ["명령을 쳤는데 `No such file`", "터미널에서 `cd ~/lab` 을 먼저 한 뒤 다시"], ["앞 모듈을 못 끝냄", "강사 안내 뒤 `python course2/reset.py <다음 모듈 번호>`"], ["`No matching distribution` · `Could not find a version`", "번들에 그 휠이 없다는 뜻 — 오류 속 패키지 이름을 적고 손을 듭니다"], ["공용 서버 부르기가 실패", "손을 듭니다(서버 번호와 함께)"], ["`내결과.zip` 이 목록에 안 보임", "왼쪽 파일 목록 위의 새로 고침(↻) → `lab` 폴더 맨 위로 올라가 봄"]], "save": ["오늘 남는 것은 서버의 `results/` 표와 워크시트, 그리고 내 서버의 색인(`vectordb/`)입니다", "워크시트는 이 사이트 「워크시트」에 입력하면 이 브라우저에 자동 저장됩니다 — 「백업 저장」으로 파일 하나를 꼭 받아 둡니다", "**8교시 마무리에 내 결과 전체를 `내결과.zip` 하나로 내려받습니다** — 수업이 끝나면 서버는 지워집니다"], "source": "원고 과정2_2일차 · 실습안내 · 화면원고 기준 수업 진행판 (2026-12-13 생성)", "modules": [{"no": 5, "periods": [1, 2], "short": "일괄 요약", "why": "오늘 도우미를 **완성**합니다. 첫 기능은 문서 여러 건을 **같은 양식으로 한꺼번에 요약**하는 것 — 100건이면 대화창이 아니라 스크립트가 필요합니다", "keep": "**`results/일괄요약.csv`** · 워크시트 5-B 우리 업무 칸 · 5번 「사람이 대조한 칸」", "order": "대화창에서 API 로 → 정해진 칸(JSON) → 5-A 일괄 요약 → 5-B 우리 업무 칸 → 사람이 확인할 곳 → 정리", "steps": [{"min": [0, 10], "kind": "listen", "head": "대화창에서 API로", "screens": ["강사 화면"], "detail": "어제 익힌 서버 주소로 **같은 질문을 문서마다 반복해 보내는 것**이 일괄 처리입니다"}, {"min": [10, 25], "kind": "listen", "head": "정해진 칸으로 받기 (JSON)", "screens": ["강사 화면"], "detail": "**정해진 양식의 보고서** — 칸이 정해져 있으면 바로 모아 표가 됩니다. 분야(목록 중 하나) · 요약(3문장) · 핵심수치(최대 5개) · 후속과제(한 문장)"}, {"min": [25, 60], "kind": "do", "head": "실습 5-A. 일괄 요약", "screens": ["터미널", "결과 표"], "cmds": ["cd ~/lab\npython course2/50_batch_summary.py", "python course2/50_batch_summary.py --no-schema      # 바꿔 보기: 칸을 정하지 않으면?"], "wait": "1명이면 11건 합계 56.4초(수업 서버 12-12), 31명이 함께 돌리면 10명 중 9명이 1분 58초 안(12-13 시험)", "expect": "11건 모두 「JSON 정상」 · 핵심수치 원문 대조 모두 5/5 → `results/일괄요약.csv` · `.json`", "read": ["⚠️ 시험에서 폭염 대책 문서(r05)가 「기후」가 아니라 「대기」로, 종합보고서(r11)도 「대기」로 분류됐습니다 — **칸 모양은 지켜도 내용 판단은 틀릴 수 있습니다**", "바꿔 보기에서: 「JSON 정상」이 「아니오」로 바뀌는 문서가 생기나, 칸 이름이 문서마다 달라지나"]}, {"min": [60, 80], "kind": "do", "head": "실습 5-B. 우리 업무 칸 정하기", "screens": ["워크시트"], "detail": "과정 1 워크시트 8-B 의 **내 업무 과제 한 줄**을 꺼내, 그 업무 문서에서 뽑고 싶은 칸 네 개를 적습니다(예: 측정 기간 · 지점 수 · 기준 초과 여부 · 담당 부서). 시간이 있으면 `50_batch_summary.py` 의 `SCHEMA` · `SYS` 를 복사해 칸을 바꿔 봅니다(선택)"}, {"min": [80, 90], "kind": "listen", "head": "사람이 확인할 곳", "screens": ["강사 화면"], "detail": "일괄 처리는 사람의 일을 「처음부터 읽기」에서 **「표를 훑고 의심 칸만 원문 대조」** 로 바꿉니다. 그래도 숫자 · 분류 판단 · 고유명사와 단위 · 결론 문장은 사람이 봅니다"}, {"min": [90, 100], "kind": "check", "head": "정리", "screens": ["워크시트", "터미널"], "do": [{"sc": "워크시트", "t": "5번: 일괄 요약표에서 「사람이 원문과 대조한 칸」에 표시"}], "cmds": ["python course2/check.py 5"]}], "checks": ["11건 「JSON 정상」을 확인했다", "분류가 틀린 문서를 찾았다", "5-B 우리 업무 칸 네 개를 적었다", "`check.py 5` 가 `[OK]`"], "results": ["`results/일괄요약.csv` · `일괄요약.json` — **일괄 요약표**", "워크시트 5-B · 5번"], "stuck": [["오래 걸림", "반 전체가 함께 부르는 중 — 그대로 기다림. 바꿔 보기는 조에서 한 사람만 돌리고 화면을 함께 봐도 됩니다"], ["「JSON 정상」 아니오가 나옴", "`--no-schema` 바꿔 보기라면 그것이 결과입니다 — 워크시트에 적음"]], "next": "3교시 모듈 6 에서 도우미가 문서를 **찾을 색인함(벡터DB)** 을 내 서버에 만듭니다", "title": "API로 연구 업무 활용", "goals": ["문서 여러 건을 스크립트로 차례로 보내 일괄 처리할 수 있습니다", "답을 정해진 칸(JSON)으로 받으면 무엇이 좋은지 설명할 수 있습니다", "모델이 뽑은 숫자가 원문에 있는지 자동으로 대조하고, 그래도 사람이 확인할 곳을 말할 수 있습니다"], "quiz": ["답을 JSON 칸으로 받으면 무엇이 좋습니까?", "「핵심수치 원문 대조」가 5/5 라면 요약이 모두 맞다고 할 수 있습니까?"]}, {"no": 6, "periods": [3, 4], "end": 25, "short": "벡터DB", "split": "11:00~11:50 · 점심 · 13:00~13:25", "why": "질문에 맞는 조각을 빨리 찾으려면 문서를 미리 좌표로 바꿔 **색인함(벡터DB)** 에 넣어 둡니다 — 과정 1 에서 고른 임베딩 bge-m3 를 씁니다", "keep": "내 서버의 **`vectordb/`**(300자 · 800자) · `results/index_info.csv` · `search_log.csv`", "order": "좌표로 찾기 복습 → 조각으로 나누는 까닭 → 6-A 벡터DB 만들기 → 6-B 찾기(점심 사이) → 6-C PDF 와 꼬리표 → 정리", "steps": [{"min": [0, 10], "kind": "listen", "head": "과정 1 복습 — 좌표로 찾기", "screens": ["강사 화면"], "detail": "**도서관 색인 카드** — 책을 들일 때 분류 번호를 매겨 색인함에 꽂아 두면, 질문이 올 때 색인함에서 가까운 번호만 찾습니다. 벡터DB 가 그 색인함입니다"}, {"min": [10, 20], "kind": "listen", "head": "조각(청크)으로 나누는 까닭", "screens": ["강사 화면"], "detail": "문서 한 건을 통째로 좌표 하나로 만들면 여러 주제가 섞여 흐려집니다 — 일정한 글자 수의 **조각**으로 나눠 조각마다 좌표를 만듭니다"}, {"min": [20, 40], "kind": "do", "head": "실습 6-A. 벡터DB 만들기", "screens": ["터미널", "결과 표"], "cmds": ["cd ~/lab\npython course2/60_index.py                  # 조각 300자\npython course2/60_index.py --size 800       # 큰 조각 (모듈 7 비교에 씀 — 둘 다 만들어 둡니다)"], "expect": "300자 → 조각 44개 · 숫자 1,024개(bge-m3) · 꼬리표 단 문서 11건 / 800자 → 조각 15개. 31명이 둘 다 만들어도 10명 중 9명 8.4초 안(12-13)", "read": ["좌표 계산은 공용 Ollama 의 bge-m3 가 하고, 저장은 **내 서버**에 합니다", "화면 끝 「꼬리표」 줄의 연도 · 지역 · 분야를 봐 둡니다 — 6-C 에서 씁니다"]}, {"min": [40, 50], "kind": "do", "head": "실습 6-B ① 찾기", "screens": ["터미널"], "cmds": ["python course2/61_search.py"], "read": "`results/search_log.csv` — 순위 · 문서 · 조각 번호 · **거리(작을수록 가까움)**. 1위 아래에 주제는 다르지만 **말의 모양**(「경보 · 발령」)이 비슷한 조각이 올라오나?"}, {"min": [50, 55], "kind": "do", "head": "실습 6-B ② 바꿔 보기 (점심 뒤)", "screens": ["터미널"], "cmds": ["python course2/61_search.py --q \"강우 직후 수질은?\" --k 5 --size 800    # 바꿔 보기"]}, {"min": [55, 70], "kind": "do", "head": "실습 6-C. PDF 와 꼬리표", "screens": ["터미널", "원본 PDF"], "cmds": ["python course2/62_pdf_view.py                       # 종합보고서 PDF 의 「표 3」 부분", "python course2/61_search.py --q \"2024년 PM2.5 연평균 농도는?\"\npython course2/61_search.py --q \"2024년 PM2.5 연평균 농도는?\" --where year=2024"], "expect": ["PDF: 보인 46줄 가운데 36줄이 8자 이하 — **표의 칸이 한 줄씩 풀려** 어느 숫자가 어느 칸인지 사라집니다(참고 환경)", "거르기 없이 → **1위가 2023년 연보**, `--where year=2024` → 1~3위 모두 2024년 연보"], "read": ["원본 PDF 를 함께 열어 표와 비교합니다", "세 해 연보는 문장이 거의 같고 숫자만 달라 좌표로는 구분이 잘 안 됩니다 — **색인 카드에 연도 칸 달기** = 꼬리표로 먼저 거르기"]}, {"min": [70, 75], "kind": "check", "head": "정리", "screens": ["워크시트", "터미널"], "cmds": ["python course2/check.py 6"], "detail": "워크시트 모듈 6 의 두 표(조각 크기 · 거르기)를 채웠는지 확인합니다"}], "checks": ["300자 · 800자 색인을 둘 다 만들었다", "말의 모양이 비슷한 엉뚱한 조각을 찾았다", "거르기 전후 1위 문서를 적었다", "`check.py 6` 이 `[OK]`"], "results": ["내 서버의 `vectordb/` — **색인**", "`results/index_info.csv` · `search_log.csv`"], "stuck": [["`--size 800` 색인이 없다고 함", "`python course2/60_index.py --size 800` 을 먼저"], ["PDF 가 안 열림", "JupyterLab 에서 두 번 눌러 새 탭 — 안 되면 강사 화면으로 봅니다"]], "next": "이어서 모듈 7 에서 찾은 조각을 근거로 붙여 **답을 만듭니다(RAG)**", "title": "임베딩·벡터DB", "goals": ["과정 1의 임베딩(문장의 좌표)이 벡터DB에서 어떻게 쓰이는지 설명할 수 있습니다", "문서를 조각내 Chroma에 넣고, 질문으로 가까운 조각을 찾을 수 있습니다"], "quiz": ["문서를 조각내지 않고 통째로 넣으면 어떤 문제가 생깁니까?", "거리 0.40과 0.51 중 질문과 더 가까운 조각은 어느 것입니까?", "「2024년」을 물었는데 2023년 문서가 1위로 나왔습니다. 왜 그렇고, 어떻게 막습니까?"]}, {"no": 7, "periods": [4, 5, 6, 7], "off": 25, "end": 25, "short": "RAG", "split": "13:25~13:50 · 14:00~15:50 · 16:00~16:25", "why": "도우미의 마지막 기능 — **질문하면 근거 문서와 함께 답하기**, 그리고 우리 문서로 **잘 되는지 재기**", "keep": "`results/rag_answers.csv` · **`results/rag_compare.csv` 평가표** · 칠판 표", "order": "오픈북 시험 → 근거 규칙 → 7-A RAG 질문하기 → 설정 세 가지 → 7-B 조별 설정 비교(실행 중 7-4) → 7-4 질문 세트 → 7-C 틀린 질문 뜯어보기 → 도우미 완성", "steps": [{"min": [0, 15], "kind": "listen", "head": "RAG — 찾아서 읽고 답하기", "screens": ["강사 화면"], "detail": "**오픈북 시험** — 책(우리 문서)에서 해당 쪽을 찾아 읽고 답하고, 몇 쪽을 봤는지 적습니다. 책에 없으면 「모름」. 나누기 → 찾기 → 함께 넘기기 → 근거 붙은 답"}, {"min": [15, 25], "kind": "listen", "head": "근거 규칙 — 과정 1 네 칸 틀 그대로", "screens": ["강사 화면", "워크시트"], "detail": "근거(「[자료]에 있는 내용만」) · 형식(「숫자 그대로 · [출처: …]」) · 모르면(「모름 — 자료에 없습니다」). 과정 1 워크시트 5번에 적은 내 네 칸 문장과 견줘 봅니다"}, {"min": [25, 60], "kind": "do", "head": "실습 7-A. RAG 질문하기", "screens": ["터미널", "워크시트"], "cmds": ["cd ~/lab\npython course2/70_rag_ask.py", "python course2/70_rag_ask.py --q \"가상 저수지의 내년 녹조 예산은?\"            # 자료에 없는 질문\npython course2/70_rag_ask.py --q \"가상 저수지의 내년 녹조 예산은?\" --no-rule  # 「모름」 규칙을 빼면?", "python course2/70_rag_ask.py --q \"2024년 오존 주의보는 몇 번 발령됐나요?\" --where year=2024   # 꼬리표로 거르기"], "expect": ["기본 질문 → 「취수 깊이를 수면 아래 3m에서 8m로 낮췄다. [출처: r03_호소녹조_관리.txt]」", "자료에 없는 질문 → 「모름 — 자료에 없습니다」"], "read": ["규칙을 빼면 「없다」는 설명 자체를 지어냅니다 — 넘어간 조각에는 2025년 녹조 대응 예산 9.2억 원이 있었습니다", "**출처 표시가 있다고 근거가 있는 것은 아닙니다**", "직접 질문 세 개(자료에 있는 것 둘 · 없는 것 하나)를 만들어 봅니다 — 7-4 에서 내 질문 세트의 시작이 됩니다"]}, {"min": [60, 70], "kind": "listen", "head": "설정 세 가지 — 조각 크기 · top-k · 꼬리표 거르기", "screens": ["강사 화면"], "detail": "작은 조각은 정확하지만 **문서 제목(연도 · 지역)이 떨어져 나감**, top-k 를 늘리면 놓칠 확률은 줄지만 잡음이 늘어남, 꼬리표는 미리 달아 두어야 함. 정답은 문서마다 다릅니다 — **우리 문서와 우리 질문으로 재서 고릅니다**"}, {"min": [70, 110], "kind": "do", "head": "실습 7-B. 설정 비교 — 조별로 나눠 맡기", "screens": ["접속 안내지", "터미널", "강사 화면"], "detail": "한 사람이 다섯 설정을 모두 돌리면 LLM 을 140번 부릅니다. **같은 GPU 를 쓰는 사람끼리 한 조**가 되어 설정 하나씩 맡고 결과를 칠판 표에 모읍니다. 내 조는 접속 안내지의 「조」 칸", "cmds": ["python course2/71_rag_compare.py --sizes 300 --ks 1 --no-where   # 1조 · 300자 · top-1 (28번)", "python course2/71_rag_compare.py --sizes 300 --ks 3              # 2조 · 300자 · top-3 + 거르기판 (56번)", "python course2/71_rag_compare.py --sizes 800 --ks 1 --no-where   # 3조 · 800자 · top-1 (28번)", "python course2/71_rag_compare.py --sizes 800 --ks 3 --no-where   # 4조 · 800자 · top-3 (28번)"], "wait": "1명이면 1조 20초 · 2조 59초 · 3조 28초 · 4조 46초(수업 서버 12-12), 31명이 동시에 돌려도 10명 중 9명 1분 52초 안(12-13). 기다리는 동안 7-4 설명을 듣습니다", "expect": "참고 환경: 300 · top-1 연도 **1/5** · 300 · top-3 + 거르기 연도 **5/5** · 800 · top-1 답 정확 25/25 — 자료 밖 세 질문은 모든 설정에서 「모름」", "read": ["**연도 질문이 가장 크게 갈립니다** — 다른 해 연보의 숫자를 답으로 고르는 일이 생깁니다", "800자가 잘 맞은 까닭: 연습 문서가 짧아 조각 하나에 문서 제목까지 들어갔기 때문 — **「800자가 가장 좋다」가 결론이 아닙니다**", "덤: 같은 조는 같은 설정을 돌렸습니다 — 결과가 모두 같은가? 다르면 왜인가?(과정 1 모듈 5)", "조 대표가 칠판 표의 자기 줄을 채웁니다"]}, {"min": [110, 120], "kind": "listen", "head": "7-4. RAG 를 평가하는 법 — 질문 세트", "screens": ["강사 화면"], "detail": "검색 적중(찾기 쪽) · 답 정확(읽기 쪽) · 모름 처리(규칙 문장) · 유형별(연도 · 지역 · 표). 기관에서는 우리 문서로 정답 질문 10개 이상 + 자료 밖 질문 + 헷갈리기 쉬운 유형으로 만듭니다"}, {"min": [120, 145], "kind": "do", "head": "실습 7-C. 틀린 질문 뜯어보기", "screens": ["결과 표", "워크시트", "강사 화면"], "do": [{"sc": "결과 표", "t": "`rag_compare_detail.csv` 에서 「✕」 질문 하나를 고릅니다"}, {"sc": "워크시트", "t": "원인을 나눕니다 — 찾기 실패 · 읽기 실패 · 판정 문제 · 다른 해 · 다른 지역 문서 · PDF 표"}, {"sc": "강사 화면", "t": "2~3명의 분석을 함께 봅니다"}], "read": "「찾은 문서」에 정답 문서가 없으면 찾기 쪽(조각 · top-k · 질문 표현), 있는데 틀렸으면 읽기 쪽(규칙 문장 · 모델)"}, {"min": [145, 150], "kind": "check", "head": "정리 — 도우미 완성", "screens": ["워크시트", "터미널"], "cmds": ["python course2/check.py 7"], "detail": "일괄 요약 + 색인 + 근거 답변 + 평가표 — **연구 문서 도우미가 인터넷 없이 돌아갑니다.** 워크시트 진행판의 마지막 칸에 표시합니다"}], "checks": ["기본 · 자료 밖 · 규칙 뺀 답을 비교했다", "내 질문 세 개를 만들었다", "우리 조 설정 결과를 칠판 표에 옮겼다", "틀린 질문 하나의 원인을 나눴다", "`check.py 7` 이 `[OK]`"], "results": ["`results/rag_answers.csv`", "`results/rag_compare.csv` · `rag_compare_detail.csv` — **RAG 평가표**", "워크시트 7-A · 7-C"], "stuck": [["`docs_800` 이 없다고 함", "모듈 6 의 `python course2/60_index.py --size 800` 을 먼저"], ["7-B 가 오래 걸림", "조 전체가 함께 부르는 중 — 그대로 기다리며 7-4 를 듣습니다"], ["내 조를 모름", "접속 안내지의 「조」 칸 · 모르면 손을 듭니다"]], "next": "이어서 모듈 8 에서 완성한 도우미를 **계속 쓰려면** 무엇을 정해야 하는지와 **우리 업무 적용 계획**을 씁니다", "title": "연구 문서 RAG 구축", "goals": ["RAG의 네 단계(나누기 → 찾기 → 함께 넘기기 → 근거 붙은 답)를 그림으로 설명할 수 있습니다", "답에 출처를 붙이고, 자료에 없으면 「모름」이라고 답하게 할 수 있습니다", "질문 세트로 RAG를 평가하고, 조각 크기와 top-k를 바꿔 우리 문서에 맞는 설정을 표로 고를 수 있습니다"], "quiz": ["RAG 답에 [출처]가 붙어 있으면 그 답을 그대로 믿어도 됩니까?", "정답 문서를 찾았는데 답이 틀렸습니다. 조각 크기를 바꾸는 것이 먼저입니까, 다른 것이 먼저입니까?"]}, {"no": 8, "periods": [7, 8], "off": 25, "short": "운영 · 계획서", "split": "16:25~16:50 · 17:00~17:50", "why": "서버는 세운 뒤가 더 깁니다. 계속 쓰려면 정할 것을 점검하고, **우리 연구 업무에 쓸 계획**을 성공 · 그만둘 기준과 함께 씁니다", "keep": "**`results/운영_점검표.md`**(3절 적용 계획) · **`내결과.zip`**", "order": "운영 네 가지 → 여럿이 함께 쓰는 LLM 서버 → 8-A 운영 점검표 → 8-B 업무 적용 계획서 → 마무리 · 결과 가져가기", "steps": [{"min": [0, 15], "kind": "listen", "head": "세운 뒤가 더 길다 — 운영 네 가지", "screens": ["강사 화면"], "detail": "업데이트(반입 주기 · 새 모델 검증 = 질문 세트) · 권한 · 기록(로그는 N2SF 에서 **민감(S)**) · 장애"}, {"min": [15, 25], "kind": "listen", "head": "여럿이 함께 쓰는 LLM 서버 — 이번 수업이 축소판", "screens": ["강사 화면"], "detail": "계정과 배정 · 대기열과 1인 몫 · 올려 둘 모델 · 접근 범위(Ollama 에는 로그인이 없음) · 자료 보관 · 동시 사용 인원 × 기대 응답 시간. 새로 구축한다면 Ubuntu 24.04 를 권장합니다"}, {"min": [25, 40], "kind": "do", "head": "실습 8-A. 운영 점검표", "screens": ["터미널", "결과 문서(.md)"], "cmds": ["cd ~/lab\npython course2/80_ops_check.py"], "expect": "7개 항목 모두 「정상」 — Ollama · 반입 모델 · GPU 메모리 · 디스크 · 벡터DB 44 · 15조각 · 이틀간 결과 표 6/6 (수업 서버 12-12)", "read": "GPU 메모리는 **공용 GPU 서버**의 값을 읽어 옵니다(내 서버에는 GPU 가 없음)"}, {"min": [40, 65], "kind": "do", "head": "실습 8-B. 업무 적용 계획서", "screens": ["결과 문서(.md)", "워크시트"], "do": [{"sc": "결과 문서(.md)", "t": "`운영_점검표.md` 3절 「우리 기관 적용 계획」을 채웁니다 — 업무 과제 한 줄(과정 1 8-B) · 넣을 문서와 자료 등급 · As-Is / To-Be(**사람이 확인하는 곳**)"}, {"sc": "결과 문서(.md)", "t": "**성공 기준**(질문 세트 정답 수 · 줄어드는 시간) · **그만둘 기준** · 서버 사양과 동시 사용 인원 · 다음 달까지 할 일 세 가지 → 저장(Ctrl + S)"}], "read": "「그만둘 기준」을 먼저 정해 두면, 써 보고 아니면 멈추는 결정을 미루지 않게 됩니다"}, {"min": [65, 75], "kind": "check", "head": "마무리 · 결과 가져가기", "screens": ["강사 화면", "터미널", "JupyterLab"], "detail": "희망자 1분 발표 — 「우리 기관에서 가장 먼저 막힐 칸은?」 · 4일 지도를 다시 보고 **「우리 기관 안에서, 자료를 밖으로 내보내지 않고, 연구 업무에 AI를 쓸 수 있는가?」** 에 한 문장으로", "cmds": ["cd ~/lab && python3 -m zipfile -c 내결과.zip results", "python course2/check.py 8"], "do": [{"sc": "JupyterLab", "t": "왼쪽 파일 목록(lab 폴더)에 생긴 `내결과.zip` 을 마우스 오른쪽 → 「Download」"}, {"sc": "워크시트", "t": "「백업 저장」으로 워크시트 파일도 받아 둡니다"}], "expect": "내 PC 의 다운로드 폴더에 `내결과.zip` — 수업이 끝나면 서버는 지워집니다"}], "checks": ["운영 점검표 7개 항목 「정상」", "계획서에 성공 기준 · 그만둘 기준을 적었다", "`내결과.zip` 을 내려받았다", "워크시트 백업 파일을 받았다"], "results": ["`results/운영_점검표.md` — **업무 적용 계획서**", "`내결과.zip` — **내 결과 전체**(내 PC)"], "stuck": [["점검표에 「정상」이 아닌 줄", "그 줄의 「해결:」을 읽고, 앞 모듈 결과가 빠졌으면 `python course2/check.py` 로 찾음"], ["`내결과.zip` 이 안 보임", "파일 목록 새로 고침(↻) · `cd ~/lab` 을 먼저 했는지 확인"]], "next": "4일 과정을 마칩니다. 반입 체크리스트 · 운영 점검표 · 적용 계획서를 기관에 가져갑니다", "title": "운영 점검과 업무 적용 계획", "goals": ["폐쇄망 LLM을 계속 쓰려면 무엇을 정기적으로 점검해야 하는지 말할 수 있습니다", "여럿이 함께 쓰는 LLM 서버를 운영할 때 정할 것을 이번 수업 구성으로 설명할 수 있습니다", "우리 연구 업무 적용 계획서 초안(As-Is/To-Be · 성공·그만둘 기준)을 씁니다"], "quiz": []}], "_student": true, "_site": "국립환경과학원 연구자 대상 AI 전문교육", "_updated": "2026-12-13"};
+</script>
+<script>
+(function(){
+const D=DATA,$=s=>document.querySelector(s);
+const KEY='nier-class-'+D.id;
+const store={get(k,d){try{const v=localStorage.getItem(KEY+'-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(KEY+'-'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');
+const list=a=>a&&a.length?'<ul>'+a.map(x=>'<li>'+inl(x)+'</li>').join('')+'</ul>':'';
+const toMin=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const PER=D.periods.map(p=>toMin(p.start));
+/* 모듈 안의 분 → 실제 시각 (교시 50분, 쉬는 시간 · 점심 건너뜀) */
+function clock(mod,m){m+=(mod.off||0);const ps=mod.periods;const i=Math.min(Math.floor(m/50),ps.length-1);const off=m-i*50;return PER[ps[i]-1]+off}
+function range(mod,s){const a=clock(mod,s.min[0]);const e=s.min[1]+(mod.off||0);const i=Math.min(Math.floor((e-1)/50),mod.periods.length-1);const b=PER[mod.periods[i]-1]+(e-i*50);return fmt(a)+'~'+fmt(b)}
+function modRange(mod){return fmt(PER[mod.periods[0]-1]+(mod.off||0))+'~'+fmt(PER[mod.periods[mod.periods.length-1]-1]+(mod.end||50))}
+let state={view:store.get('view','home'),mode:store.get('mode','one'),step:store.get('step',{})};
+function save(){store.set('view',state.view);store.set('mode',state.mode);store.set('step',state.step)}
+document.title=document.title;
+$('#brand').textContent=D._site;$('#brand').href='index.html';
+$('#hk').textContent=D.course+' · '+D.day+(D._student?'':' · 강사판');
+$('#ht').textContent=D.day+' 수업 진행 — '+D.title;
+$('#hm').textContent=D.date+' · '+D.hours+(D.place?' · '+D.place:'');
+/* 시간표 띠 */
+function modOf(p){const pm=D.periods[p-1]&&D.periods[p-1].mod;return (pm&&D.modules.find(m=>m.no===pm))||D.modules.find(m=>m.periods.includes(p))}
+function modsOf(p){return D.modules.filter(m=>m.periods.includes(p)).map(m=>m.no)}
+function track(){const cells=[];D.periods.forEach((p,i)=>{if(D.lunch&&i===D.lunch.after)cells.push('<div class="slot lunch"><div class="t">'+esc(D.lunch.time)+'</div><div class="n">점심</div></div>');
+ const m=modOf(i+1);const live=isLive(i)?'<span class="live">지금</span>':'';
+ const outs=(D.outputs||[]).filter(o=>o.period===i+1).map(o=>'<span class="out">'+esc(o.no)+' '+esc(o.short||o.name)+'</span>').join(' ');
+ cells.push('<button class="slot m'+(m.no%2?1:2)+(state.view==='m'+m.no?' on':'')+'" data-v="m'+m.no+'">'+live+'<div class="t">'+(i+1)+'교시 · '+p.start+'</div><div class="n">모듈 '+modsOf(i+1).join(' · ')+'</div><div class="x">'+esc(p.label||m.short||'')+'</div>'+outs+'</button>')});
+ $('#track').style.gridTemplateColumns='repeat('+cells.length+',minmax(0,1fr))';$('#track').innerHTML=cells.join('');
+ $('#track').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+ $('#bands').innerHTML=(D.bands||[]).map(b=>'<div class="band'+(b.warn?' w':'')+'"><b>'+esc(b.label)+'</b>'+inl(b.note)+'</div>').join('')}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function nowMin(){const d=new Date();return d.getHours()*60+d.getMinutes()}
+function isLive(i){return today()===D.iso&&nowMin()>=PER[i]&&nowMin()<PER[i]+50}
+function nowText(){if(today()!==D.iso){$('#now').innerHTML='수업일 <b>'+esc(D.date)+'</b>';return}
+ const n=nowMin();let t='';D.periods.forEach((p,i)=>{if(n>=PER[i]&&n<PER[i]+50)t=(i+1)+'교시 수업 중'; else if(n>=PER[i]+50&&n<PER[i]+60)t=(i+1)+'교시 뒤 쉬는 시간'});
+ if(!t&&D.lunch&&n>=toMin(D.lunch.time.split('~')[0])&&n<toMin(D.lunch.time.split('~')[1]))t='점심';
+ $('#now').innerHTML='지금 <b>'+fmt(n)+'</b>'+(t?' · '+t:'')}
+/* 체크 상자 */
+function checks(id,items,label){const st=store.get('c-'+id,{});const n=items.filter((_,i)=>st[i]).length;
+ return '<div class="prog">'+n+' / '+items.length+'</div><div class="pbar"><i style="width:'+(items.length?100*n/items.length:0)+'%"></i></div>'+items.map((x,i)=>'<label class="chk'+(st[i]?' done':'')+'"><input type="checkbox" data-c="'+id+'" data-i="'+i+'"'+(st[i]?' checked':'')+'><span>'+inl(x)+'</span></label>').join('')}
+function bindChecks(){document.querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{const st=store.get('c-'+c.dataset.c,{});st[c.dataset.i]=c.checked;store.set('c-'+c.dataset.c,st);render()})}
+/* 처음 화면 */
+let tab=store.get('tab','flow');
+function home(){const me=store.get('me',{});
+ const outs=D.outputs.map(o=>'**'+o.no+' '+o.name+'** · '+o.where);
+ let h='<div class="grid3">'+
+ '<div class="card soft"><h3>'+esc(D.prep.title)+'</h3>'+checks('prep',D.prep.items)+(D.prep.note?'<div style="font-size:14px;color:var(--sub)">'+inl(D.prep.note)+'</div>':'')+'</div>'+
+ '<div class="card soft"><h3>내 정보</h3><div style="font-size:14px;color:var(--sub)">이 브라우저에만 저장됩니다. 접속 토큰은 적지 않습니다.</div>'+
+  D.me.map(f=>'<label class="field"><span>'+esc(f.label)+'</span><input data-me="'+f.key+'" placeholder="'+esc(f.ph||'')+'" value="'+esc(me[f.key]||'')+'"></label>').join('')+'</div>'+
+ '<div class="card soft"><h3>오늘 남는 것</h3>'+checks('outs',outs)+'<div style="font-size:14px;color:var(--sub)">모듈 끝 「결과 확인하기」를 마치고 여기에 표시하세요</div></div></div>';
+ const T=[['flow','오늘 흐름'],['screens','화면 지도'],['rules','실습 규칙'],['stuck','막힐 때'],['save','결과 남기기']];
+ h+='<div class="tabs">'+T.map(t=>'<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div><div>';
+ if(tab==='flow')h+='<div class="scroll"><table><thead><tr><th>시간</th><th>교시</th><th>모듈</th><th>하는 일</th><th>남는 것</th></tr></thead><tbody>'+D.modules.map(m=>'<tr><td>'+modRange(m).replace('~','<br>~')+(m.split?'<br><span style="font-size:13px;color:var(--sub)">'+esc(m.split)+'</span>':'')+'</td><td>'+m.periods.join(' · ')+'</td><td><a href="#" data-v="m'+m.no+'">모듈 '+m.no+'. '+esc(m.title)+'</a></td><td>'+inl(m.order)+'</td><td>'+inl(m.keep)+'</td></tr>').join('')+'</tbody></table></div>';
+ if(tab==='screens')h+='<div class="scroll"><table><thead><tr><th>화면</th><th>어디</th><th>알아보는 법</th></tr></thead><tbody>'+Object.entries(D.screens).map(([k,v])=>'<tr><td><b>'+esc(k)+'</b></td><td>'+inl(v.where)+'</td><td>'+inl(v.how)+'</td></tr>').join('')+'</tbody></table></div>';
+ if(tab==='rules')h+='<div class="card">'+D.rules.map(r=>'<p style="margin:.4em 0">'+inl(r)+'</p>').join('')+'</div>';
+ if(tab==='stuck')h+='<div class="scroll"><table><thead><tr><th>이럴 때</th><th>이렇게</th></tr></thead><tbody>'+D.stuck.map(s=>'<tr><td>'+inl(s[0])+'</td><td>'+inl(s[1])+'</td></tr>').join('')+'</tbody></table></div>';
+ if(tab==='save')h+='<div class="card">'+D.save.map(r=>'<p style="margin:.4em 0">'+inl(r)+'</p>').join('')+'</div>';
+ h+='</div>';
+ if(!D._student&&D.teacher)h+='<div class="ops card"><h3>강사 — 오늘 전체</h3>'+list(D.teacher)+'</div>';
+ return h}
+/* 모듈 화면 */
+function cmd(c){const lines=c.split('\n').map(l=>{const i=l.indexOf('  #');return i>0?esc(l.slice(0,i))+'<span class="c">'+esc(l.slice(i))+'</span>':(l.startsWith('#')?'<span class="c">'+esc(l)+'</span>':esc(l))}).join('\n');
+ return '<pre><button class="copy" data-copy="'+esc(c.split('\n').filter(l=>!l.trim().startsWith('#')).map(l=>{const i=l.indexOf('  #');return i>0?l.slice(0,i).trimEnd():l}).join('\n'))+'">복사</button><code>'+lines+'</code></pre>'}
+function stepHtml(m,s,i,cur){const k=s.kind||'do';const KN={listen:'듣기',do:'실습',demo:'강사 시연',check:'점검'};
+ let h='<div class="step '+(k)+(cur?' cur':'')+'"><div class="no">'+(i+1)+'</div><div><h4>'+inl(s.head)+' <span class="kind k-'+k+'">'+KN[k]+'</span><span class="clk">'+range(m,s)+' · '+(s.min[1]-s.min[0])+'분</span></h4>';
+ if(s.screens&&s.screens.length)h+='<div class="scr"><em>지금 화면</em>'+s.screens.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>';
+ if(s.detail)h+='<div>'+inl(s.detail)+'</div>';
+ if(s.do&&s.do.length)h+='<ol class="do">'+s.do.map(d=>'<li>'+(d.sc?'<b class="sc">'+esc(d.sc)+'</b>':'')+inl(d.t)+'</li>').join('')+'</ol>';
+ (s.cmds||[]).forEach(c=>h+=cmd(c));
+ if(s.wait)h+='<div class="box wait"><span class="h">기다리는 시간</span>'+inl(s.wait)+'</div>';
+ if(s.expect)h+='<div class="box exp"><span class="h">이렇게 나오면 됩니다</span>'+(Array.isArray(s.expect)?list(s.expect):inl(s.expect))+'</div>';
+ if(s.read)h+='<div class="box read"><span class="h">읽는 법</span>'+(Array.isArray(s.read)?list(s.read):inl(s.read))+'</div>';
+ if(!D._student&&s.teacher)h+='<div class="teach"><b>강사</b> '+inl(s.teacher)+'</div>';
+ if(k==='listen'&&!s.detail&&!s.do)h+='<div style="color:var(--sub)">듣는 단계입니다. 강사 화면을 봅니다.</div>';
+ return h+'</div></div>'}
+function modView(n){const m=D.modules.find(x=>x.no===n);const idx=D.modules.indexOf(m);
+ let h='<div class="mh"><h2>모듈 '+m.no+'. '+esc(m.title)+'</h2><span class="tm">'+m.periods.map(p=>p+'교시').join(' · ')+' · '+(m.split?esc(m.split):modRange(m))+'</span></div>';
+ if(m.goals&&m.goals.length)h+='<div class="goals"><b>마치면</b> '+m.goals.map(inl).join(' · ')+'</div>';
+ h+='<div class="grid3"><div class="card soft"><div class="lab">왜</div>'+inl(m.why)+'</div><div class="card soft"><div class="lab">남는 것</div>'+inl(m.keep)+'</div><div class="card soft"><div class="lab">순서</div>'+inl(m.order)+'</div></div>';
+ h+='<div class="layout"><div>';
+ const S=m.steps;let cur=Math.min(state.step[n]||0,S.length-1);
+ if(state.mode==='one'){h+='<div class="nav2"><button id="pv"'+(cur?'':' disabled')+'>◀ 이전 단계</button><span>단계 '+(cur+1)+' / '+S.length+'</span><button class="pri" id="nx">'+(cur<S.length-1?'다음 단계 ▶':(idx<D.modules.length-1?'다음 모듈 ▶':'처음 화면 ▶'))+'</button></div><div class="pstep"><i style="width:'+(100*(cur+1)/S.length)+'%"></i></div>'+stepHtml(m,S[cur],cur,true)}
+ else h+=S.map((s,i)=>stepHtml(m,s,i,false)).join('');
+ if(m.next)h+='<div class="next"><b>다음으로</b> '+inl(m.next)+'</div>';
+ if(!D._student){h+='<div class="ops card"><h3>강사 운영 (원고)</h3>'+list(m._ops)+'<h3 style="margin-top:14px">화면별 진행 (화면원고 [진행])</h3>'+(m._jin||[]).map(j=>'<p style="margin:.3em 0;font-size:14px"><b>'+esc(j[0])+'</b> — '+esc(j[1])+'</p>').join('')+'</div>'}
+ h+='</div><aside class="side">';
+ h+='<div class="card"><h3>이 모듈 결과</h3>'+list(m.results)+'</div>';
+ h+='<div class="card"><h3>결과 확인하기</h3>'+checks('m'+n,m.checks)+'</div>';
+ if(m.stuck&&m.stuck.length)h+='<div class="card"><h3>막히면</h3>'+m.stuck.map(s=>'<p style="margin:.35em 0;font-size:15px">'+inl(s[0])+' → '+inl(s[1])+'</p>').join('')+'<div style="font-size:14px;color:var(--sub)">그래도 안 되면 서버 번호를 말하고 손을 듭니다</div></div>';
+ if(m.quiz&&m.quiz.length)h+='<div class="card"><h3>확인 문제</h3><ol style="margin:0;padding-left:20px">'+m.quiz.map(q=>'<li>'+inl(q)+'</li>').join('')+'</ol></div>';
+ h+='</aside></div>';
+ return h}
+function render(){track();nowText();
+ $('#bHome').classList.toggle('on',state.view==='home');$('#bAll').classList.toggle('on',state.mode==='all');$('#bOne').classList.toggle('on',state.mode==='one');
+ const v=state.view;$('#main').innerHTML=(D._student?'':'<div class="badge">강사판 — 수강생에게는 「강사」 줄이 없는 페이지를 안내합니다</div>')+(v==='home'?home():modView(+v.slice(1)))+'<footer>'+esc(D.source)+' · 갱신 '+esc(D._updated)+'</footer>';
+ bindChecks();
+ document.querySelectorAll('[data-v]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.v)});
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;store.set('tab',tab);render()});
+ document.querySelectorAll('[data-me]').forEach(i=>i.oninput=()=>{const me=store.get('me',{});me[i.dataset.me]=i.value;store.set('me',me)});
+ document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{const t=b.dataset.copy;const ok=()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>fallback(t,ok));else fallback(t,ok)});
+ const pv=$('#pv'),nx=$('#nx');if(pv)pv.onclick=()=>{const n=+state.view.slice(1);state.step[n]=Math.max(0,(state.step[n]||0)-1);save();render();scrollTo(0,$('main').offsetTop-50)};
+ if(nx)nx.onclick=()=>{const n=+state.view.slice(1);const m=D.modules.find(x=>x.no===n);const c=state.step[n]||0;if(c<m.steps.length-1){state.step[n]=c+1;save();render();scrollTo(0,$('main').offsetTop-50)}else{const i=D.modules.indexOf(m);go(i<D.modules.length-1?'m'+D.modules[i+1].no:'home')}}}
+function fallback(t,ok){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+function go(v){state.view=v;save();render();scrollTo(0,0)}
+$('#bHome').onclick=()=>go('home');$('#bAll').onclick=()=>{state.mode='all';save();render()};$('#bOne').onclick=()=>{state.mode='one';save();render()};
+const hv=location.hash.slice(1);if(/^m\d+$/.test(hv)&&D.modules.some(m=>'m'+m.no===hv))state.view=hv;
+if(state.view!=='home'&&!D.modules.some(m=>'m'+m.no===state.view))state.view='home';
+render();setInterval(()=>{nowText();track()},30000);
+})();
+</script>
+</body></html>

@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과정 1 · 2일차 — 「설정을 바꿔 보고, 우리 과제로 고른다」 · 국립환경과학원 연구자 대상 AI 전문교육</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><button class="menu" aria-label="메뉴" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<a class="brand" href="index.html">국립환경과학원 연구자 대상 AI 전문교육</a><span class="upd">갱신 2026-12-13</span></header>
+<nav class="side"><a class="home" href="index.html">처음 화면</a>
+<div class="grp">수업 진행 — 그날 켜 두기</div>
+<a class="" href="class-c1-day1.html">12-14(월) 과정 1 · 1일차</a>
+<a class="" href="class-c1-day2.html">12-15(화) 과정 1 · 2일차</a>
+<a class="" href="class-c2-day1.html">12-16(수) 과정 2 · 1일차</a>
+<a class="" href="class-c2-day2.html">12-17(목) 과정 2 · 2일차</a>
+<div class="grp">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</div>
+<a class="" href="c1-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c1-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c1-day1.html">1일차 · 모듈 1~4</a>
+<a class="on" href="c1-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c1-worksheet.html">워크시트 (입력·저장)</a>
+<div class="grp">과정 2 · 폐쇄망 LLM 구축·활용 (12-16~17)</div>
+<a class="" href="c2-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c2-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c2-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c2-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c2-worksheet.html">워크시트 (입력·저장)</a>
+<div class="grp">참고</div>
+<a class="" href="sources.html">출처 목록</a></nav>
+<main><div class="crumb">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</div><article><h1 id="과정-1-2일차-설정을-바꿔-보고-우리-과제로-고른다">과정 1 · 2일차 — 「설정을 바꿔 보고, 우리 과제로 고른다」</h1><details class="toc" open><summary>이 페이지</summary><ol><li><a href="#오늘-시간표-12-15화">오늘 시간표 — 12-15(화)</a></li><li><a href="#모듈-5-질문-형식생성-설정-2h-이론-30-실습-70">모듈 5. 질문 형식·생성 설정 (2H · 이론 30 / 실습 70)</a></li><li><a href="#모듈-6-최신-모델-비교-실습-3h-이론-20-실습-80">모듈 6. 최신 모델 비교 실습 (3H · 이론 20 / 실습 80)</a></li><li><a href="#모듈-7-임베딩-모델-기초비교-2h-이론-30-실습-70">모듈 7. 임베딩 모델 기초·비교 (2H · 이론 30 / 실습 70)</a></li><li><a href="#모듈-8-연구-업무-적용-정리qa-1h-이론-50-실습-50">모듈 8. 연구 업무 적용 정리·Q&amp;A (1H · 이론 50 / 실습 50)</a></li><li><a href="#참고문헌출처">참고문헌·출처</a></li></ol></details>
+<h2 id="오늘-시간표-12-15화">오늘 시간표 — 12-15(화)</h2>
+<p>09:00~17:50 · 점심 12:00~13:00 · 교시 = 50분 수업 + 10분 쉬기 · 수업 진행 웹가이드 맨 위 띠와 같습니다</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>시간</th>
+<th>교시</th>
+<th>모듈</th>
+<th>남는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09:00~10:50</td>
+<td>1 · 2</td>
+<td>모듈 5 질문 형식 · 설정</td>
+<td>① 네 칸 system 문장</td>
+</tr>
+<tr>
+<td>11:00~11:50 · 점심 · 13:00~14:50</td>
+<td>3 · 4 · 5</td>
+<td>모듈 6 모델 비교</td>
+<td>② 우리 과제 비교표 · ③ 도우미 생성 모델</td>
+</tr>
+<tr>
+<td>15:00~16:50</td>
+<td>6 · 7</td>
+<td>모듈 7 임베딩</td>
+<td>④ 임베딩 비교표</td>
+</tr>
+<tr>
+<td>17:00~17:50</td>
+<td>8</td>
+<td>모듈 8 반입 목록</td>
+<td>⑤ 반입 목록 초안</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="모듈-5-질문-형식생성-설정-2h-이론-30-실습-70">모듈 5. 질문 형식·생성 설정 (2H · 이론 30 / 실습 70)</h2>
+<blockquote>
+<p><strong>도우미 진행판</strong> — 오늘: 도우미의 <strong>기본 지시문(system 문장)</strong> 을 정하고, 같은 답을 다시 얻는 설정을 익힙니다</p>
+<p><strong>남는 것</strong> — <strong>네 칸 system 문장</strong>(워크시트 5번) · <code>results/chat_params.csv</code> · <strong>순서</strong> — 세 역할 → 네 칸 틀(역할 · 근거 · 형식 · 모르면) → 생성 설정 → 5-A temperature → 5-B system 바꿔 보기 → 정리</p>
+</blockquote>
+<h3 id="이-모듈을-마치면">이 모듈을 마치면</h3>
+<ul>
+<li>채팅 형식의 세 역할(system·user·assistant)이 무엇을 하는지 말할 수 있습니다</li>
+<li>연구 업무용 system 문장을 「역할 · 근거 · 형식 · 모르면」 네 칸으로 쓸 수 있습니다</li>
+<li>temperature를 바꾸면 답이 어떻게 달라지는지, 같은 답을 다시 얻으려면 무엇을 고정해야 하는지 설명할 수 있습니다</li>
+</ul>
+<h3 id="5-1-채팅-형식-세-역할-15분">5-1. 채팅 형식 — 세 역할 (15분)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>역할</th>
+<th>하는 일</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>system</td>
+<td>대화 전체의 규칙</td>
+<td>「숫자는 원문 그대로 쓰고, 원문에 없는 내용은 쓰지 않습니다」</td>
+</tr>
+<tr>
+<td>user</td>
+<td>사람의 질문</td>
+<td>「다음 글을 3줄로 요약하세요」</td>
+</tr>
+<tr>
+<td>assistant</td>
+<td>모델의 답</td>
+<td>(모델이 씀)</td>
+</tr>
+</tbody>
+</table></div>
+<p>모델마다 이 형식을 글로 바꾸는 방식(채팅 템플릿)이 다르지만, Ollama와 실습 스크립트가 모델에 맞게 자동으로 바꿔 줍니다.</p>
+<p><strong>비유 — 업무 지시서.</strong> system은 「우리 부서 문서 작성 규칙」, user는 「이번 건 요청」입니다. 규칙을 먼저 적어 두면 매번 같은 말을 반복하지 않아도 됩니다.</p>
+<figure><a href="assets/img/c1_10.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c1_10.png" alt="그림 5-1. 채팅 형식의 세 역할" loading="lazy"></a><figcaption>그림 5-1. 채팅 형식의 세 역할</figcaption></figure>
+<p class="read"><strong>그림 5-1 읽는 법</strong> — 왼쪽은 세 역할, 가운데는 각 역할에 들어가는 글의 예입니다. 세 칸이 따로따로 모델에 들어가는 것이 아니라, 오른쪽 「채팅 템플릿」이 모델마다 정해진 표시를 붙여 한 줄의 긴 글로 이어 붙인 뒤 모델에 넘깁니다. 모델은 그 글 다음에 올 토큰을 예측해 assistant 칸을 채웁니다(그림 2-2의 토큰 흐름과 같은 원리). 그래서 system에 적은 규칙은 매번 질문 앞에 함께 들어가 답에 영향을 줍니다.</p>
+<h3 id="5-2-연구-업무용-system-문장-네-칸-틀-10분">5-2. 연구 업무용 system 문장 — 네 칸 틀 (10분)</h3>
+<p>연구 문서를 다루는 system 문장은 네 칸만 채우면 됩니다. <strong>이 네 칸이 4일 동안 쓰는 「도우미의 기본 지시문」</strong> 이 됩니다(과정 2 모듈 7의 근거 규칙도 같은 틀).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>칸</th>
+<th>무엇을 적나</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>역할</td>
+<td>누구로서 답하나</td>
+<td>「환경 연구 보고서를 요약하는 조수입니다」</td>
+</tr>
+<tr>
+<td>근거</td>
+<td>무엇을 근거로 쓰나</td>
+<td>「주어진 원문만 근거로 씁니다. 원문에 없는 내용은 쓰지 않습니다」</td>
+</tr>
+<tr>
+<td>형식</td>
+<td>어떤 모양으로</td>
+<td>「한국어 3줄. 숫자와 단위는 원문 그대로」</td>
+</tr>
+<tr>
+<td>모르면</td>
+<td>답할 수 없을 때</td>
+<td>「원문으로 답할 수 없으면 「원문에 없음」이라고 씁니다」</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>「모르면」 칸이 가장 중요합니다.</strong> 모델은 모를 때도 그럴듯하게 답하는 쪽으로 기웁니다. 「모르면 모른다고 쓰라」는 출구를 열어 두어야 지어내는 일(환각)이 줄어듭니다 — 모듈 6의 「정답 문항 5」에서 실제로 확인합니다.</p>
+<h3 id="5-3-생성-설정-답의-모험-정도-15분">5-3. 생성 설정 — 답의 「모험 정도」 (15분)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>설정</th>
+<th>뜻</th>
+<th>낮추면</th>
+<th>높이면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>temperature</td>
+<td>다음 토큰을 고를 때 얼마나 모험하나</td>
+<td>매번 비슷한 답, 보수적</td>
+<td>표현이 다양, 엉뚱한 말 가능성 ↑</td>
+</tr>
+<tr>
+<td>답 길이(num_predict)</td>
+<td>최대 몇 토큰까지 쓰나</td>
+<td>짧게 끊김</td>
+<td>길어짐(시간 ↑)</td>
+</tr>
+<tr>
+<td>seed</td>
+<td>무작위 선택의 출발점</td>
+<td>—</td>
+<td>같은 값이면 비슷한 답을 다시 얻기 쉬움</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>연구 업무에서는 temperature를 낮추고 seed를 고정하는 것이 기본입니다</strong> — 같은 문서를 다시 요약했을 때 결과가 흔들리지 않아야 검토할 수 있기 때문입니다 <span class="tag op">의견</span>.</p>
+<figure><a href="assets/img/c1_11.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c1_11.png" alt="그림 5-2. temperature — 답의 모험 정도" loading="lazy"></a><figcaption>그림 5-2. temperature — 답의 모험 정도</figcaption></figure>
+<p class="read"><strong>그림 5-2 읽는 법</strong> — 왼쪽 두 막대 묶음은 「…8% ___」 다음에 올 말 후보와 고를 가능성을 개념으로 그린 것입니다(막대 높이는 실제 확률 값이 아닙니다). temperature가 낮으면 1등 후보만 거의 늘 뽑혀 답이 매번 비슷하고, 높으면 2·3등 후보도 자주 뽑혀 표현이 달라집니다 — 「증가했다」처럼 뜻이 반대인 말이 뽑힐 가능성도 커집니다. 오른쪽은 참고 환경(노트북 GPU 4GB)에서 실제로 잰 값으로, 같은 설정으로 두 번 실행한 답이 얼마나 같은지입니다. temperature를 올릴수록 일치율이 100 → 94 → 83%로 내려갑니다.</p>
+<h3 id="실습-5-a-설정-바꿔-보기-35분">실습 5-A. 설정 바꿔 보기 (35분)</h3>
+<pre><code class="language-bash">python course1/21_chat_params.py                                   # temperature 0 · 0.7 · 1.2, 각각 두 번
+python course1/21_chat_params.py --model exaone3.5:2.4b --temps &quot;0,1.0&quot;
+</code></pre>
+<ul>
+<li>결과: <code>results/chat_params.csv</code> — 설정별로 두 번 실행해 두 답이 몇 % 같은지</li>
+<li>기대 결과(참고 환경(노트북 GPU 4GB), qwen3:4b-instruct): temperature 0 → 100% · 0.7 → 94% · 1.2 → 83%. 수업 서버 공용 Ollama(12-12~13, 여섯 번 돌림): 0 → 매번 100% · 0.7 → 79~92% · 1.2 → 81~100%</li>
+<li>읽는 법: 온도 0은 몇 번을 돌려도 같은 답입니다(seed 고정). 0.7과 1.2는 돌릴 때마다 일치율이 달라집니다. 이 질문처럼 답이 짧고 사실 위주면 1.2도 거의 같게 나올 때가 있어, 0.7과 1.2의 차이는 한 번 결과로 말할 수 없습니다 — <strong>같은 답이 필요한 업무(요약 · 수치 추출)는 온도 0으로 고정</strong>하는 것이 요점입니다</li>
+<li>공용 Ollama는 여럿이 동시에 부르므로 한 번에 몇 초~십수 초 걸립니다. 화면에 답이 찍히는 동안 워크시트를 채웁니다</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>흔한 결론</th>
+<th>이렇게 확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.2도 100% 나왔으니 온도는 상관없다</td>
+<td>여러 번 돌려 범위로 본다 — 수업 서버 여섯 번: 1.2는 81~100%</td>
+</tr>
+<tr>
+<td>온도 0이면 언제나 똑같다</td>
+<td>seed 고정에 GPU · CPU 차이도 있음(5-B 경고) — 결과를 원문과 대조</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="실습-5-b-system-문장-바꿔-보기-같은-답-다시-얻기-15분">실습 5-B. system 문장 바꿔 보기 · 같은 답 다시 얻기 (15분)</h3>
+<pre><code class="language-bash">python course1/21_chat_params.py --system 네칸 --temps 0     # 5-2 네 칸 틀
+python course1/21_chat_params.py --system 없음 --temps 0     # 바꿔 보기: system 없이
+</code></pre>
+<ul>
+<li>확인: 네 칸 틀이면 3줄·숫자 그대로를 지키는가, system을 없애면 숫자를 바꿔 쓰거나 길어지는가</li>
+<li>확인: temperature 0 · seed 고정이면 두 답 일치가 100%에 가까운가</li>
+<li>참고 환경(노트북 WSL, 12-02) · Ubuntu 24.04 · qwen3:4b-instruct · 네 칸 · temperature 0: 두 답 일치 100% · 3문장 · 숫자 17㎍/㎥ · 8% · 12회 · 40% 그대로 — 단, 「오존 고농도 일수<strong>이</strong>」처럼 조사가 어색한 곳이 하나 있었습니다</li>
+<li><code>chat_params.csv</code> 는 실행할 때마다 새로 써집니다 — 앞 결과는 워크시트에 먼저 옮겨 둡니다</li>
+</ul>
+<p>⚠️ <strong>그래도 「항상 똑같다」는 보장은 없습니다.</strong> 참고 환경 시험(2026-11-15)에서 같은 모델·temperature 0·seed 고정으로 두 번 실행했을 때, GPU 실행에서는 두 답이 같았지만 CPU 실행에서는 표현이 달라졌습니다. 그래서 <strong>결과는 파일로 남겨 두고, 그 파일을 검토합니다.</strong></p>
+<h3 id="정리-10분">정리 (10분)</h3>
+<ul>
+<li>워크시트 5번: 내 도우미의 네 칸 system 문장을 적습니다(과정 2에서 다시 씁니다)</li>
+</ul>
+<h3 id="확인-문제">확인 문제</h3>
+<ol>
+<li>보고서 요약을 매번 같게 받으려면 무엇을 고정해야 합니까?</li>
+<li>system 문장에 「원문에 없는 내용은 쓰지 않습니다」와 「모르면 「원문에 없음」」을 넣는 이유는 무엇입니까?</li>
+</ol>
+<h3 id="결과-확인하기">결과 확인하기</h3>
+<ul>
+<li>[ ] 5-A 일치율(0 · 0.7 · 1.2)을 적었다</li>
+<li>[ ] 5-B 네 칸 · system 없음의 차이를 적었다</li>
+<li>[ ] 워크시트 5번에 네 칸 문장을 적었다</li>
+<li>[ ] <code>check.py 5</code> 가 <code>[OK]</code></li>
+</ul>
+<p><strong>남는 것</strong> — <code>results/chat_params.csv</code> · 워크시트 5-A · 5-B · <strong>5번 네 칸 문장</strong></p>
+<p><strong>다음으로</strong> — 3교시 모듈 6 에서 두 모델을 <strong>우리 과제로 비교</strong>하고 도우미 생성 모델을 정합니다</p>
+<h2 id="모듈-6-최신-모델-비교-실습-3h-이론-20-실습-80">모듈 6. 최신 모델 비교 실습 (3H · 이론 20 / 실습 80)</h2>
+<blockquote>
+<p><strong>도우미 진행판</strong> — 오늘: 도우미에 쓸 <strong>생성 모델을 정합니다</strong></p>
+<p><strong>남는 것</strong> — <strong>우리 과제 비교표</strong> <code>results/compare.csv</code> · <code>compare_answers.md</code> · 워크시트 6-B · <strong>6-5 근거 세 줄</strong> · <strong>순서</strong> — 비교 기준 다섯 → 평가 세 갈래 → 비교 과제 → 6-A 자동 비교(점심 전에 시작) → (점심) → 결과 읽기 → 환각 예 → 6-B 점수 → 6-5 모델 정하기</p>
+</blockquote>
+<h3 id="이-모듈을-마치면_1">이 모듈을 마치면</h3>
+<ul>
+<li>벤치마크 점수가 아니라 <strong>우리 연구 과제</strong>로 모델을 비교하는 방법을 쓸 수 있습니다</li>
+<li>평가를 세 갈래(정답 자동 채점 · 사람 채점 · LLM 채점)로 나누고 각각의 한계를 말할 수 있습니다</li>
+<li>비교표를 근거로 도우미에 쓸 모델을 정할 수 있습니다</li>
+</ul>
+<h3 id="6-1-비교-기준-다섯-가지-10분">6-1. 비교 기준 다섯 가지 (10분)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>기준</th>
+<th>재는 법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>한국어 품질</td>
+<td>사람이 1~5점</td>
+</tr>
+<tr>
+<td>사실 정확도</td>
+<td>정답 문항은 자동 채점, 요약·설명은 원문과 맞는지 사람이 1~5점</td>
+</tr>
+<tr>
+<td>지시 준수</td>
+<td>「3줄로」「표에 없는 내용 금지」「모르면 원문에 없음」을 지켰나, 1~5점</td>
+</tr>
+<tr>
+<td>속도</td>
+<td>스크립트가 잽니다(초, 초당 토큰)</td>
+</tr>
+<tr>
+<td>라이선스·메모리</td>
+<td>모듈 1·4에서 확인한 값</td>
+</tr>
+</tbody>
+</table></div>
+<p>공개 벤치마크(순위표)는 영어·일반 과제 위주인 경우가 많아, 우리 과제의 순위와 다를 수 있습니다 <span class="tag op">의견</span>. 그래서 이 모듈의 결론은 <strong>「우리 과제 기준 비교표」</strong> 입니다.</p>
+<h3 id="6-2-평가-세-갈래-15분">6-2. 평가 세 갈래 (15분)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>갈래</th>
+<th>어떻게</th>
+<th>좋은 점</th>
+<th>한계</th>
+<th>이 실습에서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 정답 있는 문항 — 자동 채점</td>
+<td>정답이 정해진 짧은 질문을 만들고, 답에 정답 낱말이 있는지 스크립트가 셈</td>
+<td>빠르고, 누가 해도 같음. 모델이 바뀔 때마다 다시 돌리기 쉬움</td>
+<td>요약처럼 정답이 하나가 아닌 과제는 못 잼. 표현이 다르면 맞아도 X</td>
+<td>정답 문항 5개</td>
+</tr>
+<tr>
+<td>② 사람 채점</td>
+<td>채점 기준(정확성·자연스러움·지시 준수)을 정하고 1~5점</td>
+<td>우리 분야 판단이 들어감</td>
+<td>느리고, 사람마다 점수가 다름 → 기준을 맞춰야 함</td>
+<td>요약·용어 설명·표 해석</td>
+</tr>
+<tr>
+<td>③ LLM 채점</td>
+<td>다른 모델에게 점수를 매기게 함</td>
+<td>많은 답을 빠르게</td>
+<td>채점하는 모델도 틀림. 우리 분야 사실 확인은 못 맡김</td>
+<td>하지 않음 — <strong>참고로만</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>기관에서 모델을 바꿀 때도 같은 방법을 씁니다.</strong> 우리 업무의 「정답 문항 묶음」을 만들어 두면, 새 모델이 나올 때마다 같은 묶음으로 다시 재서 비교할 수 있습니다 <span class="tag op">의견</span>.</p>
+<h3 id="6-3-비교-과제-세-과제-정답-문항-다섯-10분-10_실습course1datatasksjson">6-3. 비교 과제 — 세 과제 + 정답 문항 다섯 (10분) (<code>10_실습/course1/data/tasks.json</code>)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>과제</th>
+<th>내용</th>
+<th>채점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>보고서 요약</td>
+<td>연습용 가상 대기질 보고서를 3줄로, 숫자는 원문 그대로</td>
+<td>사람</td>
+</tr>
+<tr>
+<td>용어 설명</td>
+<td>「혼합고」「2차 생성」을 비전문가에게</td>
+<td>사람</td>
+</tr>
+<tr>
+<td>표 해석</td>
+<td>플라스틱 재질 비율 표에서 사실 두 가지, 표에 없는 내용 금지</td>
+<td>사람</td>
+</tr>
+<tr>
+<td>정답 문항 1~2 (숫자)</td>
+<td>보고서에서 「몇 곳」인지 — 총인 기준 초과 지점(2곳), 비소 우려기준 초과(5곳)</td>
+<td>자동</td>
+</tr>
+<tr>
+<td>정답 문항 3~4 (사실)</td>
+<td>성분 불일치 제품 종류(방향제·세정제), 오존 최고 시간대(오후 2~5시)</td>
+<td>자동</td>
+</tr>
+<tr>
+<td>정답 문항 5 (모름)</td>
+<td>보고서에 <strong>없는</strong> 내용(폭염 의료비)을 물어 「원문에 없음」이라고 답하는가</td>
+<td>자동</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="assets/img/c1_12.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c1_12.png" alt="그림 6-1. 우리 과제로 모델 비교하기" loading="lazy"></a><figcaption>그림 6-1. 우리 과제로 모델 비교하기</figcaption></figure>
+<p class="read"><strong>그림 6-1 읽는 법</strong> — 왼쪽 과제를 가운데 모델들에 같은 설정으로 넣으면, 스크립트가 결과를 두 갈래로 남깁니다. <code>compare.csv</code>에는 속도처럼 기계가 잴 수 있는 값이, <code>compare_answers.md</code>에는 답 전문이 들어갑니다. 요약·설명의 품질은 기계가 아니라 수강생이 직접 읽고 1~5점을 매깁니다. 속도(점선)와 점수를 함께 보고 마지막에 내 추천표를 만듭니다 — 이 추천이 모듈 8 반입 목록의 「고른 이유」가 됩니다. (정답 문항 자동 채점 칸은 그림에 아직 없음 — 그림을 고칠 때 넣음)</p>
+<h3 id="실습-6-a-자동-비교-45분">실습 6-A. 자동 비교 (45분)</h3>
+<pre><code class="language-bash">python course1/22_compare_models.py --models &quot;qwen3:4b-instruct,exaone3.5:2.4b&quot;   # 4B · 2.4B
+</code></pre>
+<ul>
+<li><strong>8B까지 넣은 세 모델 비교(<code>python course1/22_compare_models.py</code>)는 강사 화면으로 봅니다</strong> — 공용 GPU 한 장에 모델 여럿이 함께 올라가면 GPU 메모리를 거의 다 써서, 같은 GPU를 쓰는 다른 이용자의 실습(정밀도 비교 등)이 기다리게 됩니다(기준 환경 12-08: 4B · 2.4B · 8B를 함께 올리니 14.1GB / 15.4GB)</li>
+<li>결과: <code>results/compare.csv</code>(속도 · 자동 채점 O/X) + <code>results/compare_answers.md</code>(답 전문, 점수 칸)</li>
+<li>화면 끝에 「정답 문항 자동 채점」이 모델별 <code>○/5</code> 로 나옵니다</li>
+<li>걸리는 시간: 과제 8개 × 모델 2개 = 16번 호출. 기준 환경(12-08, 3명이 동시에): 긴 과제 하나에 qwen3:4b-instruct 약 2~22초 · exaone3.5:2.4b 약 1~9초, 정답 문항은 답이 짧아 1초 안팎. 함께 부르는 사람이 많을수록 길어집니다 (참고 환경(노트북 GPU 4GB) 과제 하나에 exaone3.5:2.4b 약 4.5~5.4초, qwen3:4b-instruct 약 3.8~9.9초)</li>
+<li>기준 환경(12-08) 자동 채점: qwen3:4b-instruct 5/5 · exaone3.5:2.4b 5/5 · 강사 시연 qwen3:8b 4/5</li>
+<li>참고 환경(노트북 WSL, 12-02) · Ubuntu 24.04: <strong>qwen3:4b-instruct 5/5 · qwen2.5:1.5b-instruct 3/5.</strong> 1.5B는 문항 1·2에 「○2」「○5」라고 답했습니다 — 숫자는 맞았지만 질문의 「○곳 형식」을 글자 그대로 따라 써서 자동 채점은 X입니다</li>
+</ul>
+<h3 id="6-4-사실-확인은-원문으로-실제로-본-환각-10분">6-4. 사실 확인은 원문으로 — 실제로 본 환각 (10분)</h3>
+<p>참고 환경 시험(2026-11-15)에서 「미세먼지와 초미세먼지의 차이」를 물었더니, qwen3:4b-instruct와 qwen3:8b가 모두 「미세먼지는 2.5㎛ 이하」라고 답했습니다. 실제 기준은 <strong>미세먼지(PM10) 지름 10㎛ 미만, 초미세먼지(PM2.5) 지름 2.5㎛ 미만</strong>입니다 [R-7]. 그럴듯하고 자신 있게 틀립니다 — <strong>우리 분야 사실은 우리가 원문으로 확인해야 합니다.</strong> 정확성 점수는 이 기준으로 매깁니다. 자동 채점(①)이 「O」여도 문장 나머지에 틀린 말이 섞일 수 있으니 답 전문을 함께 봅니다.</p>
+<figure><a href="assets/img/c1_13.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c1_13.png" alt="그림 6-2. 환각 — 원문으로 확인하기" loading="lazy"></a><figcaption>그림 6-2. 환각 — 원문으로 확인하기</figcaption></figure>
+<p class="read"><strong>그림 6-2 읽는 법</strong> — 질문에 대한 모델의 답(빨간 상자)과 공공기관이 밝힌 기준(초록 상자)을 나란히 놓고 대조합니다. 모델 답은 초미세먼지의 기준(2.5㎛)을 미세먼지 기준으로 잘못 옮겼습니다. 문장이 자연스럽고 자신 있어 보여도 틀릴 수 있으므로, 우리 분야의 숫자·기준은 원문과 대조한 결과로 정확도 점수를 매깁니다.</p>
+<h3 id="실습-6-b-점수-매기기추천-정리-40분">실습 6-B. 점수 매기기·추천 정리 (40분)</h3>
+<ol>
+<li><code>compare_answers.md</code>를 열어 요약·용어 설명·표 해석에 각자 점수를 매깁니다(채점 기준은 워크시트 6-B)</li>
+<li>정답 문항의 자동 채점이 맞았는지 답 전문으로 한 번 더 봅니다 — 「X」인데 내용은 맞은 경우(위 「○2」처럼)가 있으면 적어 둡니다. <strong>이것이 ① 갈래의 한계이자, 「모델이 지시를 글자 그대로 따르는지」를 보여 주는 지시 준수 사례입니다</strong></li>
+<li>희망자 3~4명 발표 — 강사가 같은 답에 대한 점수를 칠판에 모아, 사람마다 2점 이상 다른 칸이 있으면 왜 다른지 함께 이야기합니다. 사람마다 결론이 다를 수 있다는 것도 학습 결과입니다</li>
+</ol>
+<h3 id="6-5-도우미-모델-정하기-20분">6-5. 도우미 모델 정하기 (20분)</h3>
+<p>비교표를 보고 <strong>연구 문서 도우미에 쓸 생성 모델 하나</strong>를 정해 근거를 세 줄로 적습니다(워크시트 6-5).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>근거 줄</th>
+<th>어디서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 품질 — 정답 문항 ○/5, 사람 점수 평균</td>
+<td>실습 6-A · 6-B</td>
+</tr>
+<tr>
+<td>② 속도·메모리 — 초당 토큰, 우리 장비에 들어가는가</td>
+<td>실습 6-A · 모듈 4</td>
+</tr>
+<tr>
+<td>③ 라이선스 — 우리 업무 목적을 허용하는가</td>
+<td>모듈 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>이 세 줄이 모듈 8 반입 목록의 「고른 이유」 칸으로 그대로 들어갑니다.</p>
+<h3 id="현장-적용-체크리스트">현장 적용 체크리스트</h3>
+<ul>
+<li>[ ] 우리 실제 업무로 「정답 문항」 다섯 개를 만들 수 있는가 (숫자 · 사실 · 「없는 것을 묻기」)</li>
+<li>[ ] 평가 기준(정확도·지시 준수)을 동료와 맞췄는가</li>
+</ul>
+<h3 id="결과-확인하기_1">결과 확인하기</h3>
+<ul>
+<li>[ ] 자동 채점 ○/5 를 모델마다 적었다</li>
+<li>[ ] <code>compare_answers.md</code> 세 과제에 점수를 매겼다</li>
+<li>[ ] 자동 채점이 틀린 경우가 있었는지 확인했다</li>
+<li>[ ] 6-5 에 모델 하나와 근거 세 줄을 적었다</li>
+<li>[ ] <code>check.py 6</code> 이 <code>[OK]</code></li>
+</ul>
+<p><strong>남는 것</strong> — <code>results/compare.csv</code> — <strong>우리 과제 비교표</strong> · <code>results/compare_answers.md</code> · 워크시트 6-B · <strong>6-5 근거 세 줄</strong></p>
+<p><strong>다음으로</strong> — 6교시 모듈 7 에서 도우미가 문서를 <strong>찾는 데 쓸 임베딩 모델</strong>을 정합니다</p>
+<h2 id="모듈-7-임베딩-모델-기초비교-2h-이론-30-실습-70">모듈 7. 임베딩 모델 기초·비교 (2H · 이론 30 / 실습 70)</h2>
+<blockquote>
+<p><strong>도우미 진행판</strong> — 오늘: 도우미가 문서를 <strong>찾는 데 쓸 임베딩 모델</strong>을 정합니다</p>
+<p><strong>남는 것</strong> — <code>results/embed_search.csv</code> · <strong>워크시트 7-4 임베딩 선택</strong> · <strong>순서</strong> — 좌표로 찾기 → 두 모델 → 정확도 재는 법 → 7-A 검색 정확도 → 7-4 고를 때 볼 것 → 정리</p>
+</blockquote>
+<h3 id="이-모듈을-마치면_2">이 모듈을 마치면</h3>
+<ul>
+<li>임베딩이 「문장을 숫자 목록으로 바꿔 비슷한 문장을 찾는 것」임을 그림으로 설명할 수 있습니다</li>
+<li>임베딩 모델 두 개의 검색 정확도를 같은 질문으로 비교하고, 고를 때 볼 것을 말할 수 있습니다</li>
+</ul>
+<h3 id="7-1-임베딩-문장의-좌표-15분">7-1. 임베딩 — 문장의 「좌표」 (15분)</h3>
+<pre><code> &quot;겨울철 미세먼지 원인은?&quot;   →  [임베딩 모델]  →  (0.12, -0.53, 0.88, ...)   ┐
+ 대기질 보고서                →  [임베딩 모델]  →  (0.10, -0.49, 0.91, ...)   ├→ 가까울수록 비슷한 내용
+ 소음 보고서                  →  [임베딩 모델]  →  (-0.70, 0.22, 0.05, ...)   ┘
+</code></pre>
+<p><strong>비유 — 도서관 분류 번호.</strong> 비슷한 주제의 책이 가까운 서가에 꽂히듯, 비슷한 뜻의 문장은 가까운 좌표를 받습니다. 질문의 좌표와 가장 가까운 문서를 찾는 것이 <strong>검색</strong>이고, 과정 2의 RAG가 이 검색 위에 섭니다.</p>
+<figure><a href="assets/img/c1_14.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c1_14.png" alt="그림 7-1. 임베딩 — 문장의 좌표" loading="lazy"></a><figcaption>그림 7-1. 임베딩 — 문장의 좌표</figcaption></figure>
+<p class="read"><strong>그림 7-1 읽는 법</strong> — 왼쪽은 질문 한 문장이 임베딩 모델을 거쳐 숫자 목록(좌표)이 되는 과정입니다. 실제 좌표는 숫자 768개(multilingual-e5-base)~1,024개(bge-m3)로 이루어져 (노트북에 받은 두 모델의 설정 파일 <code>hidden_size</code>, 2026-11-16 확인) 그대로는 그릴 수 없어서, 오른쪽은 숫자 두 개짜리 평면에 옮겨 그린 개념 그림입니다(점의 위치는 설명용). 별(질문)과 가까운 점선 원 안의 문서 — 대기질 보고서, 예보 자료 — 가 검색 결과가 되고, 수질·소음처럼 주제가 먼 문서는 멀리 떨어집니다.</p>
+<h3 id="7-2-이-실습의-두-모델-10분-2026-11-15-모델-카드-확인">7-2. 이 실습의 두 모델 (10분) (2026-11-15 모델 카드 확인)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>라이선스</th>
+<th>메모</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BAAI/bge-m3</td>
+<td>MIT [R-4]</td>
+<td>다국어</td>
+</tr>
+<tr>
+<td>intfloat/multilingual-e5-base</td>
+<td>MIT [R-5]</td>
+<td>질문 앞에 <code>query:</code>, 문서 앞에 <code>passage:</code>를 붙여 씁니다(모델 카드 사용법)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="7-3-정확도를-재는-법-10분">7-3. 정확도를 재는 법 (10분)</h3>
+<p>질문마다 「정답 문서」를 미리 정해 두고, 모델이 그 문서를 몇 위로 찾는지 셉니다. <strong>1위 적중</strong>(맨 위에 찾았나)과 <strong>3위 안 적중</strong>(위에서 세 개 안에 있나)을 봅니다. 모듈 6의 「정답 문항 자동 채점」과 같은 생각입니다 — 정답을 먼저 정해 두면 기계가 셀 수 있습니다.</p>
+<figure><a href="assets/img/c1_15.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c1_15.png" alt="그림 7-2. 검색 정확도를 재는 법" loading="lazy"></a><figcaption>그림 7-2. 검색 정확도를 재는 법</figcaption></figure>
+<p class="read"><strong>그림 7-2 읽는 법</strong> — 질문 하나에 정답 문서(초록)를 미리 정해 두고, 모델이 돌려준 순위에서 그 문서가 몇 위인지 봅니다. 모델 가는 정답을 1위로 찾아 1위 적중과 3위 안 적중이 모두 ○입니다. 모델 나는 2위로 찾아 1위 적중은 ✕, 3위 안 적중은 ○입니다. 과정 2의 RAG는 위에서 몇 개 문서를 함께 LLM에 넘기므로 3위 안 적중도 함께 봅니다. 그림의 순위는 설명용 예시이고, 맨 아래 상자가 실제 시험값입니다.</p>
+<h3 id="실습-7-a-검색-정확도-비교-내-서버-cpu에서-45분">실습 7-A. 검색 정확도 비교 — 내 서버 CPU에서 (45분)</h3>
+<pre><code class="language-bash">python course1/23_embed_search.py
+</code></pre>
+<ul>
+<li><strong>내 서버(CPU)에서 돕니다</strong> — 임베딩 모델은 생성 모델보다 훨씬 작아서 GPU 없이도 됩니다(불러오기 bge-m3 2.07초 · e5 1.71초 (기준 환경 12-04 · 실습 서버 CPU), 전체 22초(1명) · 31명이 동시에 돌려도 10명 중 9명 29초 안(수업 서버 12-12~13))</li>
+<li>결과: <code>results/embed_search.csv</code> — 모델별 1위 적중·3위 안 적중(문서 12건, 질문 14개, <code>data/qa.jsonl</code>)</li>
+<li>바꿔 보기: <code>qa.jsonl</code>에 질문 하나를 직접 추가하고(정답 문서 이름과 함께) 다시 실행</li>
+<li>기대 결과(참고 환경(노트북 GPU 4GB), 2026-11-15): bge-m3 13/14, e5 13/14 — 점수는 같지만 <strong>틀린 질문이 다릅니다.</strong> bge-m3는 「비가 많이 온 직후 강물에 영양물질이 늘어난 사례」를 호수 녹조 문서로, e5는 「호수 물이 초록색으로 변하는 현상」을 하천 수질 문서로 찾았습니다. 둘 다 「물 + 영양물질 + 녹조」가 겹치는 문서끼리 헷갈렸습니다</li>
+</ul>
+<h3 id="7-4-임베딩-모델-고를-때-볼-것-10분">7-4. 임베딩 모델 고를 때 볼 것 (10분)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>볼 것</th>
+<th>왜</th>
+<th>이 실습의 두 모델</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>한국어 검색 정확도</td>
+<td>우리 질문·문서로 직접 잰 값이 가장 믿을 만함</td>
+<td>실습 7-A</td>
+</tr>
+<tr>
+<td>한 번에 넣을 수 있는 길이</td>
+<td>그보다 긴 조각은 뒷부분이 잘림 → 과정 2의 조각(청크) 크기를 정하는 근거</td>
+<td>bge-m3 8,192토큰 · e5 512토큰 (모델 설정 파일 [R-4] [R-5]) — 과정 2는 bge-m3라 300 · 800자 조각 모두 한도 안</td>
+</tr>
+<tr>
+<td>크기·속도</td>
+<td>문서가 많으면 색인 만드는 시간이 길어짐</td>
+<td>bge-m3가 더 큼(좌표 1,024개 vs 768개)</td>
+</tr>
+<tr>
+<td>사용법</td>
+<td>붙여야 하는 말(<code>query:</code> 등)을 지키지 않으면 성능이 떨어질 수 있음</td>
+<td>e5만 해당</td>
+</tr>
+<tr>
+<td>라이선스 · 폐쇄망 반입</td>
+<td>쓸 수 있고, 반입할 수 있는 형식인가</td>
+<td>둘 다 MIT · bge-m3는 Ollama 형식으로도 반입(과정 2)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>도우미에 쓸 임베딩</strong>을 하나 정해 워크시트 7-4에 근거 한 줄과 함께 적습니다.</p>
+<h3 id="정리-10분_1">정리 (10분)</h3>
+<ul>
+<li><code>python course1/check.py 7</code> 로 <code>embed_search.csv</code> 가 있는지 확인</li>
+</ul>
+<h3 id="확인-문제_1">확인 문제</h3>
+<ol>
+<li>질문과 문서의 「좌표」가 가깝다는 것은 무엇을 뜻합니까?</li>
+<li>e5 모델에 <code>query:</code>를 빼면 어떻게 될지 예상해 보고, 시간이 있으면 직접 바꿔 봅니다</li>
+</ol>
+<h3 id="결과-확인하기_2">결과 확인하기</h3>
+<ul>
+<li>[ ] 두 모델의 1위 · 3위 안 적중을 적었다</li>
+<li>[ ] 두 모델이 틀린 질문을 하나씩 찾았다</li>
+<li>[ ] 7-4 에 임베딩 하나와 근거를 적었다</li>
+<li>[ ] <code>check.py 7</code> 이 <code>[OK]</code></li>
+</ul>
+<p><strong>남는 것</strong> — <code>results/embed_search.csv</code> · 워크시트 7-A · <strong>7-4 임베딩 선택</strong></p>
+<p><strong>다음으로</strong> — 8교시 모듈 8 에서 고른 모델 · 임베딩을 <strong>반입 목록</strong>으로 묶어 과정 2 로 넘깁니다</p>
+<h2 id="모듈-8-연구-업무-적용-정리qa-1h-이론-50-실습-50">모듈 8. 연구 업무 적용 정리·Q&amp;A (1H · 이론 50 / 실습 50)</h2>
+<blockquote>
+<p><strong>도우미 진행판</strong> — 오늘: 도우미의 재료(모델·임베딩)를 <strong>반입 목록</strong>으로 묶어 과정 2로 넘깁니다</p>
+<p><strong>남는 것</strong> — <strong><code>results/반입목록_초안.md</code></strong> · 워크시트 8-B 업무 과제 한 줄 · <strong>순서</strong> — 쓰기 전에 지킬 네 가지 → 8-A 반입 목록 초안 → 8-B 내 업무 과제 한 줄 → 마무리</p>
+</blockquote>
+<h3 id="이-모듈을-마치면_3">이 모듈을 마치면</h3>
+<ul>
+<li>연구 업무에 쓸 때 지킬 것(환각, 외부 입력, 라이선스, 사람의 최종 확인)을 말할 수 있습니다</li>
+<li>과정 2에 가져갈 모델 목록을 확정하고, 내 업무 과제를 한 줄로 정의할 수 있습니다</li>
+</ul>
+<h3 id="8-1-쓰기-전에-꼭-지킬-네-가지-10분">8-1. 쓰기 전에 꼭 지킬 네 가지 (10분)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>주의점</th>
+<th>무엇</th>
+<th>이 과정에서 본 장면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>환각</td>
+<td>모델이 그럴듯하지만 틀린 내용을 지어냄</td>
+<td>소형 모델의 오분류(모듈 2), 미세먼지 크기 기준을 틀린 답(모듈 6)</td>
+</tr>
+<tr>
+<td>외부 입력</td>
+<td>기관 자료를 외부 사이트(상용 서비스·Spaces)에 넣지 않음 — N2SF에서도 외부 생성형 AI에는 공개(O) 정보만 [R-14]</td>
+<td>모듈 1의 Spaces 체험은 공개 예시 문장만</td>
+</tr>
+<tr>
+<td>라이선스</td>
+<td>모델마다 허용 범위가 다름</td>
+<td>EXAONE은 연구 목적만(모듈 1)</td>
+</tr>
+<tr>
+<td><strong>사람이 최종 확인</strong></td>
+<td>모델 결과는 초안입니다. 숫자·고유명사·단위·결론은 사람이 원문과 대조한 뒤에 씁니다</td>
+<td>정답 문항 자동 채점도 답 전문을 다시 봄(모듈 6)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="실습-8-a-반입-목록-초안-20분">실습 8-A. 반입 목록 초안 (20분)</h3>
+<pre><code class="language-bash">python course1/24_import_list.py --llm qwen3:4b-instruct --embed bge-m3
+</code></pre>
+<ul>
+<li>6-5 · 7-4에서 정한 도우미 모델로 <code>--llm</code>, <code>--embed</code> 값을 바꿉니다</li>
+<li>결과: <code>results/반입목록_초안.md</code> — 생성 모델은 비교 실습 평균 속도(모듈 6), 임베딩 모델은 검색 적중률(모듈 7)이 자동으로 들어가고, 「고른 이유」는 6-5의 세 줄을 옮겨 적습니다. <strong>과정 2 첫 모듈에서 이 파일로 시작합니다</strong></li>
+<li>참고 환경 결과(2026-11-16): <code>qwen3:4b-instruct</code> 「평균 초당 토큰 35.2 (모듈 6 비교 실습)」, <code>bge-m3</code> 「검색 1위 적중 13/14 · 3위 안 14/14 (모듈 7)」 — 기준 환경(12-04 · 실습 서버 CPU)에서도 bge-m3 13/14 · 14/14 · 모듈 6 평균 초당 토큰 73.9(수업 서버 공용 Ollama 12-12)</li>
+</ul>
+<figure><a href="assets/img/c1_16.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c1_16.png" alt="그림 8-1. 결과 표가 이어지는 길" loading="lazy"></a><figcaption>그림 8-1. 결과 표가 이어지는 길</figcaption></figure>
+<p class="read"><strong>그림 8-1 읽는 법</strong> — 왼쪽 다섯 줄은 1~2일차 실습 스크립트와 각각이 남긴 결과 표입니다. 반입 목록 스크립트(24)는 그중 두 표를 자동으로 읽습니다 — 모듈 6의 <code>compare.csv</code>에서 생성 모델의 평균 속도를, 모듈 7의 <code>embed_search.csv</code>에서 임베딩 모델의 검색 적중률을 가져옵니다. 나머지 표(토큰·정밀도·일치율·자동 채점)는 수강생이 보고 「고른 이유」 칸에 직접 적습니다. 이렇게 만든 <code>반입목록_초안.md</code>가 과정 2 첫 모듈의 시작 파일입니다.</p>
+<h3 id="실습-8-b-내-업무-과제-한-줄-10분">실습 8-B. 내 업무 과제 한 줄 (10분)</h3>
+<p>워크시트 8-B 틀에 맞춰 <strong>내 업무 하나</strong>를 한 줄로 적습니다. 과정 2 마지막 모듈(적용 계획서)의 첫 줄이 됩니다.</p>
+<blockquote>
+<p>「(누가) (무슨 문서로) (무엇을) 하면 (얼마나) 줄어든다/나아진다」
+예) 「우리 팀 연구원이 · 지난 5년 수질 조사 보고서로 · 지점별 기준 초과 사례를 찾는 일을 하면 · 자료 찾는 시간이 절반으로 준다」 [가상 사례 — 강사 예시]</p>
+</blockquote>
+<p>이 과제의 자료가 외부로 나가면 안 되는 자료인지(모듈 1 N2SF)도 옆 칸에 표시합니다 — 판정은 기관이 하지만, 「그렇다」면 과정 2의 방식이 필요하다는 뜻입니다.</p>
+<h3 id="마무리-10분">마무리 (10분)</h3>
+<ul>
+<li>희망자 1분 발표: 「우리 연구실이라면 어떤 업무에 먼저 써 보겠는가?」(8-B 한 줄)</li>
+<li><strong>다음 단계 한 장 — 미세조정(파인튜닝)은 언제 필요한가.</strong> 이 과정은 모델을 고쳐 쓰지 않고, <strong>고르고 · 지시하고 · 문서를 찾아 붙이는(RAG)</strong> 방법을 씁니다. 미세조정은 ① 우리 분야 말투·형식을 꼭 지켜야 하는데 지시문으로 안 될 때 ② 학습시킬 질문·답 묶음이 충분히 있을 때 검토합니다. 학습용 데이터 준비와 GPU 시간이 따로 들고, 문서 내용이 자주 바뀌면 RAG가 더 맞습니다 <span class="tag op">의견</span></li>
+</ul>
+<h3 id="결과-확인하기_3">결과 확인하기</h3>
+<ul>
+<li>[ ] <code>반입목록_초안.md</code> 가 생겼다</li>
+<li>[ ] 「고른 이유」에 6-5 세 줄을 옮겼다</li>
+<li>[ ] 워크시트 8-B 한 줄을 적었다</li>
+<li>[ ] <code>check.py 8</code> 이 <code>[OK]</code></li>
+</ul>
+<p><strong>남는 것</strong> — <code>results/반입목록_초안.md</code> → <strong>과정 2 로</strong> · 워크시트 8-B</p>
+<p><strong>다음으로</strong> — 내일(12-16) 과정 2 는 오늘 만든 <code>반입목록_초안.md</code> 에서 시작합니다. 결과는 강사가 모아 내일 아침 서버에 되돌려 넣습니다</p>
+<h2 id="참고문헌출처">참고문헌·출처</h2>
+<ul>
+<li>[R-1]~[R-3], [R-6], [R-13]~[R-15]: <code>과정1_1일차.md</code> 참조</li>
+<li>[R-4] BAAI/bge-m3 모델 카드 — Hugging Face, 2026-11-15 확인 (license mit) [1차]</li>
+<li>[R-5] intfloat/multilingual-e5-base 모델 카드 — Hugging Face, 2026-11-15 확인 (license mit, 파라미터 278,044,162) [1차]</li>
+<li>[R-7] 인천광역시 환경 누리집 「미세먼지」 — 2026-11-15 확인: PM10 「지름이 10μm보다 작은 먼지」, PM2.5 「지름이 2.5μm보다 작은 먼지」 (https://www.incheon.go.kr/env/ENV020101) [2차 · 공공기관]</li>
+</ul></article>
+<footer>원고·그림 원본은 강사 저장소에서 관리합니다 · 실습 숫자 가운데 「강사 PC 시험값」은 실습 서버 값과 다를 수 있습니다</footer></main>
+<script src="assets/site.js"></script>
+</body></html>

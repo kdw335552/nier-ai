@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>처음 화면 · 국립환경과학원 연구자 대상 AI 전문교육</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><button class="menu" aria-label="메뉴" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<a class="brand" href="index.html">국립환경과학원 연구자 대상 AI 전문교육</a><span class="upd">갱신 2026-12-13</span></header>
+<nav class="side"><a class="home on" href="index.html">처음 화면</a>
+<div class="grp">수업 진행 — 그날 켜 두기</div>
+<a class="" href="class-c1-day1.html">12-14(월) 과정 1 · 1일차</a>
+<a class="" href="class-c1-day2.html">12-15(화) 과정 1 · 2일차</a>
+<a class="" href="class-c2-day1.html">12-16(수) 과정 2 · 1일차</a>
+<a class="" href="class-c2-day2.html">12-17(목) 과정 2 · 2일차</a>
+<div class="grp">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</div>
+<a class="" href="c1-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c1-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c1-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c1-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c1-worksheet.html">워크시트 (입력·저장)</a>
+<div class="grp">과정 2 · 폐쇄망 LLM 구축·활용 (12-16~17)</div>
+<a class="" href="c2-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c2-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c2-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c2-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c2-worksheet.html">워크시트 (입력·저장)</a>
+<div class="grp">참고</div>
+<a class="" href="sources.html">출처 목록</a></nav>
+<main><article>
+<h1>국립환경과학원 연구자 대상 AI 전문교육 — 실습 가이드</h1>
+<p class="lead">「우리 기관 안에서, 인터넷에 자료를 내보내지 않고, 연구 업무에 AI를 쓸 수 있는가?」 — 네 날 동안 직접 손으로 확인합니다.</p>
+<div class="cls"><b>수업 날에는 「수업 진행」 페이지를 켜 두세요</b> — 시간표 · 지금 할 일 · 명령 복사 · 결과 확인 · 막히면이 한 화면에 있습니다<br><a href="class-c1-day1.html">12-14(월) 과정 1 · 1일차</a> · <a href="class-c1-day2.html">12-15(화) 과정 1 · 2일차</a> · <a href="class-c2-day1.html">12-16(수) 과정 2 · 1일차</a> · <a href="class-c2-day2.html">12-17(목) 과정 2 · 2일차</a><br><b>발표 화면(웹슬라이드)</b> — ← → 로 넘기기 · G 한눈에 · F 전체 화면<br><a href="slides-c1-day1.html">과정 1 · 1일차</a> · <a href="slides-c1-day2.html">과정 1 · 2일차</a> · <a href="slides-c2-day1.html">과정 2 · 1일차</a> · <a href="slides-c2-day2.html">과정 2 · 2일차</a></div>
+<div class="tbl"><table>
+<thead><tr><th>일정</th><th>과정</th><th>하는 일</th></tr></thead><tbody>
+<tr><td>12-14(월) · 15(화)</td><td><a href="c1-day1.html">과정 1 · Hugging Face 최신 모델 실습</a></td><td>모델 둘러보기 → 실습 서버에서 돌리기 → 설정·모델·임베딩 비교 → 반입 목록</td></tr>
+<tr><td>12-16(수) · 17(목)</td><td><a href="c2-day1.html">과정 2 · 폐쇄망 LLM 구축·활용</a></td><td>반입·검증 → 인터넷 없이 설치·서빙 → API 일괄 처리 → 연구 문서 RAG</td></tr>
+</tbody></table></div>
+<h2 id="how">실습은 이렇게 합니다</h2>
+<ul>
+<li><b>국내 클라우드의 실습 서버</b>(GPU를 쓸 수 있는 환경)에서 실습합니다. 서버 구성은 당일 실습 환경에 따라 정해집니다. 노트북에는 아무것도 설치하지 않고 <b>브라우저로 접속</b>합니다 — 접속 주소·비밀번호는 당일 안내문</li>
+<li>모든 실습은 <b>실행 → 확인(<code>[OK]</code>/<code>[X]</code>) → 값 바꿔 비교</b> 세 단계입니다. <code>[X]</code>가 나오면 화면의 해결 방법을 먼저 보고, 그래도 안 되면 손을 듭니다</li>
+<li>결과는 서버의 <code>results/</code> 폴더에 표로 쌓이고, 과정 1의 반입 목록이 과정 2의 출발점이 됩니다</li>
+<li>워크시트는 <b>화면에서 바로 입력</b>합니다 — 입력은 이 브라우저에 자동 저장되고, 인쇄·PDF·문서(.md)·Word(.doc)로 내보낼 수 있습니다. 다른 PC로 옮길 때는 「백업 저장」 파일을 「백업 불러오기」</li>
+</ul>
+<figure><a href="assets/img/c1_04.png" target="_blank" rel="noopener"><img src="assets/img/c1_04.png" alt="모든 실습의 세 단계" loading="lazy"></a><figcaption>모든 실습의 세 단계</figcaption></figure>
+<h2 id="flow1">과정 1 한눈에</h2>
+<p><b>수업 중에 띄워 둘 두 페이지</b> — <a href="c1-map.html">개념 지도</a>(이틀 동안 무엇을 왜 하는가) · <a href="c1-labs.html">실습 안내서</a>(실습마다 명령 · 실제 화면 · 읽는 법 · 막히면)</p>
+<figure><a href="assets/img/c1_01.png" target="_blank" rel="noopener"><img src="assets/img/c1_01.png" alt="과정 1 전체 흐름" loading="lazy"></a><figcaption>과정 1 전체 흐름 — <a href="c1-day1.html">1일차</a> · <a href="c1-day2.html">2일차</a> · <a href="c1-worksheet.html">워크시트</a></figcaption></figure>
+<h2 id="flow2">과정 2 한눈에</h2>
+<p><b>수업 중에 띄워 둘 두 페이지</b> — <a href="c2-map.html">개념 지도</a>(이틀 동안 무엇을 왜 하는가) · <a href="c2-labs.html">실습 안내서</a>(실습마다 명령 · 화면 · 읽는 법 · 막히면)</p>
+<figure><a href="assets/img/c2_01.png" target="_blank" rel="noopener"><img src="assets/img/c2_01.png" alt="과정 2 전체 흐름" loading="lazy"></a><figcaption>과정 2 전체 흐름 — <a href="c2-day1.html">1일차</a> · <a href="c2-day2.html">2일차</a> · <a href="c2-worksheet.html">워크시트</a></figcaption></figure>
+<h2 id="note">읽기 전에</h2>
+<ul>
+<li>연습 문서는 모두 <b>연습용 가상 문서</b>입니다(각 파일 첫 줄에 표시). 실제 기관 보고서가 아닙니다</li>
+<li>본문의 <span class="tag op">의견</span> 표시는 강사의 판단, 표시가 없는 값은 출처(<a href="sources.html">출처 목록</a>)나 실습 결과에서 온 것입니다</li>
+<li>「강사 PC 시험값」은 교육 전에 강사 PC에서 잰 값이라, 수업 당일 실습 서버 값과 다를 수 있습니다</li>
+</ul>
+</article>
+<footer>원고·그림 원본은 강사 저장소에서 관리합니다 · 실습 숫자 가운데 「강사 PC 시험값」은 실습 서버 값과 다를 수 있습니다</footer></main>
+<script src="assets/site.js"></script>
+</body></html>

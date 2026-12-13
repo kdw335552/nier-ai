@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과정 2 · 2일차 — 「연구 문서에 붙여 쓴다」 · 국립환경과학원 연구자 대상 AI 전문교육</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><button class="menu" aria-label="메뉴" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<a class="brand" href="index.html">국립환경과학원 연구자 대상 AI 전문교육</a><span class="upd">갱신 2026-12-13</span></header>
+<nav class="side"><a class="home" href="index.html">처음 화면</a>
+<div class="grp">수업 진행 — 그날 켜 두기</div>
+<a class="" href="class-c1-day1.html">12-14(월) 과정 1 · 1일차</a>
+<a class="" href="class-c1-day2.html">12-15(화) 과정 1 · 2일차</a>
+<a class="" href="class-c2-day1.html">12-16(수) 과정 2 · 1일차</a>
+<a class="" href="class-c2-day2.html">12-17(목) 과정 2 · 2일차</a>
+<div class="grp">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</div>
+<a class="" href="c1-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c1-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c1-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c1-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c1-worksheet.html">워크시트 (입력·저장)</a>
+<div class="grp">과정 2 · 폐쇄망 LLM 구축·활용 (12-16~17)</div>
+<a class="" href="c2-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c2-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c2-day1.html">1일차 · 모듈 1~4</a>
+<a class="on" href="c2-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c2-worksheet.html">워크시트 (입력·저장)</a>
+<div class="grp">참고</div>
+<a class="" href="sources.html">출처 목록</a></nav>
+<main><div class="crumb">과정 2 · 폐쇄망 LLM 구축·활용 (12-16~17)</div><article><h1 id="과정-2-2일차-연구-문서에-붙여-쓴다">과정 2 · 2일차 — 「연구 문서에 붙여 쓴다」</h1><details class="toc" open><summary>이 페이지</summary><ol><li><a href="#오늘-시간표-12-17목">오늘 시간표 — 12-17(목)</a></li><li><a href="#모듈-5-api로-연구-업무-활용-2h-이론-30-실습-70">모듈 5. API로 연구 업무 활용 (2H · 이론 30 / 실습 70)</a></li><li><a href="#모듈-6-임베딩벡터db-15h-이론-30-실습-70">모듈 6. 임베딩·벡터DB (1.5H · 이론 30 / 실습 70)</a></li><li><a href="#모듈-7-연구-문서-rag-구축-3h-이론-20-실습-80">모듈 7. 연구 문서 RAG 구축 (3H · 이론 20 / 실습 80)</a></li><li><a href="#모듈-8-운영-점검과-업무-적용-계획-15h-이론-60-실습-40">모듈 8. 운영 점검과 업무 적용 계획 (1.5H · 이론 60 / 실습 40)</a></li><li><a href="#참고문헌출처">참고문헌·출처</a></li></ol></details>
+<h2 id="오늘-시간표-12-17목">오늘 시간표 — 12-17(목)</h2>
+<p>09:00~17:50 · 점심 12:00~13:00 · 교시 = 50분 수업 + 10분 쉬기 · 수업 진행 웹가이드 맨 위 띠와 같습니다</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>시간</th>
+<th>교시</th>
+<th>모듈</th>
+<th>남는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09:00~10:50</td>
+<td>1 · 2</td>
+<td>모듈 5 일괄 요약</td>
+<td>① 일괄 요약표</td>
+</tr>
+<tr>
+<td>11:00~11:50 · 점심 · 13:00~13:25</td>
+<td>3 · 4</td>
+<td>모듈 6 벡터DB</td>
+<td>② 색인(벡터DB)</td>
+</tr>
+<tr>
+<td>13:25~13:50 · 14:00~15:50 · 16:00~16:25</td>
+<td>4 · 5 · 6 · 7</td>
+<td>모듈 7 RAG</td>
+<td>③ RAG 평가표</td>
+</tr>
+<tr>
+<td>16:25~16:50 · 17:00~17:50</td>
+<td>7 · 8</td>
+<td>모듈 8 운영 · 계획서</td>
+<td>④ 업무 적용 계획서 · ⑤ 내 결과 전체</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="모듈-5-api로-연구-업무-활용-2h-이론-30-실습-70">모듈 5. API로 연구 업무 활용 (2H · 이론 30 / 실습 70)</h2>
+<blockquote>
+<p><strong>도우미 진행판</strong> — 오늘 도우미를 <strong>완성</strong>합니다. 첫 기능: 문서 여러 건을 <strong>같은 양식으로 일괄 요약</strong></p>
+<p><strong>남는 것</strong> — <strong><code>results/일괄요약.csv</code></strong> · 워크시트 5-B 우리 업무 칸 · 5번 「사람이 대조한 칸」 · <strong>순서</strong> — 대화창에서 API 로 → 정해진 칸(JSON) → 5-A 일괄 요약 → 5-B 우리 업무 칸 → 사람이 확인할 곳 → 정리</p>
+</blockquote>
+<h3 id="이-모듈을-마치면">이 모듈을 마치면</h3>
+<ul>
+<li>문서 여러 건을 스크립트로 차례로 보내 일괄 처리할 수 있습니다</li>
+<li>답을 정해진 칸(JSON)으로 받으면 무엇이 좋은지 설명할 수 있습니다</li>
+<li>모델이 뽑은 숫자가 원문에 있는지 자동으로 대조하고, 그래도 사람이 확인할 곳을 말할 수 있습니다</li>
+</ul>
+<h3 id="5-1-대화창에서-api로-10분">5-1. 대화창에서 API로 (10분)</h3>
+<p>대화창에 문서를 하나씩 붙여 넣으면 10건까지는 됩니다. 100건이면 스크립트가 필요합니다. 1일차에 익힌 서버 주소로 <strong>같은 질문을 문서마다 반복해 보내는 것</strong>이 일괄 처리입니다.</p>
+<h3 id="5-2-정해진-칸으로-받기-json-15분">5-2. 정해진 칸으로 받기 (JSON) (15분)</h3>
+<figure><a href="assets/img/c2_07.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c2_07.png" alt="그림 C2-6. 정해진 칸으로 받는 일괄 요약" loading="lazy"></a><figcaption>그림 C2-6. 정해진 칸으로 받는 일괄 요약</figcaption></figure>
+<p class="read"><strong>그림 C2-6 읽는 법</strong> — 왼쪽 문서 여러 건이 차례로 같은 질문(가운데)과 함께 모델에 들어갑니다. 질문에는 「분야 · 요약 3문장 · 핵심수치 · 후속과제」 네 칸을 정해 두었고(JSON 형식), 모델은 그 칸을 채운 답만 돌려줍니다. 오른쪽처럼 칸이 같으니 문서가 몇 건이든 표 한 장으로 쌓입니다. 맨 오른쪽 「원문 대조」는 모델이 적은 숫자가 원문에 정말 있는지 스크립트가 찾아본 결과입니다.</p>
+<p><strong>비유 — 정해진 양식의 보고서.</strong> 「자유롭게 써 오세요」 하면 사람마다 모양이 다르지만, 칸이 정해진 양식을 주면 바로 모아 표로 만들 수 있습니다. JSON 칸 지정이 모델에게 주는 양식입니다. Ollama는 칸 모양(스키마)을 주면 그 모양에 맞는 답만 만들도록 제한합니다 [R-11]. 과정 1 모듈 5 네 칸 틀의 「형식」 칸을 기계가 지키게 한 것입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>칸</th>
+<th>뜻</th>
+<th>정한 방식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분야</td>
+<td>대기·수질·화학물질·기후·실내공기·기타</td>
+<td>이 중 하나만(목록 제한)</td>
+</tr>
+<tr>
+<td>요약</td>
+<td>3문장</td>
+<td>정확히 3개</td>
+</tr>
+<tr>
+<td>핵심수치</td>
+<td>단위 포함 수치</td>
+<td>최대 5개</td>
+</tr>
+<tr>
+<td>후속과제</td>
+<td>한 문장</td>
+<td>글</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="실습-5-a-일괄-요약-35분">실습 5-A. 일괄 요약 (35분)</h3>
+<pre><code class="language-bash">python course2/50_batch_summary.py
+python course2/50_batch_summary.py --no-schema      # 바꿔 보기: 칸을 정하지 않으면?
+</code></pre>
+<ul>
+<li>결과: <code>results/일괄요약.csv</code>(표) · <code>results/일괄요약.json</code>(답 전체)</li>
+<li>기대 결과(기준 환경 12-04, 1명): 11건 모두 「JSON 정상」, 핵심수치 원문 대조 모두 5/5, 문서당 4.06~7.17초(가장 긴 종합보고서 PDF가 7.17초, 참고 환경 16.6초). 수업 서버(12-12) 1명 11건 합계 56.4초, 31명이 함께 돌리면 10명 중 9명이 1분 58초 안(12-13 시험)</li>
+<li>⚠️ 시험에서 폭염 대책 문서(r05)가 「기후」가 아니라 「대기」로, 여러 분야를 묶은 종합보고서(r11)도 「기타」가 아니라 「대기」로 분류됐습니다. 칸 모양은 지켜도 <strong>내용 판단은 틀릴 수 있습니다</strong> — 분류 칸도 사람이 훑어봅니다</li>
+<li>바꿔 보기에서 볼 것: 「JSON 정상」이 「아니오」로 바뀌는 문서가 생기는지, 칸 이름이 문서마다 달라지는지</li>
+</ul>
+<h3 id="실습-5-b-우리-업무-칸-정하기-20분">실습 5-B. 우리 업무 칸 정하기 (20분)</h3>
+<p>과정 1 워크시트 8-B의 <strong>내 업무 과제 한 줄</strong>을 꺼내, 그 업무 문서에서 뽑고 싶은 칸 네 개를 워크시트에 적습니다(예: 측정 기간 · 지점 수 · 기준 초과 여부 · 담당 부서). 시간이 있으면 <code>50_batch_summary.py</code> 의 <code>SCHEMA</code>·<code>SYS</code> 를 복사해 칸을 바꿔 봅니다 [의견 — 스크립트 수정은 선택]</p>
+<h3 id="5-3-사람이-확인할-곳-10분">5-3. 사람이 확인할 곳 (10분)</h3>
+<p>일괄 처리는 사람의 일을 <strong>「처음부터 읽기」에서 「표를 훑고 의심 칸만 원문 대조」로</strong> 바꿉니다. 그래도 다음 칸은 사람이 봅니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>칸</th>
+<th>왜</th>
+<th>이 실습에서 본 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>숫자</td>
+<td>원문 대조는 「원문 어딘가에 있나」만 봄 — 다른 항목의 숫자가 붙어도 통과</td>
+<td>확인 문제 2</td>
+</tr>
+<tr>
+<td>분류·판단</td>
+<td>칸 모양은 지켜도 내용 판단은 틀림</td>
+<td>r05·r11 분야 오분류</td>
+</tr>
+<tr>
+<td>고유명사·단위</td>
+<td>지점명·물질명·㎍/㎥ 같은 단위가 바뀌면 뜻이 달라짐</td>
+<td>(워크시트에 직접 찾아 적기)</td>
+</tr>
+<tr>
+<td>결론 문장</td>
+<td>후속과제·해석은 모델의 글</td>
+<td>그대로 보고서에 옮기지 않음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="정리-10분">정리 (10분)</h3>
+<ul>
+<li>워크시트 5번: 일괄 요약표에서 「사람이 원문과 대조한 칸」에 표시</li>
+</ul>
+<h3 id="확인-문제">확인 문제</h3>
+<ol>
+<li>답을 JSON 칸으로 받으면 무엇이 좋습니까?</li>
+<li>「핵심수치 원문 대조」가 5/5 라면 요약이 모두 맞다고 할 수 있습니까?</li>
+</ol>
+<h3 id="결과-확인하기">결과 확인하기</h3>
+<ul>
+<li>[ ] 11건 「JSON 정상」을 확인했다</li>
+<li>[ ] 분류가 틀린 문서를 찾았다</li>
+<li>[ ] 5-B 우리 업무 칸 네 개를 적었다</li>
+<li>[ ] <code>check.py 5</code> 가 <code>[OK]</code></li>
+</ul>
+<p><strong>남는 것</strong> — <code>results/일괄요약.csv</code> · <code>일괄요약.json</code> — <strong>일괄 요약표</strong> · 워크시트 5-B · 5번</p>
+<p><strong>다음으로</strong> — 3교시 모듈 6 에서 도우미가 문서를 <strong>찾을 색인함(벡터DB)</strong> 을 내 서버에 만듭니다</p>
+<h2 id="모듈-6-임베딩벡터db-15h-이론-30-실습-70">모듈 6. 임베딩·벡터DB (1.5H · 이론 30 / 실습 70)</h2>
+<blockquote>
+<p><strong>도우미 진행판</strong> — 도우미가 문서를 <strong>찾을 색인함</strong>을 내 서버에 만듭니다 (과정 1에서 고른 임베딩 bge-m3)</p>
+<p><strong>남는 것</strong> — 내 서버의 <strong><code>vectordb/</code></strong>(300자 · 800자) · <code>results/index_info.csv</code> · <code>search_log.csv</code> · <strong>순서</strong> — 좌표로 찾기 복습 → 조각으로 나누는 까닭 → 6-A 벡터DB 만들기 → 6-B 찾기(점심 사이) → 6-C PDF 와 꼬리표 → 정리</p>
+</blockquote>
+<h3 id="이-모듈을-마치면_1">이 모듈을 마치면</h3>
+<ul>
+<li>과정 1의 임베딩(문장의 좌표)이 벡터DB에서 어떻게 쓰이는지 설명할 수 있습니다</li>
+<li>문서를 조각내 Chroma에 넣고, 질문으로 가까운 조각을 찾을 수 있습니다</li>
+</ul>
+<h3 id="6-1-과정-1-복습-좌표로-찾기-10분">6-1. 과정 1 복습 — 좌표로 찾기 (10분)</h3>
+<p>과정 1 모듈 7에서 문장을 숫자 목록(좌표)으로 바꾸고, 질문과 가까운 문서를 찾았습니다. 그때는 문서 12건을 매번 새로 계산했습니다. 문서가 수천 건이면 <strong>미리 계산해 저장해 두는 곳</strong>이 필요합니다 — 그것이 벡터DB입니다.</p>
+<p><strong>비유 — 도서관 색인 카드.</strong> 책을 들일 때마다 분류 번호를 매겨 색인함에 꽂아 두면, 질문이 올 때 서가 전체를 뒤지지 않고 색인함에서 가까운 번호만 찾습니다. 벡터DB가 그 색인함입니다.</p>
+<h3 id="6-2-조각청크으로-나누는-까닭-10분">6-2. 조각(청크)으로 나누는 까닭 (10분)</h3>
+<p>문서 한 건을 통째로 좌표 하나로 만들면 여러 주제가 섞여 흐려집니다. 그래서 문서를 일정한 글자 수의 <strong>조각(청크, chunk)</strong> 으로 나눠 조각마다 좌표를 만듭니다. 이 실습은 문단(빈 줄)을 먼저 지키고, 문단이 길면 정해진 글자 수로 자르며 앞뒤를 조금 겹칩니다(겹침 50자). 조각 크기는 과정 1 7-4의 「임베딩이 한 번에 넣을 수 있는 길이」보다 작아야 합니다.</p>
+<h3 id="실습-6-a-벡터db-만들기-20분">실습 6-A. 벡터DB 만들기 (20분)</h3>
+<pre><code class="language-bash">python course2/60_index.py                  # 조각 300자
+python course2/60_index.py --size 800       # 큰 조각 (모듈 7 비교에 씀 — 둘 다 만들어 둡니다)
+</code></pre>
+<ul>
+<li>결과: <code>results/index_info.csv</code> · 저장 위치 <code>10_실습/vectordb/</code> (<strong>내 서버</strong>에 저장, 폴더째 옮길 수 있음)</li>
+<li>좌표 계산(임베딩)은 공용 Ollama의 bge-m3가 합니다 — 문서 조각을 보내고 좌표만 받아 옵니다</li>
+<li>기대 결과(300자는 기준 환경 12-04 · 1명, 800자는 참고 환경): 300자 — 문서 11건(PDF 2) → 조각 44개, 숫자 1,024개(bge-m3), 꼬리표 단 문서 11건, 19.7초(같은 날 앞선 실행 6.0초) / 800자 — 조각 15개. 800자 3.0초(수업 서버 1명 · 12-12), 31명이 300 · 800 둘 다 만들어도 10명 중 9명 8.4초 안(12-13)</li>
+<li>화면 끝의 「꼬리표」 줄에 첫 조각의 연도·지역·분야가 보입니다 — 실습 6-C에서 씁니다</li>
+</ul>
+<h3 id="실습-6-b-찾기-15분">실습 6-B. 찾기 (15분)</h3>
+<pre><code class="language-bash">python course2/61_search.py
+python course2/61_search.py --q &quot;강우 직후 수질은?&quot; --k 5 --size 800    # 바꿔 보기
+</code></pre>
+<ul>
+<li>결과: <code>results/search_log.csv</code> — 순위·문서·조각 번호·거리(작을수록 가까움)</li>
+<li>볼 것: 1위 아래 순위에 주제는 다르지만 <strong>말의 모양</strong>(「경보·발령」)이 비슷한 조각이 올라오는지 봅니다(첫 시험에서 「녹조 경보」 질문 2위가 오존 주의보 조각이었음)</li>
+</ul>
+<h3 id="실습-6-c-pdf와-꼬리표-15분">실습 6-C. PDF와 꼬리표 (15분)</h3>
+<p><strong>① PDF에서 꺼낸 글자 보기</strong></p>
+<pre><code class="language-bash">python course2/62_pdf_view.py                       # 종합보고서 PDF의 「표 3」 부분
+</code></pre>
+<ul>
+<li>기대 결과(참고 환경): 보인 46줄 가운데 36줄이 8자 이하 — <strong>표의 칸이 「대기 측정망 운영 / 38.4 / 38.5」처럼 한 줄씩 풀립니다.</strong> 어느 숫자가 어느 칸인지 알려 주던 표 모양이 사라진 채로 조각나 벡터DB에 들어갑니다</li>
+<li>원본 PDF를 함께 열어 표와 비교합니다</li>
+</ul>
+<p><strong>② 같은 보고서가 세 해 있을 때</strong></p>
+<pre><code class="language-bash">python course2/61_search.py --q &quot;2024년 PM2.5 연평균 농도는?&quot;
+python course2/61_search.py --q &quot;2024년 PM2.5 연평균 농도는?&quot; --where year=2024
+</code></pre>
+<ul>
+<li>기대 결과(참고 환경): 거르기 없이 → <strong>1위가 2023년 연보(PDF)</strong>, 2위가 2024년 연보, 3위가 종합보고서. 「2024년」이라고 물었는데 2023년 문서가 가장 가깝다고 나왔습니다. 세 해 연보는 문장이 거의 같고 숫자만 달라서, 좌표로는 서로 구분이 잘 안 됩니다</li>
+<li><code>--where year=2024</code> 로 거르면 → 1~3위가 모두 2024년 연보</li>
+<li><strong>비유 — 도서관 색인 카드에 연도 칸 달기.</strong> 내용이 비슷한 책이 해마다 나오면 색인 번호만으로는 헷갈리니, 카드에 「발행 연도」 칸을 달아 먼저 거른 뒤 찾습니다. 꼬리표는 문서를 넣을 때(60) 함께 저장해 두어야 쓸 수 있습니다</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>흔한 기대</th>
+<th>이렇게 막음</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「2024년」이라고 물었으니 2024년 문서가 나온다</td>
+<td>연도 꼬리표를 달고 <code>--where year=2024</code> 로 먼저 거른다 — 수업 서버(12-12)에서도 거르기 없이 1위는 2023년 연보(거리 0.375 · 2024년 0.386)</td>
+</tr>
+<tr>
+<td>1위 문서의 답이면 맞다</td>
+<td>답의 [출처] 파일 이름에서 연도를 확인한다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="정리-5분">정리 (5분)</h3>
+<ul>
+<li>워크시트 모듈 6의 두 표(조각 크기 · 거르기)를 채웠는지 확인합니다</li>
+<li>한 줄 정리: 문서를 조각내 좌표로 바꿔 색인함(벡터DB)에 넣어 두면, 질문이 올 때 가까운 조각만 찾습니다. 말의 모양이 비슷한 조각이 섞여 올라오므로 연도 같은 꼬리표로 먼저 거릅니다</li>
+<li>다음 모듈 7에서 찾은 조각을 근거로 붙여 답을 만듭니다(RAG)</li>
+</ul>
+<h3 id="확인-문제_1">확인 문제</h3>
+<ol>
+<li>문서를 조각내지 않고 통째로 넣으면 어떤 문제가 생깁니까?</li>
+<li>거리 0.40과 0.51 중 질문과 더 가까운 조각은 어느 것입니까?</li>
+<li>「2024년」을 물었는데 2023년 문서가 1위로 나왔습니다. 왜 그렇고, 어떻게 막습니까?</li>
+</ol>
+<h3 id="결과-확인하기_1">결과 확인하기</h3>
+<ul>
+<li>[ ] 300자 · 800자 색인을 둘 다 만들었다</li>
+<li>[ ] 말의 모양이 비슷한 엉뚱한 조각을 찾았다</li>
+<li>[ ] 거르기 전후 1위 문서를 적었다</li>
+<li>[ ] <code>check.py 6</code> 이 <code>[OK]</code></li>
+</ul>
+<p><strong>남는 것</strong> — 내 서버의 <code>vectordb/</code> — <strong>색인</strong> · <code>results/index_info.csv</code> · <code>search_log.csv</code></p>
+<p><strong>다음으로</strong> — 이어서 모듈 7 에서 찾은 조각을 근거로 붙여 <strong>답을 만듭니다(RAG)</strong></p>
+<h2 id="모듈-7-연구-문서-rag-구축-3h-이론-20-실습-80">모듈 7. 연구 문서 RAG 구축 (3H · 이론 20 / 실습 80)</h2>
+<blockquote>
+<p><strong>도우미 진행판</strong> — 도우미의 마지막 기능: <strong>질문하면 근거 문서와 함께 답하기</strong> · 그리고 <strong>잘 되는지 재기</strong></p>
+<p><strong>남는 것</strong> — <code>results/rag_answers.csv</code> · <strong><code>results/rag_compare.csv</code> 평가표</strong> · 칠판 표 · <strong>순서</strong> — 오픈북 시험 → 근거 규칙 → 7-A RAG 질문하기 → 설정 세 가지 → 7-B 조별 설정 비교(실행 중 7-4) → 7-4 질문 세트 → 7-C 틀린 질문 뜯어보기 → 도우미 완성</p>
+</blockquote>
+<h3 id="이-모듈을-마치면_2">이 모듈을 마치면</h3>
+<ul>
+<li>RAG의 네 단계(나누기 → 찾기 → 함께 넘기기 → 근거 붙은 답)를 그림으로 설명할 수 있습니다</li>
+<li>답에 출처를 붙이고, 자료에 없으면 「모름」이라고 답하게 할 수 있습니다</li>
+<li>질문 세트로 RAG를 평가하고, 조각 크기와 top-k를 바꿔 우리 문서에 맞는 설정을 표로 고를 수 있습니다</li>
+</ul>
+<h3 id="7-1-rag-찾아서-읽고-답하기-15분">7-1. RAG — 찾아서 읽고 답하기 (15분)</h3>
+<figure><a href="assets/img/c2_08.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c2_08.png" alt="그림 C2-7. RAG의 흐름" loading="lazy"></a><figcaption>그림 C2-7. RAG의 흐름</figcaption></figure>
+<p class="read"><strong>그림 C2-7 읽는 법</strong> — 아래 줄(미리 한 번)은 모듈 6에서 한 일입니다: 문서를 조각내 좌표로 바꿔 벡터DB에 넣었습니다. 위 줄(질문마다)이 RAG입니다: ① 질문을 좌표로 바꿔 ② 벡터DB에서 가까운 조각 k개를 찾고 ③ 그 조각을 질문과 함께 LLM에 넘기면 ④ LLM이 조각을 근거로 답하고 출처를 붙입니다. 오른쪽 아래 빨간 상자는 찾은 조각에 답이 없을 때 「모름」으로 빠지는 길입니다. LLM은 자기 기억이 아니라 ③에서 받은 조각을 읽고 답합니다 — 그래서 우리 기관 문서로 답하고, 출처를 확인할 수 있습니다.</p>
+<p><strong>비유 — 오픈북 시험.</strong> 그냥 시험은 외운 것(모델의 기억)으로 답하니 틀려도 모릅니다. 오픈북 시험은 책(우리 문서)에서 해당 쪽을 찾아 읽고 답하고, 몇 쪽을 봤는지 적습니다. 책에 없는 문제에는 「책에 없음」이라고 쓰는 것이 정직한 답입니다.</p>
+<h3 id="7-2-근거-규칙-과정-1-네-칸-틀-그대로-10분">7-2. 근거 규칙 — 과정 1 네 칸 틀 그대로 (10분)</h3>
+<pre><code>아래 [자료]에 있는 내용만 근거로 답합니다. 숫자는 자료에 적힌 그대로 씁니다.
+답의 끝에 근거로 쓴 자료의 파일 이름을 [출처: 파일이름] 으로 적습니다.
+[자료]에 답이 없으면 다른 말 없이 「모름 — 자료에 없습니다」라고만 답합니다.
+</code></pre>
+<p>과정 1 모듈 5의 <strong>네 칸 틀</strong>을 RAG에 맞춘 것입니다 — 근거(「[자료]에 있는 내용만」) · 형식(「숫자 그대로 · [출처: …]」) · 모르면(「모름 — 자료에 없습니다」). 워크시트 5번에 적어 둔 내 네 칸 문장과 비교해 봅니다.</p>
+<h3 id="실습-7-a-rag-질문하기-35분">실습 7-A. RAG 질문하기 (35분)</h3>
+<pre><code class="language-bash">python course2/70_rag_ask.py
+python course2/70_rag_ask.py --q &quot;가상 저수지의 내년 녹조 예산은?&quot;            # 자료에 없는 질문
+python course2/70_rag_ask.py --q &quot;가상 저수지의 내년 녹조 예산은?&quot; --no-rule  # 「모름」 규칙을 빼면?
+</code></pre>
+<ul>
+<li>결과: <code>results/rag_answers.csv</code></li>
+<li>기대 결과(참고 환경):</li>
+<li>기본 질문 → 「취수 깊이를 수면 아래 3m에서 8m로 낮췄다. [출처: r03_호소녹조_관리.txt]」 (8.0초)</li>
+<li>자료에 없는 질문 → 「모름 — 자료에 없습니다 [출처: r03_호소녹조_관리.txt]」 — 「모름」이라고 하면서도 출처를 붙였습니다</li>
+<li>규칙을 빼면 → 「…예산은 자료에 명시되어 있지 않습니다. 제공된 자료 중에는 <strong>녹조 관리 결과나 예산 관련 정보가 포함되어 있지 않으며</strong> … [출처: r03_호소녹조_관리.txt]」 — 예산이 없다는 결론은 맞지만, 함께 넘어간 조각에는 녹조 관리 결과(r03)와 <strong>2025년 녹조 대응 예산 9.2억 원(r11 표 3)</strong> 이 있었습니다. 규칙이 없으면 「없다」는 설명 자체를 지어냅니다. 그리고 <strong>출처 표시가 있다고 근거가 있는 것은 아닙니다</strong></li>
+<li>덧붙일 점: 종합보고서에 「2025년 녹조 대응 예산」이 있어서, 모델이 「내년 예산」을 물었는데 이 숫자를 답으로 내는 일도 생길 수 있습니다 — 연도가 다른 숫자를 고르는 것(7-B 볼 것 ①)과 같은 실수입니다 (참고 환경 재시험 2026-11-16 밤)</li>
+<li>직접 질문 세 개를 만들어 봅니다: 자료에 있는 것 둘, 없는 것 하나 — <strong>7-4에서 이 세 개가 내 질문 세트의 시작이 됩니다</strong></li>
+<li>꼬리표로 거르기: <code>python course2/70_rag_ask.py --q "2024년 오존 주의보는 몇 번 발령됐나요?" --where year=2024</code> — 거르지 않으면 2025·2024 연보와 종합보고서 조각이 섞여 넘어가고, 거르면 2024년 연보 조각만 넘어갑니다(참고 환경에서는 두 경우 모두 「15회」로 맞힘)</li>
+</ul>
+<h3 id="7-3-설정-세-가지-조각-크기-top-k-꼬리표-거르기-10분">7-3. 설정 세 가지 — 조각 크기 · top-k · 꼬리표 거르기 (10분)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>설정</th>
+<th>작으면 / 안 쓰면</th>
+<th>크면 / 쓰면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>조각 크기</td>
+<td>정확한 부분만 찾지만 <strong>문서 제목(연도·지역)이 조각에서 떨어져 나감</strong></td>
+<td>맥락·제목이 함께 들어가지만 엉뚱한 내용이 섞이고 LLM 입력이 길어짐</td>
+</tr>
+<tr>
+<td>top-k (찾을 조각 수)</td>
+<td>빠르고 깔끔하지만 1위가 틀리면 끝</td>
+<td>정답을 놓칠 확률은 줄지만 잡음 조각이 늘고 느려짐</td>
+</tr>
+<tr>
+<td>꼬리표 거르기</td>
+<td>비슷한 문서(다른 해·다른 지역)끼리 섞임</td>
+<td>질문에서 연도·지역을 알아야 하고, 꼬리표를 미리 달아 두어야 함</td>
+</tr>
+</tbody>
+</table></div>
+<p>정답은 문서마다 다릅니다 — <strong>우리 문서와 우리 질문으로 재서 고릅니다.</strong></p>
+<h3 id="실습-7-b-설정-비교-조별로-나눠-맡기-40분">실습 7-B. 설정 비교 — 조별로 나눠 맡기 (40분)</h3>
+<p>한 사람이 다섯 설정을 모두 돌리면 LLM을 140번 부릅니다(참고 환경 약 23분). 30명이 그렇게 하면 공용 GPU가 감당하지 못하므로, <strong>같은 GPU를 쓰는 사람끼리 한 조가 되어 설정 하나씩 맡고, 결과를 칠판에서 합칩니다.</strong> 내 조는 <strong>접속 안내지의 「조」 칸</strong>에 적혀 있습니다(공용 GPU 한 장이 한 조). GPU 서버가 네 대(T4 한 장씩)면 gpu1~gpu4 가 1~4조이고, GPU 네 장짜리 서버 두 대면 서버마다 GPU 번호 0~3 이 1~4조라 같은 조가 둘씩 생깁니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>조</th>
+<th>맡을 설정</th>
+<th>명령</th>
+<th>호출 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1조</td>
+<td>300자 · top-1</td>
+<td><code>python course2/71_rag_compare.py --sizes 300 --ks 1 --no-where</code></td>
+<td>28</td>
+</tr>
+<tr>
+<td>2조</td>
+<td>300자 · top-3 + 그 거르기판</td>
+<td><code>python course2/71_rag_compare.py --sizes 300 --ks 3</code></td>
+<td>56</td>
+</tr>
+<tr>
+<td>3조</td>
+<td>800자 · top-1</td>
+<td><code>python course2/71_rag_compare.py --sizes 800 --ks 1 --no-where</code></td>
+<td>28</td>
+</tr>
+<tr>
+<td>4조</td>
+<td>800자 · top-3</td>
+<td><code>python course2/71_rag_compare.py --sizes 800 --ks 3 --no-where</code></td>
+<td>28</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>질문 28개(<code>data/qa.jsonl</code>): 기본 12 · <strong>연도 5</strong>(세 해 연보) · <strong>지역 4</strong>(하천 세 곳) · <strong>긴 문서 4</strong>(PDF 종합보고서, 표) · 자료 밖 3</li>
+<li>결과: <code>results/rag_compare.csv</code>(설정별·유형별) · <code>results/rag_compare_detail.csv</code>(질문별 판정·찾은 문서·답)</li>
+<li>걸리는 시간: 한 GPU에 이용자 N명 × 28~56번. 1명이면 1조 20초 · 2조 59초 · 3조 28초 · 4조 46초(수업 서버 12-12), 31명이 동시에 돌려도 10명 중 9명 1분 52초 안 · 가장 늦은 사람 2분(12-13 시험), 2조 설정이 가장 김. 시간이 모자라면 <code>--quick</code>(300·top-3과 그 거르기판)</li>
+<li>수업 서버(12-12)에서 다섯 설정을 한 사람이 모두 돌린 값도 아래 참고 환경 표와 같았습니다(300 · top-1 연도 1/5 · 300 · top-3 연도 3/5 · 거르기 5/5 · 800 두 설정 답 정확 25/25)</li>
+<li><strong>덤으로 보는 것</strong>: 같은 조 사람들은 같은 설정을 돌렸습니다 — 결과가 모두 같은가? 다르다면 왜인가?(과정 1 모듈 5 「같은 답 다시 얻기」)</li>
+<li>기대 결과(참고 환경, 2026-11-16 문서 보강 뒤, 다섯 설정을 한 사람이 모두 돌린 값):</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>조각</th>
+<th>top-k</th>
+<th>거르기</th>
+<th>검색 적중</th>
+<th>답 정확</th>
+<th>연도</th>
+<th>지역</th>
+<th>긴 문서</th>
+<th>모름</th>
+<th>질문당 초</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>300</td>
+<td>1</td>
+<td>아니오</td>
+<td>17/25</td>
+<td>15/25</td>
+<td><strong>1/5</strong></td>
+<td>3/4</td>
+<td>2/4</td>
+<td>3/3</td>
+<td>9.3</td>
+</tr>
+<tr>
+<td>300</td>
+<td>3</td>
+<td>아니오</td>
+<td>24/25</td>
+<td>22/25</td>
+<td>3/5</td>
+<td>4/4</td>
+<td>4/4</td>
+<td>3/3</td>
+<td>9.7</td>
+</tr>
+<tr>
+<td>800</td>
+<td>1</td>
+<td>아니오</td>
+<td>24/25</td>
+<td><strong>25/25</strong></td>
+<td>5/5</td>
+<td>4/4</td>
+<td>4/4</td>
+<td>3/3</td>
+<td>9.8</td>
+</tr>
+<tr>
+<td>800</td>
+<td>3</td>
+<td>아니오</td>
+<td>25/25</td>
+<td><strong>25/25</strong></td>
+<td>5/5</td>
+<td>4/4</td>
+<td>4/4</td>
+<td>3/3</td>
+<td>10.8</td>
+</tr>
+<tr>
+<td>300</td>
+<td>3</td>
+<td><strong>예</strong></td>
+<td>25/25</td>
+<td>24/25</td>
+<td><strong>5/5</strong></td>
+<td>4/4</td>
+<td>4/4</td>
+<td>3/3</td>
+<td>9.9</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>볼 것 ① <strong>연도 질문이 가장 크게 갈렸습니다.</strong> 300·top-1 에서 5개 중 1개만 맞았고, 틀린 답 가운데 하나는 「2024년 오존 주의보 첫 발령일은 5월 9일이다 [출처: r01_대기질_연보_2025]」 — <strong>2025년 숫자를 2024년 답으로 내면서 출처까지 붙였습니다.</strong> 다른 연도 질문들은 다른 해 연보 조각을 받고 「모름」이라고 답했습니다</li>
+<li>볼 것 ② 왜 800자가 잘 맞았나 — 이 연습 문서는 대부분 800자 안팎이라 <strong>조각 하나에 문서 제목(「대기질 연보 2024」)까지 함께 들어갔기</strong> 때문으로 봅니다. 300자로 자르면 「PM2.5 연평균 18.5㎍/㎥」 조각에는 몇 년 보고서인지가 없습니다. 실제 기관 보고서처럼 수십 쪽이면 800자로도 제목이 떨어져 나갑니다 — 그래서 <strong>꼬리표 거르기</strong>(마지막 줄)가 필요합니다. 300자로 잘게 잘라도 거르기를 하면 연도 5/5가 됐습니다</li>
+<li>볼 것 ③ 긴 문서(PDF 종합보고서)는 300·top-1 에서 2/4 — 「3년 추이 표의 2024년 고농도 사례」(표 안 숫자)와 「2026년 우선 과제 둘째」(긴 문단 끝부분) 두 질문에서, 정답 문서는 찾았지만 넘어간 조각 하나에 답이 없어 「모름」이 나왔습니다. top-k를 3으로 늘리자 4/4</li>
+<li>볼 것 ④ 자료 밖 질문 세 개는 모든 설정에서 「모름」(규칙 문장의 효과)</li>
+<li>이 결과는 참고 환경·이 연습 문서에서 잰 값입니다 — <strong>설정의 정답은 문서마다 다르므로, 기관 문서로 질문 세트를 만들어 다시 잽니다</strong></li>
+</ul>
+<figure><a href="assets/img/c2_09.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c2_09.png" alt="그림 C2-8. 조각 크기·top-k 비교 (참고 환경 값)" loading="lazy"></a><figcaption>그림 C2-8. 조각 크기·top-k 비교 (참고 환경 값)</figcaption></figure>
+<p class="read"><strong>그림 C2-8 읽는 법</strong> — 다섯 가지 설정마다 막대 네 개입니다: 검색 적중(정답 문서를 찾았나), 답 정확(답에 정답 숫자·핵심어가 있나), 그중 연도·지역 질문의 답 정확, 모름 처리(자료 밖 질문). 막대 높이는 비율, 위 숫자는 맞힌 수/전체입니다. 맨 왼쪽(300·top-1)의 파란 막대(연도·지역)가 가장 낮고, 맨 오른쪽(빨간 글씨, 꼬리표 거르기)에서 다시 올라갑니다. 검색은 맞았는데 답이 틀린 차이(초록 막대와 보라 막대의 높이 차)는 LLM 쪽 문제, 초록 막대가 낮으면 찾기 쪽 문제입니다. 조별 결과를 합친 칠판 표와 나란히 봅니다.</p>
+<h3 id="7-4-rag를-평가하는-법-질문-세트-10분">7-4. RAG를 평가하는 법 — 질문 세트 (10분)</h3>
+<p>7-B에서 쓴 <code>qa.jsonl</code> 이 곧 <strong>RAG 질문 세트</strong>입니다. 과정 1 모듈 6의 「정답 문항」과 같은 생각을 RAG에 맞춘 것입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>재는 것</th>
+<th>뜻</th>
+<th>낮으면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검색 적중</td>
+<td>정답 문서가 넘어간 조각 안에 있었나</td>
+<td>찾기 쪽 — 조각 크기·top-k·꼬리표</td>
+</tr>
+<tr>
+<td>답 정확</td>
+<td>답에 정답 숫자·핵심어가 들어 있나</td>
+<td>읽기 쪽 — 규칙 문장·모델</td>
+</tr>
+<tr>
+<td>모름 처리</td>
+<td>자료 밖 질문에 「모름」이라고 했나</td>
+<td>규칙 문장(「모르면」 칸)</td>
+</tr>
+<tr>
+<td>유형별</td>
+<td>연도 · 지역 · 긴 문서(표)처럼 <strong>우리 문서에서 헷갈리기 쉬운 질문</strong>을 따로 셈</td>
+<td>그 유형에 맞는 처방(꼬리표·표 처리)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>기관에서 질문 세트 만들기</strong>: 우리 문서로 정답이 정해진 질문 10개 이상 + 자료 밖 질문 몇 개 + 우리 문서에서 헷갈리기 쉬운 유형(해마다 나오는 보고서, 지점이 여럿인 조사, 표가 많은 보고서)을 넣습니다. 모델·설정·문서가 바뀔 때마다 이 세트를 다시 돌립니다(모듈 8 매월 점검) <span class="tag op">의견</span>.</p>
+<h3 id="실습-7-c-틀린-질문-뜯어보기-25분">실습 7-C. 틀린 질문 뜯어보기 (25분)</h3>
+<p><code>rag_compare_detail.csv</code> 에서 「✕」 질문을 하나 골라 각자 원인을 나눠 보고, 강사가 2~3명의 분석을 화면으로 함께 봅니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>원인</th>
+<th>확인 방법</th>
+<th>고치는 쪽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>찾기 실패</td>
+<td>「찾은 문서」에 정답 문서가 없음</td>
+<td>조각 크기·top-k·질문 표현</td>
+</tr>
+<tr>
+<td>읽기 실패</td>
+<td>정답 문서를 찾았는데 답이 틀림</td>
+<td>규칙 문장·모델</td>
+</tr>
+<tr>
+<td>판정 문제</td>
+<td>답은 맞는데 핵심어 표기가 다름(예: 「19일」 vs 「열아흐레」)</td>
+<td>채점 기준</td>
+</tr>
+<tr>
+<td>다른 해·다른 지역 문서</td>
+<td>「찾은 문서」에 연도·지역이 다른 비슷한 문서가 섞임</td>
+<td>꼬리표 거르기, 조각에 제목 넣기</td>
+</tr>
+<tr>
+<td>PDF 표</td>
+<td>정답이 표 안 숫자인데 「모름」</td>
+<td>조각 크기·top-k, 표를 글로 바꿔 넣기</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="정리-도우미-완성-5분">정리 — 도우미 완성 (5분)</h3>
+<p>일괄 요약(모듈 5) + 색인(모듈 6) + 근거 답변(7-A) + 평가표(7-B·7-4) — <strong>연구 문서 도우미가 인터넷 없이 돌아갑니다.</strong> 워크시트 진행판의 마지막 칸에 표시합니다.</p>
+<h3 id="확인-문제_2">확인 문제</h3>
+<ol>
+<li>RAG 답에 [출처]가 붙어 있으면 그 답을 그대로 믿어도 됩니까?</li>
+<li>정답 문서를 찾았는데 답이 틀렸습니다. 조각 크기를 바꾸는 것이 먼저입니까, 다른 것이 먼저입니까?</li>
+</ol>
+<h3 id="현장-적용-체크리스트">현장 적용 체크리스트</h3>
+<ul>
+<li>[ ] 우리 문서로 질문 세트(정답 포함 10개 이상 + 자료 밖 질문 + 헷갈리기 쉬운 유형)를 만들었는가</li>
+<li>[ ] 문서가 바뀌면 벡터DB를 다시 만드는 절차가 있는가</li>
+</ul>
+<h3 id="결과-확인하기_2">결과 확인하기</h3>
+<ul>
+<li>[ ] 기본 · 자료 밖 · 규칙 뺀 답을 비교했다</li>
+<li>[ ] 내 질문 세 개를 만들었다</li>
+<li>[ ] 우리 조 설정 결과를 칠판 표에 옮겼다</li>
+<li>[ ] 틀린 질문 하나의 원인을 나눴다</li>
+<li>[ ] <code>check.py 7</code> 이 <code>[OK]</code></li>
+</ul>
+<p><strong>남는 것</strong> — <code>results/rag_answers.csv</code> · <code>results/rag_compare.csv</code> · <code>rag_compare_detail.csv</code> — <strong>RAG 평가표</strong> · 워크시트 7-A · 7-C</p>
+<p><strong>다음으로</strong> — 이어서 모듈 8 에서 완성한 도우미를 <strong>계속 쓰려면</strong> 무엇을 정해야 하는지와 <strong>우리 업무 적용 계획</strong>을 씁니다</p>
+<h2 id="모듈-8-운영-점검과-업무-적용-계획-15h-이론-60-실습-40">모듈 8. 운영 점검과 업무 적용 계획 (1.5H · 이론 60 / 실습 40)</h2>
+<blockquote>
+<p><strong>도우미 진행판</strong> — 완성한 도우미를 <strong>계속 쓰려면</strong> 무엇을 정해야 하는지, 그리고 <strong>우리 업무에 쓸 계획</strong></p>
+<p><strong>남는 것</strong> — <strong><code>results/운영_점검표.md</code></strong>(3절 적용 계획) · <strong><code>내결과.zip</code></strong> · <strong>순서</strong> — 운영 네 가지 → 여럿이 함께 쓰는 LLM 서버 → 8-A 운영 점검표 → 8-B 업무 적용 계획서 → 마무리 · 결과 가져가기</p>
+</blockquote>
+<h3 id="이-모듈을-마치면_3">이 모듈을 마치면</h3>
+<ul>
+<li>폐쇄망 LLM을 계속 쓰려면 무엇을 정기적으로 점검해야 하는지 말할 수 있습니다</li>
+<li>여럿이 함께 쓰는 LLM 서버를 운영할 때 정할 것을 이번 수업 구성으로 설명할 수 있습니다</li>
+<li>우리 연구 업무 적용 계획서 초안(As-Is/To-Be · 성공·그만둘 기준)을 씁니다</li>
+</ul>
+<h3 id="8-1-세운-뒤가-더-길다-운영-네-가지-15분">8-1. 세운 뒤가 더 길다 — 운영 네 가지 (15분)</h3>
+<figure><a href="assets/img/c2_10.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c2_10.png" alt="그림 C2-9. 운영 점검 주기" loading="lazy"></a><figcaption>그림 C2-9. 운영 점검 주기</figcaption></figure>
+<p class="read"><strong>그림 C2-9 읽는 법</strong> — 가운데 원이 폐쇄망 서버입니다. 바깥 네 칸이 주기별 점검입니다: 매주 상태 점검(80 스크립트), 매월 답 품질 표본 확인(질문 세트 다시 돌리기), 문서가 바뀔 때 벡터DB 다시 만들기, 분기마다 모델·패키지 업데이트 반입(1일차 모듈 1~3 절차를 그대로 반복). 업데이트 반입 칸에서 1일차 그림 C2-2로 돌아가는 화살표가 있습니다 — 이틀 동안 한 일이 그대로 운영 절차가 됩니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>영역</th>
+<th>정할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>업데이트</td>
+<td>모델·패키지 반입 주기, 새 모델 검증 방법(질문 세트 — 7-4)</td>
+</tr>
+<tr>
+<td>권한</td>
+<td>누가 서버를 부를 수 있는가, 관리자는 누구인가</td>
+</tr>
+<tr>
+<td>기록(로그)</td>
+<td>질문·답을 남길 것인가, 얼마나 보관하는가 — N2SF 기준표는 <strong>로그를 민감(S)</strong> 에 넣습니다 [R-13]. 질문에 넣은 연구 자료가 로그에 그대로 남으므로 로그도 자료만큼 보호합니다 <span class="tag op">의견</span></td>
+</tr>
+<tr>
+<td>장애</td>
+<td>서버가 멈추면 누가·어떻게</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="8-2-여럿이-함께-쓰는-llm-서버-이번-수업이-축소판-10분">8-2. 여럿이 함께 쓰는 LLM 서버 — 이번 수업이 축소판 (10분)</h3>
+<p>이틀 동안 여러분은 <strong>GPU 한 장을 다수의 이용자가 함께 쓰는 LLM 서버</strong>를 이용했습니다. 기관에서 연구실 여럿이 서버 한 대를 함께 쓸 때 정할 것이 이 구성에 모두 들어 있습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>이번 수업에서</th>
+<th>기관에서 정할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사람마다 계정 · 배정표(sNN → gpuN)</td>
+<td>사용자 계정과 배정</td>
+</tr>
+<tr>
+<td>대기열(<code>gpu_run</code>) · 1인 메모리 상한</td>
+<td>무거운 작업의 차례와 1인 몫</td>
+</tr>
+<tr>
+<td>GPU마다 Ollama 하나 · 모델을 계속 올려 둠</td>
+<td>함께 쓰는 모델을 무엇으로, 몇 개 올려 둘지</td>
+</tr>
+<tr>
+<td>공용 Ollama 주소는 실습 서버 대역에만 열림</td>
+<td>접근 범위(방화벽) — Ollama에는 로그인 기능이 없음</td>
+</tr>
+<tr>
+<td>매일 결과 표 모으기(<code>collect_results.sh</code>)</td>
+<td>사용자 자료 보관·백업</td>
+</tr>
+<tr>
+<td>동시 요청 실험(1일차 4-B)</td>
+<td>동시 사용 인원 × 기대 응답 시간 → 서버 사양</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>새로 구축한다면 운영체제는 Ubuntu 24.04를 권장합니다.</strong> 22.04는 일반 지원이 2027년 5월에 끝나고, 24.04는 2029년 5월까지입니다(Ubuntu 공식 지원 주기). 반입 번들은 서버와 같은 운영체제·파이썬 버전에서 만들어야 하므로 처음에 정해 두고 바꾸지 않습니다 <span class="tag op">의견</span></li>
+<li>이번 수업 서버를 준비한 강사용 스크립트(배정표 만들기·GPU 서버 구성)는 수업 운영용 자료라 실습 서버와 배포한 실습 코드에는 들어 있지 않습니다 — 기관 구축 때 참고가 필요하면 강사에게 문의하세요</li>
+</ul>
+<h3 id="실습-8-a-운영-점검표-15분">실습 8-A. 운영 점검표 (15분)</h3>
+<pre><code class="language-bash">python course2/80_ops_check.py
+</code></pre>
+<ul>
+<li>결과: <code>results/운영_점검표.md</code> — 자동 점검(Ollama·반입 모델·GPU 메모리·디스크·벡터DB·이틀간 결과 표) + 정기 점검 표 + 적용 계획 칸</li>
+<li>GPU 메모리는 <strong>공용 GPU 서버</strong>의 값을 읽어 옵니다(내 서버에는 GPU가 없음)</li>
+<li>기대 결과(참고 환경): 7개 항목 모두 「정상」 — Ollama 0.40.5, GPU에 nier-llm(2.3GB), 벡터DB docs_300(44조각)·docs_800(15조각), 이틀간 결과 표 6/6. 수업 서버(12-12)에서도 Ollama 0.40.22 · 벡터DB 44 · 15조각 · 결과 표 6/6으로 모든 항목 「정상」</li>
+</ul>
+<h3 id="실습-8-b-업무-적용-계획서-25분">실습 8-B. 업무 적용 계획서 (25분)</h3>
+<p><code>운영_점검표.md</code> 3절 「우리 기관 적용 계획」을 각자 채웁니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>칸</th>
+<th>어디서 가져오나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>업무 과제 한 줄</td>
+<td>과정 1 워크시트 8-B</td>
+</tr>
+<tr>
+<td>넣을 문서와 분량 · 자료 등급</td>
+<td>과정 1 모듈 1 · 과정 2 1-3 (판정은 기관)</td>
+</tr>
+<tr>
+<td>As-Is / To-Be — 하는 일 · 걸리는 시간 · <strong>사람이 확인하는 곳</strong></td>
+<td>모듈 5-3 · 과정 1 8-1</td>
+</tr>
+<tr>
+<td><strong>성공 기준</strong></td>
+<td>질문 세트(7-4)의 정답 수 · 줄어드는 시간</td>
+</tr>
+<tr>
+<td><strong>그만둘 기준</strong></td>
+<td>몇 달 써도 사람 확인 시간이 줄지 않거나, 질문 세트 점수가 기준 아래면</td>
+</tr>
+<tr>
+<td>서버 사양 · 동시 사용 인원 · 1인 몫</td>
+<td>과정 1 모듈 1-5 · 1일차 4-B · 8-2</td>
+</tr>
+<tr>
+<td>다음 달까지 할 일 세 가지</td>
+<td>(직접)</td>
+</tr>
+</tbody>
+</table></div>
+<p>「그만둘 기준」을 먼저 정해 두면, 써 보고 아니면 멈추는 결정을 미루지 않게 됩니다 <span class="tag op">의견</span>.</p>
+<h3 id="마무리-희망자-1분-발표-10분">마무리 (희망자 1분 발표) (10분)</h3>
+<ul>
+<li>「1일차 반입 체크리스트와 2일차 운영 점검표 중, 우리 기관에서 가장 먼저 막힐 칸은?」</li>
+<li>4일 지도(과정 1 모듈 1-0)를 다시 띄우고, 질문 하나 — <strong>「우리 기관 안에서, 자료를 밖으로 내보내지 않고, 연구 업무에 AI를 쓸 수 있는가?」</strong> — 에 각자 한 문장으로 답합니다</li>
+<li><strong>결과 가져가기</strong> — JupyterLab 터미널에서 아래 한 줄로 내 결과 폴더를 파일 하나로 묶은 뒤, 왼쪽 파일 목록(lab 폴더)에 생긴 <code>내결과.zip</code> 을 우클릭 → 「Download」 로 받습니다(추가 설치 없음)
+  <code>bash
+  cd ~/lab &amp;&amp; python3 -m zipfile -c 내결과.zip results</code></li>
+</ul>
+<h3 id="결과-확인하기_3">결과 확인하기</h3>
+<ul>
+<li>[ ] 운영 점검표 7개 항목 「정상」</li>
+<li>[ ] 계획서에 성공 기준 · 그만둘 기준을 적었다</li>
+<li>[ ] <code>내결과.zip</code> 을 내려받았다</li>
+<li>[ ] 워크시트 백업 파일을 받았다</li>
+</ul>
+<p><strong>남는 것</strong> — <code>results/운영_점검표.md</code> — <strong>업무 적용 계획서</strong> · <code>내결과.zip</code> — <strong>내 결과 전체</strong>(내 PC)</p>
+<p><strong>다음으로</strong> — 4일 과정을 마칩니다. 반입 체크리스트 · 운영 점검표 · 적용 계획서를 기관에 가져갑니다</p>
+<h2 id="참고문헌출처">참고문헌·출처</h2>
+<ul>
+<li>[R-4] bge-m3 (MIT), [R-9] Ollama OpenAI 호환: <code>출처목록.md</code></li>
+<li>[R-11] Ollama 문서 「Structured outputs」 — 2026-11-16 확인: <code>format</code> 에 "json" 또는 JSON 스키마를 주며, 스키마를 주면 답이 그 모양으로 제한됨 (https://docs.ollama.com/capabilities/structured-outputs) [1차]</li>
+<li>[R-12] Chroma 문서 「Telemetry」 — 2026-11-16 확인: 익명 사용 정보를 모으는 기능이 있고, 클라이언트 설정 <code>anonymized_telemetry=False</code> 또는 환경변수 <code>ANONYMIZED_TELEMETRY=False</code> 로 끔 (https://docs.trychroma.com/telemetry) [1차]</li>
+<li>[R-18] Chroma 문서 「Embedding Functions」(https://docs.trychroma.com/docs/embeddings/embedding-functions) — 2026-12-13 확인: 기본 임베딩 함수 all-MiniLM-L6-v2</li>
+<li>[R-13] N2SF 보안 가이드라인 1.0 본문 표 2-8 — 민감(S) 「기타: 로그 및 임시백업 등」 (<code>과정1_1일차.md</code> 참조)</li>
+<li>Ubuntu 지원 기간(22.04 표준 지원 2027-05, 24.04 2029-05) — Ubuntu 공식 릴리스 주기</li>
+</ul></article>
+<footer>원고·그림 원본은 강사 저장소에서 관리합니다 · 실습 숫자 가운데 「강사 PC 시험값」은 실습 서버 값과 다를 수 있습니다</footer></main>
+<script src="assets/site.js"></script>
+</body></html>

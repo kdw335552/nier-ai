@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과정 1 · Hugging Face 최신 모델 실습 · 1일차 수업 진행 · 국립환경과학원 연구자 대상 AI 전문교육</title>
+<style>
+:root{--bg:#fff;--fg:#1f2328;--sub:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--acc:#0f6e56;--acc-d:#0a4f3e;--acc-s:#e3f2ec;--acc2:#534ab7;--acc2-s:#eeedfa;--warn:#9a6700;--warnbg:#fff8c5;--chk:#a32d2d;--chkbg:#fcebeb;--r:12px}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--sub:#9198a1;--line:#30363d;--soft:#161b22;--acc:#3fb68b;--acc-d:#2a8a68;--acc-s:#10291f;--acc2:#a5a0f0;--acc2-s:#1d1b3a;--warn:#d29922;--warnbg:#2b2110;--chk:#f47067;--chkbg:#2d1414}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--acc)}
+button{font:inherit;cursor:pointer}
+code{font-family:"D2Coding",Consolas,"SFMono-Regular",monospace;font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:.05em .35em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+/* 머리 */
+.hd{background:var(--acc-d);color:#fff}
+.hd .wrap{display:flex;align-items:flex-end;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.hd .k{font-size:14px;opacity:.85}
+.hd h1{margin:2px 0 2px;font-size:30px;line-height:1.3}
+.hd .m{font-size:15px;opacity:.9}
+.hd .sp{flex:1}
+.tg{display:flex;gap:4px;background:rgba(255,255,255,.14);border-radius:999px;padding:4px}
+.tg button{border:0;background:transparent;color:#fff;border-radius:999px;padding:7px 16px;font-size:15px}
+.tg button.on{background:#fff;color:var(--acc-d);font-weight:700}
+.home-b{border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:999px;padding:7px 16px}
+.home-b.on{background:#fff;color:var(--acc-d);font-weight:700}
+.bar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:44px;font-size:14px}
+.bar .brand{font-weight:700;color:var(--fg);text-decoration:none}
+.bar details{position:relative}
+.bar summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:2px 10px;background:var(--soft)}
+.bar summary::-webkit-details-marker{display:none}
+.bar nav{position:absolute;top:34px;left:0;width:330px;max-height:70vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.bar nav a{display:block;padding:4px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+.bar nav a.on{background:var(--acc);color:#fff}
+.bar nav .grp{margin:10px 8px 2px;color:var(--sub);font-size:12px;font-weight:700}
+.now{margin-left:auto;color:var(--sub)}
+.now b{color:var(--acc)}
+/* 시간표 띠 */
+.tl{border-bottom:1px solid var(--line);background:var(--bg)}
+.tl .wrap{padding-top:16px;padding-bottom:14px}
+.track{display:grid;gap:6px;position:relative}
+.slot{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--soft);text-align:left;color:var(--fg);min-height:86px;position:relative}
+.slot .t{font-size:13px;color:var(--sub)}
+.slot .n{font-weight:700;font-size:15px}
+.slot .x{font-size:13px;line-height:1.4;margin-top:2px}
+.slot.m1{border-top:4px solid var(--acc)}.slot.m2{border-top:4px solid var(--acc2)}
+.slot.on{outline:3px solid var(--acc);background:var(--acc-s)}
+.slot.lunch{background:transparent;border-style:dashed;text-align:center;color:var(--sub);cursor:default}
+.slot .live{position:absolute;top:6px;right:8px;font-size:11px;font-weight:700;color:#fff;background:var(--chk);border-radius:999px;padding:0 7px}
+.slot .out{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:0 7px}
+.bands{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.band{flex:1;min-width:260px;border-radius:8px;padding:6px 12px;font-size:14px;background:var(--soft)}
+.band.w{background:var(--warnbg)}
+.band b{margin-right:4px}
+/* 본문 */
+main .wrap{padding-top:22px;padding-bottom:80px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;background:var(--bg)}
+.card.soft{background:var(--soft);border-color:transparent}
+.card h3{margin:0 0 8px;font-size:17px}
+.card .lab{font-size:13px;font-weight:700;color:var(--acc)}
+.prog{font-size:26px;font-weight:800;color:var(--acc);margin:2px 0}
+.pbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:10px}
+.pbar i{display:block;height:100%;background:var(--acc);width:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+.chk input{width:18px;height:18px;margin-top:4px;accent-color:var(--acc);flex:none}
+.chk.done span{color:var(--sub);text-decoration:line-through}
+.field{display:block;margin:6px 0}
+.field span{display:block;font-size:13px;font-weight:700}
+.field input{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;background:var(--bg);color:var(--fg)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 12px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:8px 12px;border-bottom:3px solid transparent;color:var(--sub);font-weight:700}
+.tabs button.on{color:var(--fg);border-color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft)}
+.scroll{overflow-x:auto}
+.mh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.mh h2{margin:0;font-size:28px;line-height:1.3}
+.mh .tm{color:var(--sub)}
+.goals{margin:6px 0 16px;color:var(--sub);font-size:15px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:16px;align-items:start}
+.side{display:flex;flex-direction:column;gap:14px;position:sticky;top:56px}
+.side .card{padding:14px 16px}
+.side h3{font-size:16px}
+.side ul{margin:0;padding-left:18px}
+.step{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 18px;margin-bottom:12px;background:var(--bg);display:grid;grid-template-columns:40px 1fr;gap:12px}
+.step.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-s)}
+.step .no{width:34px;height:34px;border-radius:50%;background:var(--acc-d);color:#fff;display:grid;place-items:center;font-weight:700}
+.step.listen .no{background:var(--sub)}
+.step.demo .no{background:var(--acc2)}
+.step h4{margin:0;font-size:19px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.step .clk{font-size:14px;color:var(--sub);font-weight:400}
+.kind{font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;vertical-align:2px}
+.kind.k-listen{background:var(--soft);color:var(--sub)}
+.kind.k-do{background:var(--acc-s);color:var(--acc)}
+.kind.k-demo{background:var(--acc2-s);color:var(--acc2)}
+.kind.k-check{background:var(--warnbg);color:var(--warn)}
+.scr{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.scr span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;background:var(--soft)}
+.scr span::before{content:"●";color:var(--acc);margin-right:5px;font-size:10px;vertical-align:1px}
+.scr em{font-style:normal;font-size:13px;font-weight:700;color:var(--chk);margin-right:2px;align-self:center}
+.do{margin:6px 0 0;padding-left:20px}
+.do li{margin:2px 0}
+.do li b.sc{font-size:12px;color:var(--acc2);background:var(--acc2-s);border-radius:4px;padding:0 6px;margin-right:6px;font-weight:700}
+pre{position:relative;background:#0d1117;color:#e6edf3;border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.55;margin:10px 0;font-size:14px}
+pre code{background:none;border:0;padding:0;color:inherit}
+pre .c{color:#8b949e}
+.copy{position:absolute;top:8px;right:8px;border:1px solid #30363d;background:#21262d;color:#e6edf3;border-radius:6px;font-size:12px;padding:3px 9px}
+.box{border-radius:8px;padding:10px 14px;margin-top:10px;font-size:15px}
+.box.exp{background:var(--soft)}
+.box.wait{background:var(--warnbg)}
+.box.read{background:var(--acc-s)}
+.box .h{font-weight:700;font-size:13px;display:block;margin-bottom:2px}
+.box ul{margin:2px 0 0;padding-left:18px}
+.teach{border:1px dashed var(--chk);background:var(--chkbg);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:14px}
+.teach b{color:var(--chk)}
+.nav2{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}
+.nav2 button{border:1px solid var(--acc);background:var(--bg);color:var(--acc);border-radius:999px;padding:7px 18px;font-weight:700}
+.nav2 button.pri{background:var(--acc);color:#fff}
+.nav2 button:disabled{opacity:.35;cursor:default}
+.pstep{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.pstep i{display:block;height:100%;background:var(--acc)}
+.next{border-left:4px solid var(--acc2);background:var(--acc2-s);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:16px}
+.ops{margin-top:22px}
+.ops h3{color:var(--chk)}
+.badge{display:inline-block;margin:0 0 12px;padding:4px 10px;border-radius:6px;background:var(--chkbg);color:var(--chk);font-weight:700;font-size:14px}
+footer{color:var(--sub);font-size:13px;border-top:1px solid var(--line);margin-top:40px;padding-top:12px}
+@media (max-width:600px){.now{display:none}.bar .brand{font-size:13px}}
+@media (max-width:980px){.layout{grid-template-columns:1fr}.side{position:static}.grid3{grid-template-columns:1fr}.track{grid-template-columns:repeat(3,1fr)!important}.hd h1{font-size:24px}}
+@media print{.bar,.tg,.home-b,.copy,.nav2{display:none}.side{position:static}}
+</style>
+</head><body>
+<div class="bar"><div class="wrap">
+<details><summary>☰ 메뉴</summary><nav><a class="home" href="index.html">처음 화면</a>
+<div class="grp">수업 진행 — 그날 켜 두기</div>
+<a class="on" href="class-c1-day1.html">12-14(월) 과정 1 · 1일차</a>
+<a class="" href="class-c1-day2.html">12-15(화) 과정 1 · 2일차</a>
+<a class="" href="class-c2-day1.html">12-16(수) 과정 2 · 1일차</a>
+<a class="" href="class-c2-day2.html">12-17(목) 과정 2 · 2일차</a>
+<div class="grp">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</div>
+<a class="" href="c1-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c1-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c1-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c1-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c1-worksheet.html">워크시트 (입력·저장)</a>
+<div class="grp">과정 2 · 폐쇄망 LLM 구축·활용 (12-16~17)</div>
+<a class="" href="c2-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c2-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c2-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c2-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c2-worksheet.html">워크시트 (입력·저장)</a>
+<div class="grp">참고</div>
+<a class="" href="sources.html">출처 목록</a></nav></details>
+<a class="brand" id="brand" href="index.html"></a>
+<span class="now" id="now"></span>
+</div></div>
+<header class="hd"><div class="wrap">
+<div><div class="k" id="hk"></div><h1 id="ht"></h1><div class="m" id="hm"></div></div>
+<div class="sp"></div>
+<button class="home-b" id="bHome">처음</button>
+<div class="tg" role="group" aria-label="보기 방식"><button id="bAll">전체 보기</button><button id="bOne">한 단계씩</button></div>
+</div></header>
+<section class="tl"><div class="wrap"><div class="track" id="track"></div><div class="bands" id="bands"></div></div></section>
+<main><div class="wrap" id="main">가이드를 불러오는 중입니다.</div></main>
+<script>
+const DATA={"id": "c1d1", "course": "과정 1 · Hugging Face 최신 모델 실습", "day": "1일차", "title": "둘러보고, 내 장비에서 처음 돌려 본다", "date": "12-14(월)", "iso": "2026-12-14", "hours": "09:00~17:50 · 점심 12:00~13:00", "periods": [{"start": "09:00", "label": "Hub · 모델 카드"}, {"start": "10:00", "label": "조건표로 후보 3개"}, {"start": "11:00", "label": "접속 · 점검 · 토큰"}, {"start": "13:00", "label": "소형 모델 · 토큰 수"}, {"start": "14:00", "label": "점검 항목 · nvidia-smi"}, {"start": "15:00", "label": "양자화 · 대기열"}, {"start": "16:00", "label": "정밀도 비교(대기열)"}, {"start": "17:00", "label": "8B 시연 · Ollama"}], "lunch": {"after": 3, "time": "12:00~13:00"}, "bands": [{"label": "인터넷(Hugging Face 웹)", "note": "1~2교시 모듈 1 — 강의장 인터넷이 막히면 강사 화면 캡처로 봅니다"}, {"label": "GPU 대기열 구간", "note": "6교시 끝~7교시 실습 4-A — 실행보다 기다림이 깁니다. `gpu_run --status` 로 내 차례를 봅니다", "warn": true}], "outputs": [{"no": "①", "name": "도우미 모델 후보표", "short": "후보표", "where": "워크시트 1-B", "period": 2}, {"no": "②", "name": "점검 통과", "short": "점검 통과", "where": "`00_check_env` 끝의 `[OK] 점검 통과`", "period": 3}, {"no": "③", "name": "소형 모델 · 토큰 표", "short": "토큰 표", "where": "`results/pipeline_basic.csv` · `results/tokens_compare.csv`", "period": 4}, {"no": "④", "name": "정밀도 비교표", "short": "정밀도 비교표", "where": "`results/precision.csv` · 워크시트 4-A", "period": 7}, {"no": "⑤", "name": "공용 Ollama 실행표", "short": "Ollama 표", "where": "`results/ollama_run.csv` · 워크시트 4-C", "period": 8}], "prep": {"title": "접속 준비 (3교시 모듈 2 첫 10분)", "items": ["접속 안내지(종이)에서 내 번호와 주소 `https://…/sNN/` 확인", "크롬 · 엣지로 주소 열기 — 경고 화면이면 「고급」 → 맨 아래 「…(으)로 이동」(엣지는 「계속」)", "JupyterLab 에서 File → New → Terminal", "`cd ~/lab` → `python course1/00_check_env.py` → `[OK] 점검 통과`", "워크시트 열기(이 사이트 「워크시트」 또는 인쇄본) · 맨 위에 서버 번호와 gpuN"], "note": "1~2교시(모듈 1)는 브라우저로 Hugging Face 웹만 봅니다. 서버 접속은 3교시부터입니다"}, "me": [{"key": "s", "label": "내 서버 번호", "ph": "예: s07"}, {"key": "gpu", "label": "내 공용 GPU 서버 (점검 첫 줄의 gpuN)", "ph": "예: gpu1"}, {"key": "memo", "label": "메모", "ph": "선택"}], "screens": {"강사 화면": {"where": "앞 화면", "how": "듣는 단계 — 손을 놓고 봅니다"}, "수업 가이드": {"where": "이 페이지(브라우저 탭 하나)", "how": "명령의 「복사」를 누르는 곳"}, "접속 안내지": {"where": "책상 위 종이 한 장", "how": "내 번호(sNN) · 주소 · 토큰 — 토큰은 다른 사람에게 보여 주지 않습니다"}, "JupyterLab": {"where": "안내지 주소를 연 브라우저 탭", "how": "왼쪽 파일 목록(`course1/` · `results/`) · 오른쪽 작업 칸"}, "터미널": {"where": "JupyterLab → File → New → Terminal", "how": "검은 화면 · 명령을 붙여 넣고(Ctrl + V, 안 되면 Shift + Insert) Enter"}, "결과 표": {"where": "JupyterLab 왼쪽 `results/` 폴더", "how": "`.csv` 를 두 번 누르면 표로 열림"}, "워크시트": {"where": "이 사이트 「워크시트」(입력하면 자동 저장) 또는 인쇄본", "how": "실습 번호(1-A · 2-A …)로 칸을 찾음"}, "Hugging Face 웹": {"where": "huggingface.co (모듈 1만)", "how": "모델 카드 · 오른쪽 License · `Gated` 표시"}, "Spaces": {"where": "강사가 알려 주는 주소(실습 1-A)", "how": "브라우저에서 바로 질문하는 데모"}}, "rules": ["**모든 실습은 세 단계** — ① 실행(명령 「복사」 → 터미널에 붙여 넣기 → Enter) ② 확인(끝의 `[OK]` / `[X]`) ③ 바꿔 보기(「바꿔 보기」 명령 한두 개만)", "`[X]` 가 나오면 화면의 「해결:」 문장을 먼저 읽고, 그래도 안 되면 **서버 번호를 말하고** 손을 듭니다", "GPU 실습은 반드시 `gpu_run` 으로 · 기다릴 때는 `gpu_run --status` · 같은 명령을 여러 번 넣지 않기 · `--solo` 는 강사만", "결과는 서버의 `results/` 에 표로 쌓입니다 — 다음 모듈과 과정 2가 그 표를 읽습니다", "모듈이 끝나면 `python course1/check.py <모듈 번호>` · 앞 모듈을 못 끝냈으면 강사 안내 뒤 `python course1/reset.py <다음 모듈 번호>`", "기관 자료 · 실제 연구 자료는 넣지 않습니다 — 실습 문서는 모두 연습용 가상 문서입니다"], "stuck": [["주소를 열면 「연결이 비공개로 설정되어 있지 않습니다」", "수업용 인증서라서 나옵니다 — 「고급」 → 맨 아래 「…(으)로 이동」(엣지는 「계속」)"], ["토큰(비밀번호)을 묻는 화면", "접속 안내지의 토큰을 붙여 넣습니다"], ["명령을 쳤는데 `No such file`", "터미널에서 `cd ~/lab` 을 먼저 한 뒤 다시"], ["점검에서 패키지가 모두 `[X]`", "실습용 터미널이 아님 — JupyterLab 의 Terminal 에서 `cd ~/lab` 뒤 다시"], ["`공용 GPU 서버에 접속하지 못했습니다`", "손을 듭니다(키 · 배정 확인)"], ["`[대기] … n번째`", "앞 사람이 GPU 를 쓰는 중 — 그대로 기다립니다(같은 명령을 다시 넣지 않기)"], ["`[X] … GPU 메모리 부족`", "내 몫(상한)보다 큰 것 — **이것도 결과**입니다. 표에 「부족」으로 적습니다"], ["앞 모듈을 못 끝냄", "강사 안내 뒤 `python course1/reset.py <다음 모듈 번호>` — 원래 파일은 `results/_되돌리기백업_*` 에 남음"]], "save": ["오늘 남는 것은 서버의 `results/` 표와 워크시트입니다", "워크시트는 이 사이트 「워크시트」에 입력하면 이 브라우저에 자동 저장됩니다 — 다른 PC로 옮길 때는 「백업 저장」 파일을 「백업 불러오기」", "수업이 끝나면 강사가 결과 표를 모아 두고, 다음 날 아침 서버에 되돌려 넣습니다 — 각자 따로 옮길 것은 없습니다", "마지막 날(12-17) 마무리에 내 결과 전체를 파일 하나로 내려받습니다"], "source": "원고 과정1_1일차 · 실습안내 · 화면원고 기준 수업 진행판 (2026-12-13 생성)", "modules": [{"no": 1, "periods": [1, 2], "short": "HF 둘러보기", "why": "상용 AI 에 연구 자료를 넣기 어려운 까닭을 잡고, 기관 안에서 돌릴 모델을 **고르는 방법**(모델 카드 → 조건표)을 익힙니다", "keep": "**도우미 모델 후보표** 3줄(워크시트 1-B)", "order": "4일 지도 → 왜 기관 안에서 · N2SF → 오픈 모델 지도 → Hub · 모델 카드 → 메모리 곱셈 → 1-A Spaces → 1-B 후보 3개", "steps": [{"min": [0, 5], "kind": "listen", "head": "4일 지도 — 질문 하나, 만들 것 하나", "screens": ["강사 화면"], "detail": "「우리 기관 안에서, 자료를 밖으로 내보내지 않고, 연구 업무에 AI를 쓸 수 있는가?」 — 4일 동안 **연구 문서 도우미** 하나를 만들어 갑니다. 오늘 남는 것: 후보표 · 정밀도 비교표"}, {"min": [5, 20], "kind": "listen", "head": "왜 기관 안에서 직접 돌리는가 · N2SF 한 장", "screens": ["강사 화면", "워크시트"], "detail": "상용 서비스는 자료가 회사 서버로 갑니다. N2SF 이후에도 외부 생성형 AI 에 보낼 수 있는 것은 **공개(O) 정보뿐**입니다", "do": [{"sc": "워크시트", "t": "1-1 「밖으로 못 나갈 것 같은 자료」 한 줄(판정은 기관이 함)"}]}, {"min": [20, 30], "kind": "listen", "head": "오픈 모델 지도", "screens": ["강사 화면"], "detail": "Qwen3 · EXAONE 3.5 · Gemma 3. 크기는 B(10억 개)로 셉니다. 오늘 고르는 모델보다 **고르는 방법**이 오래 남습니다"}, {"min": [30, 40], "kind": "listen", "head": "Hugging Face Hub 세 구역", "screens": ["강사 화면", "Hugging Face 웹"], "detail": "Models(모델 카드) · Datasets · Spaces(데모). 강사 화면으로 Hub 를 함께 둘러봅니다"}, {"min": [40, 55], "kind": "listen", "head": "모델 카드에서 꼭 볼 네 가지", "screens": ["강사 화면"], "detail": "**크기 · 라이선스 · 한국어 지원 · 내려받기 조건(`Gated`)**. 예: Qwen3-8B 는 Apache-2.0 · 16.38GB, EXAONE 은 연구 목적만, gemma-3 은 승인 후 내려받기"}, {"min": [55, 65], "kind": "listen", "head": "모델 크기와 GPU 메모리 — 곱셈 하나", "screens": ["강사 화면"], "detail": "**필요한 메모리 ≈ 파라미터 수 × 숫자 하나의 바이트**(FP16 2 · 8bit 1 · 4bit 0.5). 8B 는 FP16 약 16GB, 4bit 약 4GB", "read": ["공용 GPU 한 장(16GB급 T4)을 여럿이 나눠 씁니다. 공용 모델이 먼저 5.75GB 를 차지해, 수업 서버에서는 **한 장에서 한 명씩 차례로** 돕니다", "그래서 수강생 실습은 1.7B 까지, 8B 는 Ollama 와 강사 시연으로 봅니다"]}, {"min": [65, 80], "kind": "do", "head": "실습 1-A. Spaces 로 답 체험하기", "screens": ["Spaces", "워크시트"], "do": [{"sc": "Spaces", "t": "강사가 알려 주는 주소를 엽니다"}, {"sc": "Spaces", "t": "「미세먼지와 초미세먼지의 차이를 세 문장으로」를 넣습니다"}, {"sc": "워크시트", "t": "1-A 에 답의 사실 · 한국어를 ○ / △ / ✕ 로 적습니다"}], "read": "기준: 미세먼지(PM10) 지름 10㎛ 이하, 초미세먼지(PM2.5) 2.5㎛ 이하. 작은 모델은 이 숫자를 자주 틀립니다. **기관 자료는 넣지 않습니다**(공개 예시 문장만)"}, {"min": [80, 95], "kind": "do", "head": "실습 1-B. 조건표로 도우미 모델 후보 3개 고르기", "screens": ["Hugging Face 웹", "워크시트"], "do": [{"sc": "Hugging Face 웹", "t": "Models 에서 후보를 찾고 카드를 엽니다"}, {"sc": "워크시트", "t": "1-B 표에 이름 · 파라미터 수(B) · 라이선스 · 4bit 크기(B × 0.5GB) · Gated 를 적습니다"}, {"sc": "워크시트", "t": "조건 ① 한국어 ② 연구 이용 허용 ③ 4bit 기준 16GB 안 ④ 승인 없이 내려받기 — 맞는지 표시"}], "read": "8B × 0.5 = 약 4GB 이지만 실제로는 계산 공간이 더 들어 6~7GB 가 됩니다(오후 4-B 시연에서 확인)"}, {"min": [95, 100], "kind": "check", "head": "확인 문제 · 현장 적용 체크리스트", "screens": ["강사 화면"], "detail": "손을 들어 답합니다. 오른쪽 「결과 확인하기」를 표시합니다"}], "checks": ["워크시트 1-A 에 답의 사실 · 한국어를 ○ / △ / ✕ 로 적었다", "1-B 후보 3개에 라이선스 · 크기 · Gated 를 적었다", "후보마다 조건 ①~④를 맞는지 표시했다", "1-1 한 줄(밖으로 못 나갈 자료)을 적었다"], "results": ["워크시트 1-A · 1-1 · **1-B 후보표**"], "stuck": [["Spaces 대기열이 길거나 열리지 않음", "강사 화면 시연을 봅니다(체험은 선택)"], ["Hugging Face 페이지가 안 열림", "강의장 인터넷 사정 — 강사 화면으로 봅니다"], ["라이선스 칸이 비었거나 「other」", "카드 본문의 License 문서를 엽니다 — 판단이 어려우면 후보에서 뺍니다"]], "next": "3교시 모듈 2에서 **내 실습 서버에 처음 들어갑니다** — 접속 안내지를 꺼내 두세요", "title": "오픈 LLM과 Hugging Face 둘러보기", "goals": ["상용 AI 서비스와 「기관 안에서 직접 돌리는 모델」의 차이를 보안·비용·성능으로 말할 수 있습니다", "망분리가 N2SF로 바뀐 뒤에도 **민감 자료는 외부 AI에 보낼 수 없다**는 것을 원문 근거로 설명할 수 있습니다", "모델 카드에서 크기와 라이선스를 찾아 읽고, 우리 연구 업무에 쓸 후보 모델 세 개를 조건표로 고를 수 있습니다"], "quiz": ["40억(4B) 모델을 16비트로 올리면 대략 몇 GB가 필요합니까?", "모델 카드에 `Gated`가 있으면 수업 중에 어떤 일이 생깁니까?", "N2SF 이후 외부 생성형 AI에 보낼 수 있는 정보는 어느 등급입니까? 등급만)"]}, {"no": 2, "periods": [3, 4], "short": "실습 환경 · 토큰", "split": "11:00~11:50 · 점심 · 13:00~13:50", "why": "브라우저 → 내 서버 → 공용 GPU 로 이어지는 구성을 알고 **접속 · 점검부터** 끝내야 오후 실습이 막히지 않습니다. 모델이 글을 토큰으로 읽는다는 것을 숫자로 봅니다", "keep": "`[OK] 점검 통과` · `results/pipeline_basic.csv` · `results/tokens_compare.csv`", "order": "실습 구성 · 약속 → **첫 10분 점검** → 토큰 → 2-A 0.5B → (점심) → 2-A 1.7B → 2-B 토큰 수 → check", "steps": [{"min": [0, 15], "kind": "listen", "head": "실습 구성 — 내 서버 한 대, GPU 는 함께", "screens": ["강사 화면"], "detail": "노트북에는 아무것도 설치하지 않습니다. 브라우저 → **관문** → **내 실습 서버(CPU)** → 필요할 때만 **공용 GPU 서버**", "read": ["약속 ① GPU 실습은 반드시 `gpu_run` 으로", "약속 ② 기다릴 때는 `gpu_run --status` — 같은 명령을 여러 번 넣지 않기", "약속 ③ `--solo`(GPU 혼자 쓰기)는 강사만"]}, {"min": [15, 25], "kind": "check", "head": "첫 10분 — 접속하고 점검부터", "screens": ["접속 안내지", "JupyterLab", "터미널"], "do": [{"sc": "접속 안내지", "t": "내 주소를 크롬 · 엣지로 엽니다 — 경고 화면이면 「고급」 → 맨 아래 「…(으)로 이동」(엣지는 「계속」)"}, {"sc": "JupyterLab", "t": "토큰을 물으면 안내지의 토큰을 붙여 넣습니다"}, {"sc": "JupyterLab", "t": "File → New → Terminal"}, {"sc": "터미널", "t": "아래 명령을 붙여 넣고 Enter"}], "cmds": ["cd ~/lab\npython course1/00_check_env.py"], "expect": "첫 줄 `[안내] 내 실습 서버(CPU) + 공용 GPU 서버 gpuN 구성입니다` → 맨 끝 `[OK] 점검 통과 — 실습을 시작하세요`", "read": ["첫 줄의 `gpuN` 이 내 공용 GPU 서버 — 워크시트 맨 위와 처음 화면 「내 정보」에 적습니다", "`torch …+cpu` 가 정상입니다(내 서버에는 GPU 가 없음)", "`[X] 확인할 항목 n개` 면 손을 들고, 강사가 올 때까지 옆 사람 화면을 함께 봅니다"]}, {"min": [25, 40], "kind": "listen", "head": "글이 처리되는 흐름 — 토큰", "screens": ["강사 화면"], "detail": "모델은 글을 작은 조각(토큰)으로 나눠 번호로 계산합니다. **같은 글이라도 토큰이 많으면 느리고 메모리를 더 씁니다** — 한국어는 영어보다 토큰이 많은 경우가 많습니다"}, {"min": [40, 50], "kind": "do", "head": "실습 2-A ① 0.5B 로 요약 · 분류 — 내 서버 CPU", "screens": ["터미널", "워크시트"], "cmds": ["python course1/12_pipeline_basic.py            # 가장 작은 모델(0.5B)"], "expect": "불러오기 약 2초 · 요약 약 15초 · 분류 약 1.5초(기준 환경 12-04 · 실습 서버 CPU)", "read": ["요약에 원문 숫자(17㎍/㎥, 8%)가 그대로 있는가, 3줄을 지켰는가", "분류가 「대기」인가 — 0.5B 는 「수질」로 틀리기도 합니다. **작은 모델이 이런 실수를 한다는 것이 관찰 목표**입니다", "워크시트 2-A 의 0.5B 줄을 채우고 점심"]}, {"min": [50, 65], "kind": "do", "head": "실습 2-A ② 바꿔 보기 — 1.7B", "screens": ["터미널", "워크시트"], "cmds": ["cd ~/lab\npython course1/12_pipeline_basic.py --model small   # 바꿔 보기: 1.7B"], "wait": "CPU 라 오래 걸립니다 — 약 1분 45초(수업 서버 12-12: 104초). 그동안 0.5B 결과와 견줄 곳을 정해 둡니다", "read": "0.5B 와 1.7B 의 요약 · 분류를 나란히 놓고 워크시트 2-A 의 1.7B 줄을 채웁니다. 너무 느리면 1.7B 는 강사 화면으로 봅니다"}, {"min": [65, 85], "kind": "do", "head": "실습 2-B. 토큰 수 비교", "screens": ["터미널", "결과 표", "워크시트"], "cmds": ["python course1/13_tokens_compare.py\npython course1/13_tokens_compare.py --text \"우리 연구실 보고서의 한 문장을 넣어 보세요\""], "expect": "「초미세먼지 연평균 농도가 전년 대비 8% 감소했다.」(28자) → Qwen3 24토큰 · 임베딩 모델 두 개 14토큰, 같은 뜻의 영어 문장은 Qwen3 17토큰 (토큰 수는 장비와 관계없이 같음)", "read": "**글자당 토큰**(토큰 ÷ 글자)으로 모델끼리 견줍니다 — 토큰이 많을수록 느리고 한 번에 넣을 수 있는 글이 줄어듭니다. 내 문장은 가상의 문장으로"}, {"min": [85, 100], "kind": "check", "head": "모듈 2 결과 확인 · 확인 문제", "screens": ["터미널", "강사 화면"], "cmds": ["python course1/check.py 2"], "expect": "`[OK]` 가 나오면 결과 표가 남은 것입니다"}], "checks": ["`[OK] 점검 통과` 를 봤다(아니면 서버 번호를 알렸다)", "워크시트 맨 위에 서버 번호와 gpuN 을 적었다", "2-A 표에 0.5B · 1.7B 결과를 적었다", "2-B 내 문장의 토큰 수를 적었다", "`check.py 2` 가 `[OK]`"], "results": ["`results/pipeline_basic.csv`", "`results/tokens_compare.csv`", "워크시트 2-2 · 2-A · 2-B"], "stuck": [["주소를 열면 경고 화면", "「고급」 → 맨 아래 「…(으)로 이동」(엣지는 「계속」)(수업용 인증서)"], ["패키지가 모두 `[X]`", "JupyterLab 의 Terminal 에서 `cd ~/lab` 뒤 다시"], ["`공용 GPU 서버에 접속하지 못했습니다`", "손을 듭니다(키 · 배정 확인)"], ["`Ollama 서버에 연결되지 않습니다`", "손을 듭니다(공용 서버)"], ["1.7B 가 너무 오래 걸림", "0.5B 결과만 적고 1.7B 는 강사 화면"]], "next": "5교시 모듈 3에서 방금 돌린 점검의 **여섯 항목을 하나씩 읽고**, 공용 GPU 를 누가 쓰는지 봅니다", "title": "실습 환경 익히기·글이 처리되는 흐름", "goals": ["브라우저 → 내 실습 서버 → 공용 GPU 서버로 이어지는 실습 구성을 그림으로 설명할 수 있습니다", "점검 스크립트로 서버가 실습할 준비가 됐는지 먼저 확인하고, 스크립트를 실행·확인할 수 있습니다", "「글 → 토큰 → 모델 → 답」의 흐름을 그림으로 설명할 수 있습니다"], "quiz": ["같은 내용인데 토큰이 많은 모델은 무엇이 불리합니까?", "GPU가 필요한 실습은 어떤 명령으로 보냅니까?"]}, {"no": 3, "periods": [5], "short": "장비 점검 읽기", "why": "오후에 큰 모델을 올리기 전에 장비를 한 번 더 확인합니다. GPU 가 일하는 네 층과, 공용 GPU 를 누가 얼마나 쓰는지 읽는 법을 익힙니다", "keep": "전원 `[OK] 점검 통과` · 워크시트 모듈 3 점검표", "order": "네 층 그림 → 점검 다시 실행 · 항목 읽기 → `gpu_run nvidia-smi` · `--status` → 남은 `[X]` 정리", "steps": [{"min": [0, 10], "kind": "listen", "head": "네 층이 맞물려야 GPU 가 일한다", "screens": ["강사 화면"], "detail": "스크립트 → PyTorch → CUDA → 드라이버 → GPU. **이 네 층은 공용 GPU 서버 안에** 있고, `gpu_run` 이 스크립트를 그 안으로 보내 줍니다"}, {"min": [10, 25], "kind": "do", "head": "점검 결과를 항목별로 읽기", "screens": ["터미널", "워크시트"], "cmds": ["cd ~/lab\npython course1/00_check_env.py"], "read": ["① 파이썬 3.11 이상 ② 패키지 네 개 버전 ③ 공용 GPU 서버 접속 · GPU 이름(Tesla T4) ④ 모델: 작은 2개는 내 서버, 큰 2개는 공용 GPU 서버 ⑤ Ollama 응답 ⑥ 디스크 10GB 이상", "`[X]` 줄이 있으면 그 줄의 「해결:」 문장부터 읽습니다", "워크시트 모듈 3 점검표의 「이 항목이 확인하는 층」 칸을 채웁니다"]}, {"min": [25, 35], "kind": "do", "head": "공용 GPU 읽기", "screens": ["터미널", "워크시트"], "cmds": ["gpu_run nvidia-smi        # 공용 GPU 상태(대기열 없이 바로)\ngpu_run --status          # 지금 누가 실행 중이고 누가 기다리나"], "expect": "Memory-Usage 약 `5750MiB / 15360MiB` — 아무도 실습하지 않아도 공용 모델 2개가 올라가 있어 0 이 아닙니다(수업 서버 12-12)", "read": ["Processes 에는 **나 말고 다른 사람의 작업도** 보입니다(`ollama` = 공용 모델)", "`--status` 에는 같은 GPU 를 쓰는 사람만 보입니다", "모듈 4에서 내 실습이 돌 때 같은 명령으로 숫자가 늘어나는 것을 봅니다"]}, {"min": [35, 50], "kind": "check", "head": "남은 `[X]` 정리 · 확인 문제", "screens": ["터미널", "강사 화면"], "detail": "이 모듈이 끝날 때 **전원 `[OK] 점검 통과`** 가 목표입니다. 아직 `[X]` 가 있으면 서버 번호를 말하고 손을 듭니다", "cmds": ["python course1/check.py 3"]}], "checks": ["점검표 여섯 칸(OK/X · 확인하는 층)을 채웠다", "`gpu_run nvidia-smi` 의 메모리 숫자를 적었다", "`[OK] 점검 통과` 상태다"], "results": ["워크시트 모듈 3 점검표 · nvidia-smi 줄"], "stuck": [["`[X]` 가 남음", "그 줄의 「해결:」 → 안 되면 손(서버 교체가 가장 빠름)"], ["`gpu_run` 이 없다고 나옴", "`cd ~/lab` 뒤 다시 — 그래도 안 되면 손"]], "next": "6교시 모듈 4에서 이 GPU 에 **모델을 직접 올립니다** — 방금 본 메모리 숫자를 기억해 두세요", "title": "실습 장비 접속·점검", "goals": ["GPU·드라이버·CUDA·PyTorch가 어떤 순서로 맞물리는지, 그것이 **공용 GPU 서버 안에** 있다는 것을 그림으로 설명할 수 있습니다", "모듈 2에서 돌린 점검 결과를 항목별로 읽고, `[X]`가 무엇 때문인지 짐작할 수 있습니다", "`gpu_run nvidia-smi` 로 공용 GPU의 메모리를 누가 얼마나 쓰는지 읽을 수 있습니다"], "quiz": ["점검 3번(GPU)이 `[OK]`라면 무엇이 확인된 것입니까?", "수업 중에 모델을 인터넷에서 받지 않고 서버 디스크에서 쓰는 까닭은 무엇입니까?"]}, {"no": 4, "periods": [6, 7, 8], "short": "불러오기 · 양자화", "why": "같은 모델을 정밀도만 바꿔 올려 메모리 · 속도 · 답을 직접 재고, 공용 GPU 를 차례로 나눠 쓰는 법을 겪습니다 — 우리 장비에 들어가는 형식을 고르는 근거입니다", "keep": "**정밀도 비교표** `results/precision.csv` · `results/ollama_run.csv` · 워크시트 4-A · 4-B · 4-C", "order": "불러오기 흐름 → 양자화 → 파일 형식 → 대기열 → **4-A 정밀도 비교** → 4-B 8B 강사 시연 → 4-C 공용 Ollama → 정리", "steps": [{"min": [0, 10], "kind": "listen", "head": "모델 불러오기의 흐름", "screens": ["강사 화면"], "detail": "Hub → 내려받기 → 서버 디스크 → GPU 메모리 → 답. 실습 서버는 디스크까지 미리 해 두었습니다 — **폐쇄망에서는 「디스크에 미리 있는 파일」에서 시작**(과정 2 반입)"}, {"min": [10, 25], "kind": "listen", "head": "양자화 — 숫자를 덜 정밀하게 저장하기", "screens": ["강사 화면"], "detail": "16 → 8 → 4비트로 줄이면 메모리가 절반씩 줄고 답이 조금 거칠어질 수 있습니다. 얼마나인지는 **우리 과제로 직접** 봐야 합니다"}, {"min": [25, 35], "kind": "listen", "head": "모델 파일 형식 두 가지", "screens": ["강사 화면"], "detail": "**safetensors**(원본 · 불러올 때 정밀도를 고름 → 4-A) · **GGUF**(이미 줄인 파일 하나 · Ollama → 4-C)"}, {"min": [35, 45], "kind": "listen", "head": "여럿이 GPU 하나를 쓰는 법 — 대기열", "screens": ["강사 화면"], "detail": "`gpu_run` → 공용 GPU 서버의 내 계정 → 번호표 → 자리가 나면 실행(1인 상한 4.8GB) → 결과 표가 내 `results/` 로. 상한을 넘으면 **그 사람만** 메모리 부족"}, {"min": [45, 100], "kind": "do", "head": "실습 4-A. 정밀도별로 불러오기", "screens": ["터미널", "결과 표", "워크시트"], "cmds": ["gpu_run python course1/14_load_precision.py                 # 1.7B: FP16 · 8bit · 4bit\ngpu_run --status                                            # 기다리는 동안 내 차례\ngpu_run python course1/14_load_precision.py --model tiny    # 바꿔 보기: 0.5B"], "wait": "한 장에서 한 명씩 차례로 돕니다 — 1인 약 37초, 같은 GPU 3~5명이 함께면 10명 중 9명이 1분 49초 안 · 가장 늦은 사람 2분 29초(수업 서버 12-12~13). `[대기] … n번째` 가 보이면 그대로 기다립니다", "expect": ["1.7B FP16 4.37GB · 초당 24.4토큰", "1.7B 8bit 2.98GB · 초당 7.7토큰", "1.7B 4bit 2.36GB · 초당 20.0토큰 (수업 서버 12-12, 1명)"], "read": ["**메모리**는 FP16 → 8bit → 4bit 로 줄어듭니다", "**속도**는 늘 빨라지지 않습니다 — 8bit 가 가장 느립니다", "**답**은 세 정밀도 모두 미세먼지 크기를 틀렸습니다(1.7B 의 한계)", "기다리는 동안 다른 창에서 `gpu_run nvidia-smi` 로 메모리가 늘어나는 것을 봅니다 · `Connection … closed.` 는 연결을 닫은 것"]}, {"min": [100, 110], "kind": "demo", "head": "시연 4-B. 큰 모델이 들어갈 때와 안 들어갈 때", "screens": ["강사 화면", "워크시트"], "detail": "강사가 GPU 를 혼자 쓰는 `--solo` 로 8B 를 올립니다. 수강생은 `gpu_run --status` 로 강사 작업을 기다리는 모습을 봅니다", "expect": ["8B 4bit: 상한 8.4GB 안에 들어감 · 최대 6.49GB · 초당 14.2토큰", "8B FP16: 5초 만에 「GPU 메모리 부족」 — 그동안 공용 Ollama 는 25번 모두 답함 (수업 서버 12-13)"], "read": "**한 사람 작업이 실패해도 다른 사람은 계속 씁니다** — 기관 서버에서도 이렇게 해 두는 것이 운영의 핵심입니다. 워크시트 4-B 에 화면 보고 적기"}, {"min": [110, 140], "kind": "do", "head": "실습 4-C. 같은 질문을 공용 Ollama 로", "screens": ["터미널", "워크시트"], "detail": "내 서버에서 바로 실행합니다(`gpu_run` 필요 없음). 7~8B 모델은 강사 화면으로 봅니다", "cmds": ["python course1/15_ollama_run.py --models \"qwen3:4b-instruct,exaone3.5:2.4b\"   # 4B · 2.4B"], "expect": "qwen3:4b-instruct 초당 약 62~65토큰 · 불러오기 0초(미리 올려 둠), exaone3.5:2.4b 초당 약 100 안팎(처음 부르면 불러오기 약 4초) — 기준 환경 12-04 · 12-08", "read": ["4-A(transformers 4bit 1.7B, 초당 약 15~20)보다 Ollama 4B 가 더 빠릅니다", "여럿이 동시에 부르면 한 사람의 속도는 느려집니다(과정 2 모듈 4에서 반 전체로 실험)", "생각해 볼 것: 무엇이 빠른가 · 설치와 운영은 무엇이 쉬운가 · **연구 문서 도우미에는 어느 쪽인가**"]}, {"min": [140, 150], "kind": "check", "head": "정리 — 도우미 후보 좁히기", "screens": ["터미널", "워크시트"], "cmds": ["python course1/check.py 4"], "expect": "`precision.csv` · `ollama_run.csv` 가 있으면 `[OK]`", "do": [{"sc": "워크시트", "t": "4번: 1-B 후보 가운데 우리 장비에 들어가는 정밀도 · 형식으로 쓸 수 있는 것만 남깁니다"}]}], "checks": ["4-A 표 세 줄(FP16 · 8bit · 4bit)을 채웠다", "「메모리는 줄고 속도는 늘 빨라지지 않는다」를 내 값으로 확인했다", "4-B 결과(됨 · 부족 · 공용 Ollama 답함)를 적었다", "4-C 초당 토큰을 4-A 와 견줘 적었다", "`check.py 4` 가 `[OK]`", "워크시트 4번: 도우미 후보를 좁혔다"], "results": ["`results/precision.csv` — **정밀도 비교표**", "`results/ollama_run.csv`", "워크시트 4-A · 4-B · 4-C · 4번"], "stuck": [["`[대기] … n번째`", "앞 사람이 실행 중 — 그대로 기다림(다시 넣지 않기)"], ["`[대기] GPU 메모리가 …GB 남아 …`", "옆 사람 작업이 끝나기를 기다림"], ["`[정리] 공용 Ollama 에서 … 내렸습니다`", "자리를 만들려고 쓰지 않는 공용 모델을 내린 것 — 정상"], ["`[X] fp16: GPU 메모리 부족`", "내 몫보다 큼 — **이것도 결과**, 표에 「부족」"], ["기다림이 너무 김(강사 안내)", "`--precisions fp16,int4` 를 붙여 실행"]], "next": "내일(12-15) 2일차는 공용 Ollama 로 **설정 · 모델 · 임베딩**을 비교하고 **반입 목록 초안**을 만듭니다. 오늘 결과 표는 강사가 모아 두고 내일 아침 서버에 되돌려 넣습니다", "title": "최신 모델 불러오기·양자화·추론", "goals": ["모델이 「내려받기 → 저장 → GPU에 올리기」 순서로 준비된다는 것을 설명할 수 있습니다", "정밀도(FP16·8bit·4bit)에 따라 메모리·속도·답이 어떻게 달라지는지 표로 비교할 수 있습니다", "여럿이 GPU 하나를 나눠 쓸 때 **차례(대기열)와 1인 몫**이 어떻게 정해지는지 설명할 수 있습니다", "같은 모델을 Ollama로도 돌려 보고, 과정 2에 가져갈 형식을 고를 수 있습니다"], "quiz": ["8B 모델을 16GB급 GPU에서 돌리려면 정밀도를 어떻게 해야 합니까? GPU 한 장을 다수의 이용자가 함께 쓰면 무엇이 더 달라집니까?", "폐쇄망에 가져가기 쉬운 형식은 safetensors와 GGUF 중 무엇이고, 왜 그렇습니까?"]}], "_student": true, "_site": "국립환경과학원 연구자 대상 AI 전문교육", "_updated": "2026-12-13"};
+</script>
+<script>
+(function(){
+const D=DATA,$=s=>document.querySelector(s);
+const KEY='nier-class-'+D.id;
+const store={get(k,d){try{const v=localStorage.getItem(KEY+'-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(KEY+'-'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');
+const list=a=>a&&a.length?'<ul>'+a.map(x=>'<li>'+inl(x)+'</li>').join('')+'</ul>':'';
+const toMin=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const PER=D.periods.map(p=>toMin(p.start));
+/* 모듈 안의 분 → 실제 시각 (교시 50분, 쉬는 시간 · 점심 건너뜀) */
+function clock(mod,m){m+=(mod.off||0);const ps=mod.periods;const i=Math.min(Math.floor(m/50),ps.length-1);const off=m-i*50;return PER[ps[i]-1]+off}
+function range(mod,s){const a=clock(mod,s.min[0]);const e=s.min[1]+(mod.off||0);const i=Math.min(Math.floor((e-1)/50),mod.periods.length-1);const b=PER[mod.periods[i]-1]+(e-i*50);return fmt(a)+'~'+fmt(b)}
+function modRange(mod){return fmt(PER[mod.periods[0]-1]+(mod.off||0))+'~'+fmt(PER[mod.periods[mod.periods.length-1]-1]+(mod.end||50))}
+let state={view:store.get('view','home'),mode:store.get('mode','one'),step:store.get('step',{})};
+function save(){store.set('view',state.view);store.set('mode',state.mode);store.set('step',state.step)}
+document.title=document.title;
+$('#brand').textContent=D._site;$('#brand').href='index.html';
+$('#hk').textContent=D.course+' · '+D.day+(D._student?'':' · 강사판');
+$('#ht').textContent=D.day+' 수업 진행 — '+D.title;
+$('#hm').textContent=D.date+' · '+D.hours+(D.place?' · '+D.place:'');
+/* 시간표 띠 */
+function modOf(p){const pm=D.periods[p-1]&&D.periods[p-1].mod;return (pm&&D.modules.find(m=>m.no===pm))||D.modules.find(m=>m.periods.includes(p))}
+function modsOf(p){return D.modules.filter(m=>m.periods.includes(p)).map(m=>m.no)}
+function track(){const cells=[];D.periods.forEach((p,i)=>{if(D.lunch&&i===D.lunch.after)cells.push('<div class="slot lunch"><div class="t">'+esc(D.lunch.time)+'</div><div class="n">점심</div></div>');
+ const m=modOf(i+1);const live=isLive(i)?'<span class="live">지금</span>':'';
+ const outs=(D.outputs||[]).filter(o=>o.period===i+1).map(o=>'<span class="out">'+esc(o.no)+' '+esc(o.short||o.name)+'</span>').join(' ');
+ cells.push('<button class="slot m'+(m.no%2?1:2)+(state.view==='m'+m.no?' on':'')+'" data-v="m'+m.no+'">'+live+'<div class="t">'+(i+1)+'교시 · '+p.start+'</div><div class="n">모듈 '+modsOf(i+1).join(' · ')+'</div><div class="x">'+esc(p.label||m.short||'')+'</div>'+outs+'</button>')});
+ $('#track').style.gridTemplateColumns='repeat('+cells.length+',minmax(0,1fr))';$('#track').innerHTML=cells.join('');
+ $('#track').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+ $('#bands').innerHTML=(D.bands||[]).map(b=>'<div class="band'+(b.warn?' w':'')+'"><b>'+esc(b.label)+'</b>'+inl(b.note)+'</div>').join('')}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function nowMin(){const d=new Date();return d.getHours()*60+d.getMinutes()}
+function isLive(i){return today()===D.iso&&nowMin()>=PER[i]&&nowMin()<PER[i]+50}
+function nowText(){if(today()!==D.iso){$('#now').innerHTML='수업일 <b>'+esc(D.date)+'</b>';return}
+ const n=nowMin();let t='';D.periods.forEach((p,i)=>{if(n>=PER[i]&&n<PER[i]+50)t=(i+1)+'교시 수업 중'; else if(n>=PER[i]+50&&n<PER[i]+60)t=(i+1)+'교시 뒤 쉬는 시간'});
+ if(!t&&D.lunch&&n>=toMin(D.lunch.time.split('~')[0])&&n<toMin(D.lunch.time.split('~')[1]))t='점심';
+ $('#now').innerHTML='지금 <b>'+fmt(n)+'</b>'+(t?' · '+t:'')}
+/* 체크 상자 */
+function checks(id,items,label){const st=store.get('c-'+id,{});const n=items.filter((_,i)=>st[i]).length;
+ return '<div class="prog">'+n+' / '+items.length+'</div><div class="pbar"><i style="width:'+(items.length?100*n/items.length:0)+'%"></i></div>'+items.map((x,i)=>'<label class="chk'+(st[i]?' done':'')+'"><input type="checkbox" data-c="'+id+'" data-i="'+i+'"'+(st[i]?' checked':'')+'><span>'+inl(x)+'</span></label>').join('')}
+function bindChecks(){document.querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{const st=store.get('c-'+c.dataset.c,{});st[c.dataset.i]=c.checked;store.set('c-'+c.dataset.c,st);render()})}
+/* 처음 화면 */
+let tab=store.get('tab','flow');
+function home(){const me=store.get('me',{});
+ const outs=D.outputs.map(o=>'**'+o.no+' '+o.name+'** · '+o.where);
+ let h='<div class="grid3">'+
+ '<div class="card soft"><h3>'+esc(D.prep.title)+'</h3>'+checks('prep',D.prep.items)+(D.prep.note?'<div style="font-size:14px;color:var(--sub)">'+inl(D.prep.note)+'</div>':'')+'</div>'+
+ '<div class="card soft"><h3>내 정보</h3><div style="font-size:14px;color:var(--sub)">이 브라우저에만 저장됩니다. 접속 토큰은 적지 않습니다.</div>'+
+  D.me.map(f=>'<label class="field"><span>'+esc(f.label)+'</span><input data-me="'+f.key+'" placeholder="'+esc(f.ph||'')+'" value="'+esc(me[f.key]||'')+'"></label>').join('')+'</div>'+
+ '<div class="card soft"><h3>오늘 남는 것</h3>'+checks('outs',outs)+'<div style="font-size:14px;color:var(--sub)">모듈 끝 「결과 확인하기」를 마치고 여기에 표시하세요</div></div></div>';
+ const T=[['flow','오늘 흐름'],['screens','화면 지도'],['rules','실습 규칙'],['stuck','막힐 때'],['save','결과 남기기']];
+ h+='<div class="tabs">'+T.map(t=>'<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div><div>';
+ if(tab==='flow')h+='<div class="scroll"><table><thead><tr><th>시간</th><th>교시</th><th>모듈</th><th>하는 일</th><th>남는 것</th></tr></thead><tbody>'+D.modules.map(m=>'<tr><td>'+modRange(m).replace('~','<br>~')+(m.split?'<br><span style="font-size:13px;color:var(--sub)">'+esc(m.split)+'</span>':'')+'</td><td>'+m.periods.join(' · ')+'</td><td><a href="#" data-v="m'+m.no+'">모듈 '+m.no+'. '+esc(m.title)+'</a></td><td>'+inl(m.order)+'</td><td>'+inl(m.keep)+'</td></tr>').join('')+'</tbody></table></div>';
+ if(tab==='screens')h+='<div class="scroll"><table><thead><tr><th>화면</th><th>어디</th><th>알아보는 법</th></tr></thead><tbody>'+Object.entries(D.screens).map(([k,v])=>'<tr><td><b>'+esc(k)+'</b></td><td>'+inl(v.where)+'</td><td>'+inl(v.how)+'</td></tr>').join('')+'</tbody></table></div>';
+ if(tab==='rules')h+='<div class="card">'+D.rules.map(r=>'<p style="margin:.4em 0">'+inl(r)+'</p>').join('')+'</div>';
+ if(tab==='stuck')h+='<div class="scroll"><table><thead><tr><th>이럴 때</th><th>이렇게</th></tr></thead><tbody>'+D.stuck.map(s=>'<tr><td>'+inl(s[0])+'</td><td>'+inl(s[1])+'</td></tr>').join('')+'</tbody></table></div>';
+ if(tab==='save')h+='<div class="card">'+D.save.map(r=>'<p style="margin:.4em 0">'+inl(r)+'</p>').join('')+'</div>';
+ h+='</div>';
+ if(!D._student&&D.teacher)h+='<div class="ops card"><h3>강사 — 오늘 전체</h3>'+list(D.teacher)+'</div>';
+ return h}
+/* 모듈 화면 */
+function cmd(c){const lines=c.split('\n').map(l=>{const i=l.indexOf('  #');return i>0?esc(l.slice(0,i))+'<span class="c">'+esc(l.slice(i))+'</span>':(l.startsWith('#')?'<span class="c">'+esc(l)+'</span>':esc(l))}).join('\n');
+ return '<pre><button class="copy" data-copy="'+esc(c.split('\n').filter(l=>!l.trim().startsWith('#')).map(l=>{const i=l.indexOf('  #');return i>0?l.slice(0,i).trimEnd():l}).join('\n'))+'">복사</button><code>'+lines+'</code></pre>'}
+function stepHtml(m,s,i,cur){const k=s.kind||'do';const KN={listen:'듣기',do:'실습',demo:'강사 시연',check:'점검'};
+ let h='<div class="step '+(k)+(cur?' cur':'')+'"><div class="no">'+(i+1)+'</div><div><h4>'+inl(s.head)+' <span class="kind k-'+k+'">'+KN[k]+'</span><span class="clk">'+range(m,s)+' · '+(s.min[1]-s.min[0])+'분</span></h4>';
+ if(s.screens&&s.screens.length)h+='<div class="scr"><em>지금 화면</em>'+s.screens.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>';
+ if(s.detail)h+='<div>'+inl(s.detail)+'</div>';
+ if(s.do&&s.do.length)h+='<ol class="do">'+s.do.map(d=>'<li>'+(d.sc?'<b class="sc">'+esc(d.sc)+'</b>':'')+inl(d.t)+'</li>').join('')+'</ol>';
+ (s.cmds||[]).forEach(c=>h+=cmd(c));
+ if(s.wait)h+='<div class="box wait"><span class="h">기다리는 시간</span>'+inl(s.wait)+'</div>';
+ if(s.expect)h+='<div class="box exp"><span class="h">이렇게 나오면 됩니다</span>'+(Array.isArray(s.expect)?list(s.expect):inl(s.expect))+'</div>';
+ if(s.read)h+='<div class="box read"><span class="h">읽는 법</span>'+(Array.isArray(s.read)?list(s.read):inl(s.read))+'</div>';
+ if(!D._student&&s.teacher)h+='<div class="teach"><b>강사</b> '+inl(s.teacher)+'</div>';
+ if(k==='listen'&&!s.detail&&!s.do)h+='<div style="color:var(--sub)">듣는 단계입니다. 강사 화면을 봅니다.</div>';
+ return h+'</div></div>'}
+function modView(n){const m=D.modules.find(x=>x.no===n);const idx=D.modules.indexOf(m);
+ let h='<div class="mh"><h2>모듈 '+m.no+'. '+esc(m.title)+'</h2><span class="tm">'+m.periods.map(p=>p+'교시').join(' · ')+' · '+(m.split?esc(m.split):modRange(m))+'</span></div>';
+ if(m.goals&&m.goals.length)h+='<div class="goals"><b>마치면</b> '+m.goals.map(inl).join(' · ')+'</div>';
+ h+='<div class="grid3"><div class="card soft"><div class="lab">왜</div>'+inl(m.why)+'</div><div class="card soft"><div class="lab">남는 것</div>'+inl(m.keep)+'</div><div class="card soft"><div class="lab">순서</div>'+inl(m.order)+'</div></div>';
+ h+='<div class="layout"><div>';
+ const S=m.steps;let cur=Math.min(state.step[n]||0,S.length-1);
+ if(state.mode==='one'){h+='<div class="nav2"><button id="pv"'+(cur?'':' disabled')+'>◀ 이전 단계</button><span>단계 '+(cur+1)+' / '+S.length+'</span><button class="pri" id="nx">'+(cur<S.length-1?'다음 단계 ▶':(idx<D.modules.length-1?'다음 모듈 ▶':'처음 화면 ▶'))+'</button></div><div class="pstep"><i style="width:'+(100*(cur+1)/S.length)+'%"></i></div>'+stepHtml(m,S[cur],cur,true)}
+ else h+=S.map((s,i)=>stepHtml(m,s,i,false)).join('');
+ if(m.next)h+='<div class="next"><b>다음으로</b> '+inl(m.next)+'</div>';
+ if(!D._student){h+='<div class="ops card"><h3>강사 운영 (원고)</h3>'+list(m._ops)+'<h3 style="margin-top:14px">화면별 진행 (화면원고 [진행])</h3>'+(m._jin||[]).map(j=>'<p style="margin:.3em 0;font-size:14px"><b>'+esc(j[0])+'</b> — '+esc(j[1])+'</p>').join('')+'</div>'}
+ h+='</div><aside class="side">';
+ h+='<div class="card"><h3>이 모듈 결과</h3>'+list(m.results)+'</div>';
+ h+='<div class="card"><h3>결과 확인하기</h3>'+checks('m'+n,m.checks)+'</div>';
+ if(m.stuck&&m.stuck.length)h+='<div class="card"><h3>막히면</h3>'+m.stuck.map(s=>'<p style="margin:.35em 0;font-size:15px">'+inl(s[0])+' → '+inl(s[1])+'</p>').join('')+'<div style="font-size:14px;color:var(--sub)">그래도 안 되면 서버 번호를 말하고 손을 듭니다</div></div>';
+ if(m.quiz&&m.quiz.length)h+='<div class="card"><h3>확인 문제</h3><ol style="margin:0;padding-left:20px">'+m.quiz.map(q=>'<li>'+inl(q)+'</li>').join('')+'</ol></div>';
+ h+='</aside></div>';
+ return h}
+function render(){track();nowText();
+ $('#bHome').classList.toggle('on',state.view==='home');$('#bAll').classList.toggle('on',state.mode==='all');$('#bOne').classList.toggle('on',state.mode==='one');
+ const v=state.view;$('#main').innerHTML=(D._student?'':'<div class="badge">강사판 — 수강생에게는 「강사」 줄이 없는 페이지를 안내합니다</div>')+(v==='home'?home():modView(+v.slice(1)))+'<footer>'+esc(D.source)+' · 갱신 '+esc(D._updated)+'</footer>';
+ bindChecks();
+ document.querySelectorAll('[data-v]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.v)});
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;store.set('tab',tab);render()});
+ document.querySelectorAll('[data-me]').forEach(i=>i.oninput=()=>{const me=store.get('me',{});me[i.dataset.me]=i.value;store.set('me',me)});
+ document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{const t=b.dataset.copy;const ok=()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>fallback(t,ok));else fallback(t,ok)});
+ const pv=$('#pv'),nx=$('#nx');if(pv)pv.onclick=()=>{const n=+state.view.slice(1);state.step[n]=Math.max(0,(state.step[n]||0)-1);save();render();scrollTo(0,$('main').offsetTop-50)};
+ if(nx)nx.onclick=()=>{const n=+state.view.slice(1);const m=D.modules.find(x=>x.no===n);const c=state.step[n]||0;if(c<m.steps.length-1){state.step[n]=c+1;save();render();scrollTo(0,$('main').offsetTop-50)}else{const i=D.modules.indexOf(m);go(i<D.modules.length-1?'m'+D.modules[i+1].no:'home')}}}
+function fallback(t,ok){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+function go(v){state.view=v;save();render();scrollTo(0,0)}
+$('#bHome').onclick=()=>go('home');$('#bAll').onclick=()=>{state.mode='all';save();render()};$('#bOne').onclick=()=>{state.mode='one';save();render()};
+const hv=location.hash.slice(1);if(/^m\d+$/.test(hv)&&D.modules.some(m=>'m'+m.no===hv))state.view=hv;
+if(state.view!=='home'&&!D.modules.some(m=>'m'+m.no===state.view))state.view='home';
+render();setInterval(()=>{nowText();track()},30000);
+})();
+</script>
+</body></html>
