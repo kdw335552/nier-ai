@@ -366,7 +366,7 @@ python course1/21_chat_params.py --system 없음 --temps 0     # 바꿔 보기
 <ul>
 <li>네 칸이면 3줄 · 숫자 그대로를 지키는가, system을 없애면 길어지거나 숫자를 바꿔 쓰는가</li>
 <li><strong>「모르면」 칸이 가장 중요합니다</strong> — 지어내기(환각)를 줄이는 출구입니다</li>
-<li><code>chat_params.csv</code> 는 실행할 때마다 새로 써집니다. 앞 결과는 워크시트에 먼저 옮깁니다</li>
+<li>화면 표는 이번 실행분이고, <code>chat_params.csv</code> 에는 실행할 때마다 아래에 쌓입니다. 워크시트에는 화면 표를 옮깁니다</li>
 </ul>
 <p><strong>자유 시험 — 내 질문으로</strong> (실습을 마친 뒤) — 결과는 <code>results/&lt;이름&gt;_자유시험.csv</code> 에 따로 쌓여 위 결과 표는 그대로입니다</p>
 <pre><code class="language-bash">python course1/21_chat_params.py --system 네칸 --temps 0 --q &quot;이 글의 핵심 수치만 단위와 함께 뽑아 주세요&quot; --doc d03

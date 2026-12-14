@@ -148,6 +148,8 @@ pre .c{color:#8b949e}
 .gloss h3{margin:16px 0 6px;font-size:17px}
 .box.chal{background:var(--acc2-s)}
 .box.concl{border:2px dashed var(--acc);background:var(--bg)}
+.ops h4{margin:16px 0 6px;font-size:15px;color:var(--acc)}.ops h4:first-of-type{margin-top:4px}.ops table{font-size:14px}.ops td,.ops th{vertical-align:top}.ops blockquote{margin:10px 0;padding:6px 12px;border-left:3px solid var(--line);color:var(--sub);font-size:14px}
+table.jin td:first-child{min-width:150px}table.jin td{font-size:13.5px}
 details.deck{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:var(--soft);overflow:hidden}
 details.deck>summary{cursor:pointer;list-style:none;padding:8px 12px;font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 details.deck>summary::-webkit-details-marker{display:none}
@@ -380,7 +382,7 @@ function modView(n){const m=D.modules.find(x=>x.no===n);const idx=D.modules.inde
  if(state.mode==='one'){h+='<div class="nav2"><button id="pv"'+(cur?'':' disabled')+'>◀ 이전 단계</button><span>단계 '+(cur+1)+' / '+S.length+'</span><button class="pri" id="nx">'+(cur<S.length-1?'다음 단계 ▶':(idx<D.modules.length-1?'다음 모듈 ▶':'처음 화면 ▶'))+'</button></div><div class="pstep"><i style="width:'+(100*(cur+1)/S.length)+'%"></i></div>'+stepHtml(m,S[cur],cur,true)}
  else h+=S.map((s,i)=>stepHtml(m,s,i,state.jump!=null&&i===cur)).join('');
  if(m.next)h+='<div class="next"><b>다음으로</b> '+inl(m.next)+'</div>';
- if(!D._student){h+='<div class="ops card"><h3>강사 운영 (원고)</h3>'+list(m._ops)+'<h3 style="margin-top:14px">화면별 진행 (화면원고 [진행])</h3>'+(m._jin||[]).map(j=>'<p style="margin:.3em 0;font-size:14px"><b>'+esc(j[0])+'</b> — '+esc(j[1])+'</p>').join('')+'</div>'}
+ if(!D._student){h+='<div class="ops card"><h3>강사 운영 (원고)</h3>'+(m._opsh||list(m._ops))+'<h3 style="margin-top:14px">화면별 진행 (화면원고 [진행])</h3>'+jinTable(m._jin||[])+'</div>'}
  h+='</div><aside class="side">';
  h+='<div class="card"><h3>이 모듈 결과</h3>'+list(m.results)+'</div>';
  h+='<div class="card"><h3>결과 확인하기</h3>'+checks('m'+n,m.checks)+'</div>';
@@ -402,6 +404,10 @@ function render(){track();nowText();
  if(nx)nx.onclick=()=>{const n=+state.view.slice(1);const m=D.modules.find(x=>x.no===n);const c=state.step[n]||0;if(c<m.steps.length-1){state.step[n]=c+1;save();render();keepStep()}else{const i=D.modules.indexOf(m);go(i<D.modules.length-1?'m'+D.modules[i+1].no:'home')}}}
 function fallback(t,ok){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
 /* 한 단계씩: 이전 · 다음을 눌러도 화면이 튀지 않게 — 단추 줄은 위에 붙어 있고, 새 단계의 머리가 단추 줄 밑에 가려질 때만 그만큼 올림 */
+function jinTable(J){if(!J.length)return '';const K=['수거','늦어지면','빨리 끝나면'];
+ return '<div class="scroll"><table class="jin"><thead><tr><th>화면</th><th>시간</th><th>수거</th><th>늦어지면</th><th>빨리 끝나면</th></tr></thead><tbody>'+J.map(j=>{const f=j[1].split(' | ');const c={};let tm=[];
+  f.forEach(x=>{const k=K.find(k=>x.startsWith(k+':'));if(k)c[k]=x.slice(k.length+1).trim();else tm.push(x)});
+  return '<tr><td><b>'+esc(j[0])+'</b></td><td>'+inl(tm.join(' · '))+'</td>'+K.map(k=>'<td>'+inl(c[k]||'')+'</td>').join('')+'</tr>'}).join('')+'</tbody></table></div>'}
 function bindDeck(){document.querySelectorAll('details.deck').forEach(d=>{const f=d.querySelector('iframe');
  const load=()=>{if(d.open&&f&&!f.getAttribute('src'))f.src=f.dataset.src};d.addEventListener('toggle',load);load();
  d.querySelectorAll('[data-dk]').forEach(b=>b.onclick=()=>{d.querySelectorAll('[data-dk]').forEach(x=>x.classList.toggle('on',x===b));
