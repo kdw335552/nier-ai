@@ -44,17 +44,17 @@ var nav=document.currentScript.parentNode, D={"2026-12-14": ["c1", 1, "12-14(월
 var q=(location.search.match(/[?&]day=(\d{4}-\d{2}-\d{2})/)||[])[1];
 var n=new Date(), t=q||(n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2));
 /* 아직 안 온 날의 페이지는 메뉴에 보이되 열리지 않게(강사판 페이지에서는 잠그지 않음) */
-var OPEN={c1:'2026-12-14',c2:'2026-12-16'};
+var LOCK=true, OPEN={c1:'2026-12-14',c2:'2026-12-16'};
 function when(h){var m=(h||'').split(/[?#]/)[0].split('/').pop().match(/^(?:class-|slides-)?(c[12])-(day([12])|map|labs|worksheet)\.html$/);
  if(!m)return null;var base=OPEN[m[1]];if(m[3]!=='2')return base;return base.slice(0,8)+('0'+(+base.slice(8)+1)).slice(-2)}
 var cur0=location.pathname.split('/').pop()||'index.html', teach=/^instructor-/.test(cur0);
-function lock(a){var w=when(a.getAttribute('href'));if(teach||!w||w<=t||a.className.indexOf('lk')>=0)return;
+function lock(a){var w=when(a.getAttribute('href'));if(!LOCK||teach||!w||w<=t||a.className.indexOf('lk')>=0)return;
  a.className+=' lk';a.setAttribute('aria-disabled','true');a.title=w.slice(5).replace('-','/')+' 수업 날에 열립니다';
  var s=document.createElement('span');s.className='lkd';s.textContent=' · '+w.slice(5).replace('-','/')+' 공개';a.appendChild(s)}
 function lockAll(){[].forEach.call(document.querySelectorAll('a[href]'),lock)}
 lockAll();document.addEventListener('DOMContentLoaded',lockAll);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var w=when(a.getAttribute('href'));
- if(!teach&&w&&w>t){e.preventDefault();e.stopPropagation();lock(a)}},true);
+ if(LOCK&&!teach&&w&&w>t){e.preventDefault();e.stopPropagation();lock(a)}},true);
 var d=D[t]; if(!d) return;
 var c=d[0], k=d[1], cur=location.pathname.split('/').pop()||'index.html', inst=/^instructor-/.test(cur);
 var L=[[(inst?'instructor-':'')+'class-'+c+'-day'+k+'.html','수업 진행 — 켜 두기','now'],[c+'-day'+k+'.html',k+'일차 안내 (모듈 · 명령)'],[c+'-map.html','개념 지도'],
@@ -227,6 +227,9 @@ python course2/40_api_call.py --q &quot;BOD가 무엇인지 두 문장으로&quo
 </tbody>
 </table></div>
 <p><strong>읽는 법</strong> — 함께 부르면 <strong>한 사람 몫은 느려지지만</strong>, 서버 전체가 처리하는 양은 어느 수준(이 장비는 동시 4개 안팎)까지만 늘고 멈춥니다. 그래서 기관 서버는 「동시 사용 인원 × 기대 응답 시간」으로 사양을 정합니다.</p>
+<blockquote>
+<p>수강생 서버에서는 <code>--levels</code> 를 <strong>8개까지</strong> 돌립니다. 16 처럼 큰 값을 넣으면 8 이하만 돌리고 안내가 나옵니다(반 전체가 공용 GPU를 같이 쓰기 때문). 16개는 강사 화면으로 함께 봅니다.</p>
+</blockquote>
 <p><strong>워크시트</strong> — 4-B 혼자 · 다 함께 걸린 초</p>
 <h3 id="실습-4-c-폐쇄망-반입-체크리스트-완성-15분-내-서버">실습 4-C. 폐쇄망 반입 체크리스트 완성 (15분 · 내 서버)</h3>
 <pre><code class="language-bash">python course2/42_checklist.py
@@ -260,6 +263,11 @@ r11_환경질_종합보고서_2025.pdf | 예       | 대기   | 5/5        | 6.4
 <li>원문 대조는 「숫자가 원문 어딘가에 있나」만 봅니다. 숫자가 다른 항목에 붙어 있어도 통과합니다</li>
 </ul>
 <p><strong>막히면</strong> — 여럿이 동시에 돌리면 문서당 시간이 길어집니다. 끝날 때까지 기다리고 같은 명령을 다시 넣지 않습니다.</p>
+<p><strong>자유 시험 — 내 질문으로</strong> (실습을 마친 뒤 — 문서 하나만 · 내 문서로) — 결과는 <code>results/&lt;이름&gt;_자유시험.csv</code> 에 따로 쌓여 위 결과 표는 그대로입니다</p>
+<pre><code class="language-bash">python course2/50_batch_summary.py --file r03                 # 문서 하나만(이름 앞부분)
+python course2/50_batch_summary.py --file ~/내문서.txt         # 내 txt · pdf (JupyterLab 으로 올린 파일)
+</code></pre>
+<p>결과는 <code>results/일괄요약_자유시험.csv</code> · <code>일괄요약_자유시험.json</code> — 11건 실습 결과는 그대로입니다.</p>
 <p><strong>워크시트</strong> — 5번 「사람이 원문과 대조한 칸」 표시</p>
 <h3 id="실습-5-b-우리-업무-칸-정하기-20분-워크시트">실습 5-B. 우리 업무 칸 정하기 (20분 · 워크시트)</h3>
 <p>과정 1 워크시트 8-B의 <strong>내 업무 과제 한 줄</strong>을 꺼내, 그 업무 문서에서 뽑고 싶은 칸 네 개를 적습니다(예: 측정 기간 · 지점 수 · 기준 초과 여부 · 담당 부서). 칸마다 「목록 제한 / 숫자 / 글」 중 무엇으로 받을지도 정합니다.</p>

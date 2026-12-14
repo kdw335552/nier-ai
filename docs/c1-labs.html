@@ -44,17 +44,17 @@ var nav=document.currentScript.parentNode, D={"2026-12-14": ["c1", 1, "12-14(월
 var q=(location.search.match(/[?&]day=(\d{4}-\d{2}-\d{2})/)||[])[1];
 var n=new Date(), t=q||(n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2));
 /* 아직 안 온 날의 페이지는 메뉴에 보이되 열리지 않게(강사판 페이지에서는 잠그지 않음) */
-var OPEN={c1:'2026-12-14',c2:'2026-12-16'};
+var LOCK=true, OPEN={c1:'2026-12-14',c2:'2026-12-16'};
 function when(h){var m=(h||'').split(/[?#]/)[0].split('/').pop().match(/^(?:class-|slides-)?(c[12])-(day([12])|map|labs|worksheet)\.html$/);
  if(!m)return null;var base=OPEN[m[1]];if(m[3]!=='2')return base;return base.slice(0,8)+('0'+(+base.slice(8)+1)).slice(-2)}
 var cur0=location.pathname.split('/').pop()||'index.html', teach=/^instructor-/.test(cur0);
-function lock(a){var w=when(a.getAttribute('href'));if(teach||!w||w<=t||a.className.indexOf('lk')>=0)return;
+function lock(a){var w=when(a.getAttribute('href'));if(!LOCK||teach||!w||w<=t||a.className.indexOf('lk')>=0)return;
  a.className+=' lk';a.setAttribute('aria-disabled','true');a.title=w.slice(5).replace('-','/')+' 수업 날에 열립니다';
  var s=document.createElement('span');s.className='lkd';s.textContent=' · '+w.slice(5).replace('-','/')+' 공개';a.appendChild(s)}
 function lockAll(){[].forEach.call(document.querySelectorAll('a[href]'),lock)}
 lockAll();document.addEventListener('DOMContentLoaded',lockAll);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var w=when(a.getAttribute('href'));
- if(!teach&&w&&w>t){e.preventDefault();e.stopPropagation();lock(a)}},true);
+ if(LOCK&&!teach&&w&&w>t){e.preventDefault();e.stopPropagation();lock(a)}},true);
 var d=D[t]; if(!d) return;
 var c=d[0], k=d[1], cur=location.pathname.split('/').pop()||'index.html', inst=/^instructor-/.test(cur);
 var L=[[(inst?'instructor-':'')+'class-'+c+'-day'+k+'.html','수업 진행 — 켜 두기','now'],[c+'-day'+k+'.html',k+'일차 안내 (모듈 · 명령)'],[c+'-map.html','개념 지도'],
@@ -67,6 +67,9 @@ var home=nav.querySelector('a.home'); home?home.parentNode.insertBefore(box,home
 })();</script></nav>
 <main><div class="crumb">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</div><article><h1 id="과정-1-실습-안내서-따라-하고-화면을-읽고-막히면-여기서">과정 1 실습 안내서 — 따라 하고, 화면을 읽고, 막히면 여기서</h1><details class="toc" open><summary>이 페이지</summary><ol><li><a href="#1일차">1일차</a></li><li><a href="#2일차">2일차</a></li><li><a href="#자주-보는-화면-한눈에">자주 보는 화면 한눈에</a></li></ol></details>
 <p>실습마다 같은 순서로 적었습니다. <strong>목표 → 도우미에서의 자리 → 명령 → 화면 예시 → 읽는 법 → 바꿔 보기 → 막히면 → 워크시트.</strong> 화면 예시는 2026-12-08 기준 환경(공용 GPU 16GB급 한 장을 다수의 이용자가 함께, 실습 서버 CPU) 실제 출력을 줄여 옮긴 것입니다. 「참고 환경」이라고 적힌 값은 강사 노트북 시험값입니다.</p>
+<blockquote>
+<p><strong>자유 시험</strong> — 실습을 마쳤으면 같은 스크립트에 <code>--q "내 질문"</code> · <code>--doc d03</code>(다른 문서) · <code>--file</code>(과정 2) 을 붙여 내 질문 · 내 문서로 다시 돌려 봅니다. 이 옵션으로 돌린 결과는 <code>results/&lt;이름&gt;_자유시험.csv</code> 에 따로 쌓이므로, 워크시트 · 반입 목록이 읽는 실습 결과 표는 바뀌지 않습니다. 각 실습의 「자유 시험」 칸에 예가 있습니다.</p>
+</blockquote>
 <p><strong>숫자가 예시와 달라도 괜찮습니다.</strong> 속도는 그날 받은 GPU와 함께 쓰는 사람 수에 따라 달라집니다. 대신 <strong>경향</strong>(정밀도를 낮추면 메모리가 준다, 같은 설정이면 같은 답이 나온다)이 같은지 봅니다.</p>
 <div class="tbl"><table>
 <thead>
@@ -202,6 +205,10 @@ python course1/12_pipeline_basic.py --model small   # 바꿔 보기: 1.7B
 <li>CPU에서 요약 하나에 약 15초 — 1.7B는 더 깁니다</li>
 </ul>
 <p><strong>막히면</strong> — 1.7B가 너무 느리면 0.5B 결과만 적고 1.7B는 강사 화면을 봅니다.</p>
+<p><strong>자유 시험 — 내 질문으로</strong> (실습을 마친 뒤) — 결과는 <code>results/&lt;이름&gt;_자유시험.csv</code> 에 따로 쌓여 위 결과 표는 그대로입니다</p>
+<pre><code class="language-bash">python course1/12_pipeline_basic.py --q &quot;총인(T-P)이 무엇인지 두 문장으로 설명하세요.&quot;   # 0.5B 가 무엇을 지어내는지
+python course1/12_pipeline_basic.py --doc d03                      # 다른 문서(토양)로 요약 · 분류
+</code></pre>
 <p><strong>워크시트</strong> — 2-A 표(0.5B · 1.7B)</p>
 <h3 id="실습-2-b-토큰-수-비교-20분-내-서버-cpu">실습 2-B. 토큰 수 비교 (20분 · 내 서버 CPU)</h3>
 <p><strong>목표</strong> — 같은 문장도 모델마다 토큰 수가 다르다는 것을 셉니다.</p>
@@ -289,6 +296,10 @@ Connection to … closed.
 </tr>
 </tbody>
 </table></div>
+<p><strong>자유 시험 — 내 질문으로</strong> (실습을 마친 뒤) — 결과는 <code>results/&lt;이름&gt;_자유시험.csv</code> 에 따로 쌓여 위 결과 표는 그대로입니다</p>
+<pre><code class="language-bash">gpu_run python course1/14_load_precision.py --precisions int4 --q &quot;녹조가 생기는 원인을 두 문장으로&quot;
+</code></pre>
+<p>공용 GPU 대기열을 함께 쓰므로 <strong>한 번에 하나만</strong>, <code>int4</code> 하나로 돌립니다.</p>
 <p><strong>워크시트</strong> — 4-A 정밀도 비교표</p>
 <h3 id="시연-4-b-큰-모델이-들어갈-때와-안-들어갈-때-10분-강사-화면">시연 4-B. 큰 모델이 들어갈 때와 안 들어갈 때 (10분 · 강사 화면)</h3>
 <p><strong>목표</strong> — 8B를 4bit로는 올릴 수 있고 FP16으로는 안 된다는 것, 그리고 <strong>한 사람이 실패해도 다른 사람은 계속 쓴다</strong>는 것을 봅니다.</p>
@@ -329,6 +340,9 @@ exaone3.5:2.4b    | 4.06 | 0.05 | 82  | 108.8
 <li>여럿이 동시에 부르면 한 사람의 속도는 느려집니다</li>
 </ul>
 <p><strong>생각해 볼 것</strong> — 4-A와 4-C 중 무엇이 빠른가, 설치 · 운영은 무엇이 쉬운가, 연구 문서 도우미에는 어느 쪽이 맞는가</p>
+<p><strong>자유 시험 — 내 질문으로</strong> (실습을 마친 뒤) — 결과는 <code>results/&lt;이름&gt;_자유시험.csv</code> 에 따로 쌓여 위 결과 표는 그대로입니다</p>
+<pre><code class="language-bash">python course1/15_ollama_run.py --models &quot;qwen3:4b-instruct,exaone3.5:2.4b&quot; --q &quot;내 업무 질문&quot;
+</code></pre>
 <p><strong>워크시트</strong> — 4-C 초당 토큰</p>
 <hr />
 <h2 id="2일차">2일차</h2>
@@ -354,6 +368,11 @@ python course1/21_chat_params.py --system 없음 --temps 0     # 바꿔 보기
 <li><strong>「모르면」 칸이 가장 중요합니다</strong> — 지어내기(환각)를 줄이는 출구입니다</li>
 <li><code>chat_params.csv</code> 는 실행할 때마다 새로 써집니다. 앞 결과는 워크시트에 먼저 옮깁니다</li>
 </ul>
+<p><strong>자유 시험 — 내 질문으로</strong> (실습을 마친 뒤) — 결과는 <code>results/&lt;이름&gt;_자유시험.csv</code> 에 따로 쌓여 위 결과 표는 그대로입니다</p>
+<pre><code class="language-bash">python course1/21_chat_params.py --system 네칸 --temps 0 --q &quot;이 글의 핵심 수치만 단위와 함께 뽑아 주세요&quot; --doc d03
+python course1/21_chat_params.py --system 없음 --temps 0 --q &quot;이 글의 핵심 수치만 단위와 함께 뽑아 주세요&quot; --doc d03
+</code></pre>
+<p>문서 이름은 <code>d01</code>~<code>d12</code> 앞부분만 써도 됩니다. 틀리면 쓸 수 있는 이름을 보여 줍니다.</p>
 <p><strong>워크시트</strong> — 5번 내 도우미의 네 칸 문장(과정 2에서 다시 씁니다)</p>
 <h3 id="실습-6-a-자동-비교-45분-공용-ollama">실습 6-A. 자동 비교 (45분 · 공용 Ollama)</h3>
 <p><strong>목표</strong> — 우리 과제 8개를 두 모델에 같은 설정으로 넣어, 속도와 정답 문항 점수를 한 번에 봅니다.</p>
@@ -381,6 +400,10 @@ python course1/21_chat_params.py --system 없음 --temps 0     # 바꿔 보기
 <li>긴 과제(요약 · 용어 설명)는 함께 부르는 사람이 많을수록 길어집니다(3명 동시 약 1~22초)</li>
 </ul>
 <p><strong>막히면</strong> — 2.4B가 오류로 끝나면 <code>--models "qwen3:4b-instruct,qwen2.5:1.5b-instruct"</code> 로 돌립니다.</p>
+<p><strong>자유 시험 — 내 질문으로</strong> (실습을 마친 뒤) — 결과는 <code>results/&lt;이름&gt;_자유시험.csv</code> 에 따로 쌓여 위 결과 표는 그대로입니다</p>
+<pre><code class="language-bash">python course1/22_compare_models.py --models &quot;qwen3:4b-instruct,exaone3.5:2.4b&quot; --q &quot;이 글을 한 문장으로 요약하세요&quot; --doc d02
+</code></pre>
+<p><code>data/tasks.json</code> 을 고치지 않아도 됩니다. 답 전문은 <code>results/compare_answers_자유시험.md</code> — 반입 목록(8-A)의 속도에는 섞이지 않습니다.</p>
 <p><strong>워크시트</strong> — 6-A 모델별 ○/5</p>
 <h3 id="실습-6-b-점수-매기기-추천-정리-40분-워크시트">실습 6-B. 점수 매기기 · 추천 정리 (40분 · 워크시트)</h3>
 <p><strong>목표</strong> — 기계가 잴 수 없는 품질(정확성 · 자연스러움 · 지시 준수)을 사람이 매깁니다.</p>
@@ -390,7 +413,7 @@ python course1/21_chat_params.py --system 없음 --temps 0     # 바꿔 보기
 <li>미세먼지 기준(PM10 10㎛ · PM2.5 2.5㎛)처럼 <strong>우리 분야 사실은 원문과 대조</strong>해서 점수를 줍니다</li>
 </ol>
 <p><strong>도우미 모델 정하기(6-5)</strong> — 근거 세 줄: ① 품질(○/5 · 사람 점수) ② 속도 · 메모리 ③ 라이선스. 이 세 줄이 모듈 8 반입 목록의 「고른 이유」가 됩니다.</p>
-<h3 id="실습-7-a-검색-정확도-비교-45분-내-서버-cpu">실습 7-A. 검색 정확도 비교 (45분 · 내 서버 CPU)</h3>
+<h3 id="실습-7-a-검색-정확도-비교-35분-내-서버-cpu">실습 7-A. 검색 정확도 비교 (35분 · 내 서버 CPU)</h3>
 <p><strong>목표</strong> — 임베딩 모델 두 개가 질문 14개의 정답 문서를 몇 위로 찾는지 셉니다.</p>
 <p><strong>도우미에서의 자리</strong> — 그림 0-1의 ⑤. 도우미가 문서를 찾는 데 쓸 임베딩 모델을 정합니다.</p>
 <pre><code class="language-bash">python course1/23_embed_search.py
@@ -409,8 +432,47 @@ e5     | 14   | 13/14 | 14/14   | 2.0
 <li>3위 안 적중이 14/14면, 과정 2에서 조각 몇 개를 함께 넘기면 답을 찾을 수 있다는 뜻입니다</li>
 <li>생성 모델보다 훨씬 작아서 CPU로도 몇 초면 불러옵니다</li>
 </ul>
-<p><strong>바꿔 보기</strong> — <code>data/qa.jsonl</code> 에 질문 하나를 정답 문서 이름과 함께 추가하고 다시 실행</p>
+<p><strong>바꿔 보기 · 자유 시험</strong> — 내 질문 하나로 두 모델이 찾은 1~3위 문서를 나란히 봅니다(<code>data/qa.jsonl</code> 을 고치지 않아도 됨, 결과는 <code>results/embed_search_자유시험.csv</code>)</p>
+<pre><code class="language-bash">python course1/23_embed_search.py --q &quot;광산 근처 논밭 오염&quot;
+</code></pre>
+<pre><code class="language-text">bge-m3 | 광산 근처 논밭 오염 | d03_토양 (0.577) | d09_오존 (0.463) | d08_소음 (0.415)
+e5     | 광산 근처 논밭 오염 | d03_토양 (0.868) | d09_오존 (0.829) | d01_대기질 (0.819)
+</code></pre>
+<ul>
+<li>1위는 같아도 <strong>가까움 숫자의 크기는 모델마다 다릅니다</strong>(e5 는 전부 0.8대) — 모델끼리 숫자를 견주지 말고 1위와 2위의 차이를 봅니다</li>
+</ul>
 <p><strong>워크시트</strong> — 7-4 도우미 임베딩과 근거 한 줄</p>
+<h3 id="실습-7-b-rag-맛보기-찾기-읽기-10분-내-서버-cpu-공용-ollama">실습 7-B. RAG 맛보기 — 찾기 + 읽기 (10분 · 내 서버 CPU + 공용 Ollama)</h3>
+<p><strong>목표</strong> — 7-A 에서 찾은 문서를 질문과 함께 생성 모델에 넘기면, 모델이 <strong>그 문서로</strong> 답한다는 것을 봅니다.</p>
+<p><strong>도우미에서의 자리</strong> — 그림 0-1의 ⑤ + ③. 「찾기(임베딩) + 읽기(생성 모델) = RAG」 — 목요일(과정 2 모듈 6~7)에 조각 나누기 · 꼬리표 · 출처 표시까지 갖춘 도우미로 만듭니다.</p>
+<pre><code class="language-bash">python course1/25_rag_taste.py
+</code></pre>
+<p><strong>화면 예시</strong> (12-14 t01 시험, 줄임)</p>
+<pre><code class="language-text">① 찾기 — bge-m3 (내 서버 CPU)
+  1위 d01_대기질  (가까움 0.759)
+② 읽기 — qwen3:4b-instruct (공용 GPU)
+[A 규칙·문서 없이]  (3.2초)
+현재까지 공식적으로 발표된 최신 데이터(2024년 기준)에 따르면 … 약 13~15 µg/m³ …
+[B 네 칸 규칙만]  (0.9초)
+문서에 올해 수도권 초미세먼지 연평균 농도나 겨울철 고농도 사례의 횟수에 대한 정보가 없습니다.
+[C 규칙 + 찾은 문서 = RAG]  (1.03초)
+올해 수도권 초미세먼지 연평균 농도는 17㎍/㎥이고, 겨울철 고농도 사례는 12회 발생했습니다. (출처: d01_대기질)
+찾기 15.49초 + 읽기 1.03초 — 찾기 + 읽기 = RAG
+</code></pre>
+<p><strong>읽는 법</strong></p>
+<ul>
+<li><strong>A</strong> 는 그럴듯한 다른 숫자를 지어냅니다(문서를 본 적이 없음) · <strong>B</strong> 는 규칙 덕분에 「없음」이라고 합니다 · <strong>C</strong> 만 문서 숫자를 그대로 옮기고 출처를 답니다</li>
+<li>C 의 숫자를 <code>course1/data/docs/d01_대기질.txt</code> 에서 직접 찾아 확인합니다 — 출처가 붙어도 확인은 사람이 합니다</li>
+<li>처음 한 번은 bge-m3 를 불러오느라 10~15초 걸립니다</li>
+</ul>
+<p><strong>자유 시험 — 내 질문으로</strong> — 결과는 <code>results/rag_taste_자유시험.csv</code></p>
+<pre><code class="language-bash">python course1/25_rag_taste.py --q &quot;폐광산 주변 농경지에서 비소 기준을 넘은 지점은 몇 곳이었나요?&quot;   # C: 5곳 (출처: d03_토양)
+python course1/25_rag_taste.py --q &quot;올해 국립환경과학원 예산은 얼마인가요?&quot;                      # 자료에 없는 질문
+</code></pre>
+<ul>
+<li>자료에 없는 질문은 1위 가까움이 0.46 정도로 낮고, C 가 「문서에 없음」이라고 답합니다 — 찾은 문서가 엉뚱해도 규칙이 지켜 줍니다</li>
+</ul>
+<p><strong>워크시트</strong> — 7-B RAG 맛보기</p>
 <h3 id="실습-8-a-반입-목록-초안-20분-내-서버">실습 8-A. 반입 목록 초안 (20분 · 내 서버)</h3>
 <p><strong>목표</strong> — 이틀 동안 정한 모델을 과정 2로 넘길 목록으로 묶습니다.</p>
 <p><strong>도우미에서의 자리</strong> — 그림 0-1의 ⑥. 과정 1의 최종 결과물입니다.</p>
