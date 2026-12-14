@@ -29,6 +29,7 @@
 <a class="" href="c2-worksheet.html">워크시트 (입력·저장)</a>
 </details>
 <details class="ng" data-g="ref" open><summary class="grp">참고</summary>
+<a class="" href="ref-kakaocloud.html">실습 환경을 카카오클라우드에 만든 방법</a>
 <a class="" href="sources.html">출처 목록</a>
 </details>
 <style>
@@ -44,17 +45,17 @@ var nav=document.currentScript.parentNode, D={"2026-12-14": ["c1", 1, "12-14(월
 var q=(location.search.match(/[?&]day=(\d{4}-\d{2}-\d{2})/)||[])[1];
 var n=new Date(), t=q||(n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2));
 /* 아직 안 온 날의 페이지는 메뉴에 보이되 열리지 않게(강사판 페이지에서는 잠그지 않음) */
-var OPEN={c1:'2026-12-14',c2:'2026-12-16'};
+var LOCK=true, OPEN={c1:'2026-12-14',c2:'2026-12-16'};
 function when(h){var m=(h||'').split(/[?#]/)[0].split('/').pop().match(/^(?:class-|slides-)?(c[12])-(day([12])|map|labs|worksheet)\.html$/);
  if(!m)return null;var base=OPEN[m[1]];if(m[3]!=='2')return base;return base.slice(0,8)+('0'+(+base.slice(8)+1)).slice(-2)}
 var cur0=location.pathname.split('/').pop()||'index.html', teach=/^instructor-/.test(cur0);
-function lock(a){var w=when(a.getAttribute('href'));if(teach||!w||w<=t||a.className.indexOf('lk')>=0)return;
+function lock(a){var w=when(a.getAttribute('href'));if(!LOCK||teach||!w||w<=t||a.className.indexOf('lk')>=0)return;
  a.className+=' lk';a.setAttribute('aria-disabled','true');a.title=w.slice(5).replace('-','/')+' 수업 날에 열립니다';
  var s=document.createElement('span');s.className='lkd';s.textContent=' · '+w.slice(5).replace('-','/')+' 공개';a.appendChild(s)}
 function lockAll(){[].forEach.call(document.querySelectorAll('a[href]'),lock)}
 lockAll();document.addEventListener('DOMContentLoaded',lockAll);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var w=when(a.getAttribute('href'));
- if(!teach&&w&&w>t){e.preventDefault();e.stopPropagation();lock(a)}},true);
+ if(LOCK&&!teach&&w&&w>t){e.preventDefault();e.stopPropagation();lock(a)}},true);
 var d=D[t]; if(!d) return;
 var c=d[0], k=d[1], cur=location.pathname.split('/').pop()||'index.html', inst=/^instructor-/.test(cur);
 var L=[[(inst?'instructor-':'')+'class-'+c+'-day'+k+'.html','수업 진행 — 켜 두기','now'],[c+'-day'+k+'.html',k+'일차 안내 (모듈 · 명령)'],[c+'-map.html','개념 지도'],
