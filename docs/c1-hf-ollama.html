@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>추가 실습 — 허깅페이스 모델을 Ollama로 실행하기 · 국립환경과학원 연구자 대상 AI 전문교육</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><button class="menu" aria-label="메뉴" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<a class="brand" href="index.html">국립환경과학원 연구자 대상 AI 전문교육</a><span class="upd">갱신 2026-12-13</span></header>
+<nav class="side"><a class="home" href="index.html">처음 화면</a>
+<details class="ng" data-g="class" open><summary class="grp">수업 진행 — 그날 켜 두기</summary>
+<a class="" href="class-c1-day1.html">12-14(월) 과정 1 · 1일차</a>
+<a class="" href="class-c1-day2.html">12-15(화) 과정 1 · 2일차</a>
+<a class="" href="class-c2-day1.html">12-16(수) 과정 2 · 1일차</a>
+<a class="" href="class-c2-day2.html">12-17(목) 과정 2 · 2일차</a>
+</details>
+<details class="ng" data-g="c1" open><summary class="grp">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</summary>
+<a class="" href="c1-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c1-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c1-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c1-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c1-worksheet.html">워크시트 (입력·저장)</a>
+<a class="on" href="c1-hf-ollama.html">추가 실습 · HF 모델을 Ollama로</a>
+</details>
+<details class="ng" data-g="c2" open><summary class="grp">과정 2 · 폐쇄망 LLM 구축·활용 (12-16~17)</summary>
+<a class="" href="c2-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c2-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c2-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c2-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c2-worksheet.html">워크시트 (입력·저장)</a>
+</details>
+<details class="ng" data-g="ref" open><summary class="grp">참고</summary>
+<a class="" href="sources.html">출처 목록</a>
+</details>
+<style>
+.ng>summary.grp{cursor:pointer;list-style:none;border:0;background:none;padding:0;border-radius:0}.ng>summary.grp::-webkit-details-marker{display:none}
+.ng>summary.grp::before{content:"▾ ";font-size:11px}.ng:not([open])>summary.grp::before{content:"▸ "}
+.ng:not([open])>summary.grp::after{content:" — 펼치기";font-weight:400}
+.today{margin:10px 0 4px;border:1px solid var(--acc);border-radius:8px;padding:4px 4px 6px;background:var(--bg)}
+.today .grp{color:var(--acc)!important;margin-top:6px!important}
+.today a.now{font-weight:700}
+a.lk{color:var(--sub)!important;opacity:.55;cursor:not-allowed}a.lk:hover{background:none!important}a.lk .lkd{font-size:12px}
+</style><script>(function(){
+var nav=document.currentScript.parentNode, D={"2026-12-14": ["c1", 1, "12-14(월) 과정 1 · 1일차"], "2026-12-15": ["c1", 2, "12-15(화) 과정 1 · 2일차"], "2026-12-16": ["c2", 1, "12-16(수) 과정 2 · 1일차"], "2026-12-17": ["c2", 2, "12-17(목) 과정 2 · 2일차"]};
+var q=(location.search.match(/[?&]day=(\d{4}-\d{2}-\d{2})/)||[])[1];
+var n=new Date(), t=q||(n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2));
+/* 아직 안 온 날의 페이지는 메뉴에 보이되 열리지 않게(강사판 페이지에서는 잠그지 않음) */
+var OPEN={c1:'2026-12-14',c2:'2026-12-16'};
+function when(h){var m=(h||'').split(/[?#]/)[0].split('/').pop().match(/^(?:class-|slides-)?(c[12])-(day([12])|map|labs|worksheet)\.html$/);
+ if(!m)return null;var base=OPEN[m[1]];if(m[3]!=='2')return base;return base.slice(0,8)+('0'+(+base.slice(8)+1)).slice(-2)}
+var cur0=location.pathname.split('/').pop()||'index.html', teach=/^instructor-/.test(cur0);
+function lock(a){var w=when(a.getAttribute('href'));if(teach||!w||w<=t||a.className.indexOf('lk')>=0)return;
+ a.className+=' lk';a.setAttribute('aria-disabled','true');a.title=w.slice(5).replace('-','/')+' 수업 날에 열립니다';
+ var s=document.createElement('span');s.className='lkd';s.textContent=' · '+w.slice(5).replace('-','/')+' 공개';a.appendChild(s)}
+function lockAll(){[].forEach.call(document.querySelectorAll('a[href]'),lock)}
+lockAll();document.addEventListener('DOMContentLoaded',lockAll);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var w=when(a.getAttribute('href'));
+ if(!teach&&w&&w>t){e.preventDefault();e.stopPropagation();lock(a)}},true);
+var d=D[t]; if(!d) return;
+var c=d[0], k=d[1], cur=location.pathname.split('/').pop()||'index.html', inst=/^instructor-/.test(cur);
+var L=[[(inst?'instructor-':'')+'class-'+c+'-day'+k+'.html','수업 진행 — 켜 두기','now'],[c+'-day'+k+'.html',k+'일차 안내 (모듈 · 명령)'],[c+'-map.html','개념 지도'],
+ [(inst?'instructor-':'')+c+'-labs.html','실습 안내서'],[c+'-worksheet.html','워크시트 (입력 · 저장)'],['slides-'+c+'-day'+k+'.html','발표 화면']];
+var box=document.createElement('div');box.className='today';
+box.innerHTML='<div class="grp">오늘 · '+d[2]+'</div>'+L.map(function(x){return '<a class="'+(x[2]||'')+(x[0]===cur?' on':'')+'" href="'+x[0]+'">'+x[1]+'</a>'}).join('');
+var home=nav.querySelector('a.home'); home?home.parentNode.insertBefore(box,home.nextSibling):nav.insertBefore(box,nav.firstChild);
+[].forEach.call(nav.querySelectorAll('details.ng'),function(g){var key=g.getAttribute('data-g');
+ if((key==='class'||((key==='c1'||key==='c2')&&key!==c))&&!g.querySelector('a.on')) g.open=false});
+})();</script></nav>
+<main><div class="crumb">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</div><article><h1 id="추가-실습-허깅페이스-모델을-ollama로-실행하기">추가 실습 — 허깅페이스 모델을 Ollama로 실행하기</h1>
+<p>오늘 허깅페이스에서 받아 본 모델(GGUF 파일)을 <strong>내 실습 서버의 Ollama</strong>에 올려 직접 돌려 봅니다. 순서는 다른 실습과 같습니다. <strong>목표 → 명령 → 화면 예시 → 읽는 법 → 바꿔 보기 → 막히면.</strong> 화면 예시는 2026-12-14 수업 서버(실습 서버 CPU 4코어 · 메모리 15GB)에서 실제로 돌린 값입니다.</p>
+<p><strong>공용 GPU는 쓰지 않습니다.</strong> 내 서버에서 CPU로 도는 연습용 Ollama(포트 11500)를 켭니다. 과정 2 모듈 3에서 nier-mini를 등록하는 바로 그 Ollama입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>방법</th>
+<th>언제</th>
+<th>명령 모양</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. 허깅페이스에서 바로</td>
+<td>인터넷이 될 때 · 저장소에 GGUF가 있을 때</td>
+<td><code>ollama run hf.co/사용자/저장소:양자화</code></td>
+</tr>
+<tr>
+<td>B. 받은 GGUF 파일 등록</td>
+<td>파일을 이미 받았을 때 · <strong>폐쇄망</strong></td>
+<td><code>Modelfile</code> 의 <code>FROM 파일</code> → <code>ollama create</code></td>
+</tr>
+<tr>
+<td>C. 원본(safetensors) 가져오기</td>
+<td>GGUF가 없을 때</td>
+<td><code>FROM 모델폴더</code> → <code>ollama create --quantize q4_K_M</code> (이 실습에서는 하지 않음)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="실습-h-0-연습용-ollama-켜기-3분-jupyterlab-터미널">실습 H-0. 연습용 Ollama 켜기 (3분 · JupyterLab 터미널)</h3>
+<p><strong>목표</strong> — 내 서버에 나만 쓰는 Ollama를 하나 띄웁니다.</p>
+<pre><code>export OLLAMA_HOST=127.0.0.1:11500 OLLAMA_MODELS=~/offline_lab/ollama_models CUDA_VISIBLE_DEVICES=&quot;&quot;
+mkdir -p $OLLAMA_MODELS
+nohup ollama serve &gt; ~/offline_lab/ollama_연습.log 2&gt;&amp;1 &amp;
+sleep 3; ollama list
+</code></pre>
+<p><strong>화면 예시</strong></p>
+<pre><code>NAME    ID    SIZE    MODIFIED
+</code></pre>
+<p><strong>읽는 법</strong> — 빈 목록이 나오면 켜진 것입니다. <code>OLLAMA_HOST</code> 는 「어느 Ollama에 말을 걸지」, <code>OLLAMA_MODELS</code> 는 「모델 파일을 어디에 둘지」입니다. <strong>터미널을 새로 열면 첫 줄(<code>export …</code>)을 다시 붙여 넣습니다.</strong></p>
+<hr />
+<h3 id="실습-h-1-허깅페이스에서-바로-받아-실행하기-5분-방법-a">실습 H-1. 허깅페이스에서 바로 받아 실행하기 (5분 · 방법 A)</h3>
+<p><strong>목표</strong> — 모델 이름 앞에 <code>hf.co/</code> 를 붙이면 허깅페이스의 GGUF 저장소를 그대로 받아 실행합니다.</p>
+<pre><code>ollama run hf.co/LiquidAI/LFM2.5-230M-GGUF:F16 &quot;대한민국의 수도는? 한 문장으로.&quot; --verbose
+</code></pre>
+<p><strong>화면 예시</strong> (받기 약 20초 · 0.46GB)</p>
+<pre><code>pulling manifest
+...
+success
+대한민국의 수도는 서울시입니다.
+eval count:           12 token(s)
+eval rate:            64.96 tokens/s
+</code></pre>
+<p><strong>읽는 법</strong></p>
+<ul>
+<li><code>:F16</code> 자리가 <strong>양자화 태그</strong>입니다. 비우면 저장소에 있는 <code>Q4_K_M</code> 을 먼저 고릅니다. 저장소의 「Files」 탭에 있는 파일 이름 끝(Q4_K_M · Q8_0 · F16 …)을 그대로 씁니다</li>
+<li><code>eval rate</code> = 초당 만든 토큰 수. 2.3억(230M) 파라미터라 CPU에서도 빠릅니다</li>
+<li>채팅 형식(템플릿)은 GGUF 안에 든 정보를 보고 Ollama가 알아서 고릅니다</li>
+</ul>
+<p><strong>바꿔 보기</strong> — 같은 저장소의 다른 양자화로 받아 크기와 속도를 견줍니다: <code>ollama run hf.co/LiquidAI/LFM2.5-230M-GGUF:Q4_K_M "…" --verbose</code> → <code>ollama list</code> 의 SIZE 비교</p>
+<hr />
+<h3 id="실습-h-2-받아-둔-gguf-파일을-등록하기-10분-방법-b-폐쇄망-방식">실습 H-2. 받아 둔 GGUF 파일을 등록하기 (10분 · 방법 B · 폐쇄망 방식)</h3>
+<p><strong>목표</strong> — 파일 하나를 <code>Modelfile</code> 로 Ollama에 등록합니다. 인터넷 없는 곳에서 쓰는 방법이고, 과정 2의 반입 실습과 같은 흐름입니다.</p>
+<p><strong>① 내가 받은 GGUF 찾기</strong> — 허깅페이스에서 받은 파일은 <code>~/.cache/huggingface/hub/</code> 아래에 있습니다.</p>
+<pre><code>find ~/.cache/huggingface/hub -name &quot;*.gguf&quot; -exec ls -lhL {} \;
+</code></pre>
+<p>받은 것이 없으면 예시 파일을 하나 받습니다(LG AI연구원 EXAONE 4.0 1.2B, 1.4GB · 약 30초).</p>
+<pre><code>mkdir -p ~/offline_lab/gguf &amp;&amp; cd ~/offline_lab/gguf
+curl -L -o EXAONE-4.0-1.2B-Q8_0.gguf https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-1.2B-GGUF/resolve/main/EXAONE-4.0-1.2B-Q8_0.gguf
+</code></pre>
+<p><strong>② Modelfile 쓰고 등록하기</strong></p>
+<pre><code>cd ~/offline_lab/gguf
+cat &gt; Modelfile_exaone &lt;&lt;'END'
+FROM ./EXAONE-4.0-1.2B-Q8_0.gguf
+PARAMETER temperature 0
+END
+ollama create exaone4-1.2b -f Modelfile_exaone
+ollama run exaone4-1.2b &quot;대한민국의 수도는? 한 문장으로.&quot; --verbose
+</code></pre>
+<p>내가 받은 파일이면 <code>FROM</code> 뒤에 ①에서 찾은 경로를 그대로 붙여 넣습니다(<code>FROM /home/lab/.cache/huggingface/hub/models--…/snapshots/…/파일.gguf</code>).</p>
+<p><strong>화면 예시</strong></p>
+<pre><code>writing manifest
+success
+&lt;/think&gt;
+
+대한민국의 수도는 서울입니다.
+eval count:           129 token(s)
+eval rate:            21.73 tokens/s
+</code></pre>
+<p><strong>③ 무엇이 등록됐나 보기</strong></p>
+<pre><code>ollama list
+ollama show exaone4-1.2b
+</code></pre>
+<pre><code>  Model
+    architecture        exaone4
+    parameters          1.3B
+    quantization        Q8_0
+    template source     gguf_chat_template
+  Capabilities
+    thinking  ...
+</code></pre>
+<p><strong>읽는 법</strong></p>
+<ul>
+<li><code>ollama create</code> 는 파일을 <strong>복사</strong>해 Ollama 저장소(<code>OLLAMA_MODELS</code>)에 넣습니다. 원래 파일은 지워도 실행됩니다</li>
+<li><code>architecture</code> = 모델 구조. <strong>Ollama가 아는 구조여야 실행됩니다</strong></li>
+<li>EXAONE 4.0 은 「생각하는(thinking)」 모델이라 답 전에 생각 토큰을 만듭니다 → <code>eval count</code> 129개 중 대부분이 생각. 같은 질문에도 H-1보다 토큰이 많고 느립니다</li>
+<li><code>PARAMETER temperature 0</code> = 같은 질문에 같은 답(모듈 5에서 다룰 내용)</li>
+</ul>
+<p><strong>바꿔 보기</strong></p>
+<ul>
+<li>Modelfile 에 <code>SYSTEM "원문에 없는 내용은 「원문에 없음」이라고 답한다."</code> 한 줄을 넣고 <code>ollama create</code> 를 다시 → 답이 달라지는지</li>
+<li>H-1 · H-2 두 모델에 같은 질문 세 개를 넣고 정확도 · 속도를 워크시트 메모 칸에 적기</li>
+</ul>
+<hr />
+<h3 id="어떤-파일을-고를까-내-서버에서-돌아가는-크기">어떤 파일을 고를까 — 내 서버에서 돌아가는 크기</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>파일 크기(GGUF)</th>
+<th>실습 서버(CPU 4코어 · 메모리 15GB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>~3GB</td>
+<td>잘 돎(1~4B 모델 4~8비트)</td>
+</tr>
+<tr>
+<td>3~8GB</td>
+<td>느리지만 돎(7~12B 4비트) — 한 문장에 수십 초</td>
+</tr>
+<tr>
+<td>10GB 이상</td>
+<td>메모리가 모자라 실행되지 않음(26B · 31B 등)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>파일 크기 ≈ 실행에 드는 메모리</strong>(모듈 4의 「파라미터 × 정밀도 바이트」). 모델 이름의 B(십억)와 양자화 태그로 먼저 짐작합니다</li>
+<li>디스크도 봅니다: <code>df -h ~</code> — 큰 파일을 여러 개 받으면 실습 서버 디스크가 찹니다</li>
+<li><strong>업무에 쓸 모델은</strong> 원 개발사(공식 조직) 저장소 · 라이선스 · 모델 카드를 먼저 봅니다(모듈 1). 이름에 <code>Uncensored</code> · <code>abliterated</code> 가 붙은 것은 안전장치를 일부러 뺀 개인 변형판이라 기관 업무용 후보에서 뺍니다</li>
+</ul>
+<hr />
+<h3 id="막히면">막히면</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>화면</th>
+<th>이유 · 할 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>could not connect to ollama server</code></td>
+<td>새 터미널이라 <code>export …</code> 가 빠짐 → H-0 첫 줄을 다시. 그래도 안 되면 <code>nohup ollama serve …</code> 줄을 다시</td>
+</tr>
+<tr>
+<td><code>unknown model architecture</code> · <code>unsupported</code></td>
+<td>이 Ollama(0.40.21)가 그 모델 구조를 모름. 아주 새로 나온 구조의 모델은 안 될 수 있음 → 다른 모델로</td>
+</tr>
+<tr>
+<td>파일 이름에 <code>imatrix</code> · <code>mmproj</code></td>
+<td><strong>모델 본체가 아님</strong>(imatrix = 양자화할 때 쓰는 보조 자료, mmproj = 그림 입력용 부품). 같은 저장소에서 <code>Q4_K_M</code> 같은 이름의 본체 파일을 받음</td>
+</tr>
+<tr>
+<td><code>pull</code> 이 멈추거나 실패</td>
+<td>인터넷이 막힌 상태(수요일 오후부터는 일부러 막음) → 방법 B(이미 받은 파일 등록)</td>
+</tr>
+<tr>
+<td>답이 아주 느림 · 멈춘 것 같음</td>
+<td>CPU라 정상. 8GB 넘는 파일이면 메모리 부족 → 작은 파일로</td>
+</tr>
+<tr>
+<td><code>no space left on device</code></td>
+<td>디스크 참 → 아래 「정리」</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="정리-실습-뒤">정리 (실습 뒤)</h3>
+<pre><code>ollama list                       # 등록한 모델
+ollama rm exaone4-1.2b            # 필요 없는 모델 지우기
+du -sh ~/.cache/huggingface ~/offline_lab/ollama_models
+</code></pre>
+<ul>
+<li>연습용 Ollama는 켜 둬도 됩니다(과정 2에서 다시 씀). 끄려면 <code>pkill -u $USER -f "ollama serve"</code></li>
+<li>허깅페이스에서 받은 원본은 <code>~/.cache/huggingface/hub/models--…</code> 폴더째 지울 수 있습니다. <strong>내가 받은 것만</strong> 지웁니다</li>
+</ul>
+<hr />
+<p>참고: <a href="https://huggingface.co/docs/hub/en/ollama">Hugging Face — Use Ollama with any GGUF Model on Hugging Face Hub</a> · <a href="https://docs.ollama.com/import">Ollama — Importing a model</a></p></article>
+<footer>원고·그림 원본은 강사 저장소에서 관리합니다 · 실습 숫자 가운데 「강사 PC 시험값」은 실습 서버 값과 다를 수 있습니다</footer></main>
+<script src="assets/site.js"></script>
+</body></html>
