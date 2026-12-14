@@ -57,6 +57,7 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:6
 .nav2 button{border:1px solid var(--acc);background:var(--bg);color:var(--acc);border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}.nav2 button.pri{background:var(--acc);color:#fff}.nav2 button:disabled{opacity:.35;cursor:default}
 .nav2 span{color:var(--sub);font-size:14px}
 .fill{background:var(--acc-s);color:var(--acc-d);border-radius:3px;padding:0 2px}
+.figs{margin:20px auto 0}.figs details{border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}.figs summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:17px;color:var(--acc-d)}.figs .in{padding:0 16px 16px;display:flex;flex-direction:column;gap:18px}.figs figure{margin:0}.figs img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.figs figcaption{font-size:14px;color:var(--sub);margin-top:4px}
 footer{color:var(--sub);font-size:13px;border-top:1px solid var(--line);padding:16px 0 40px}
 @media (max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:none}.toc .list{display:none}.meth{grid-template-columns:1fr}.bar .t{font-size:14px}}
 @media print{.bar,.toc,.nav2,.copy{display:none}.lay{display:block}.step{break-inside:avoid}}
@@ -129,6 +130,7 @@ var home=nav.querySelector('a.home'); home?home.parentNode.insertBefore(box,home
 <div class="meth"><div><b>A. 바로 받아 실행</b>인터넷 O · 저장소에 GGUF<br><code>ollama run hf.co/사용자/저장소:태그</code></div>
 <div><b>B. 받은 파일 등록</b>파일이 있을 때 · 폐쇄망<br><code>FROM 파일.gguf</code> → <code>ollama create</code></div>
 <div><b>C. 원본 가져오기</b>GGUF가 없을 때(오늘은 안 함)<br><code>FROM 폴더</code> → <code>--quantize q4_K_M</code></div></div></div></header>
+<div class="wrap figs"><details open><summary>먼저 그림으로 — Hugging Face 사용법과 연결 방식 (3장)</summary><div class="in"><figure><a href="assets/img/c1_21.png" target="_blank" rel="noopener"><img src="assets/img/c1_21.png" alt="Hub 한 장 — 조직/이름 · 저장소 안 파일 · 모델 카드에서 볼 네 가지" loading="lazy"></a><figcaption>그림 C1-21 · Hub 한 장 — 조직/이름 · 저장소 안 파일 · 모델 카드에서 볼 네 가지 (누르면 크게)</figcaption></figure><figure><a href="assets/img/c1_22.png" target="_blank" rel="noopener"><img src="assets/img/c1_22.png" alt="연결하는 다섯 길 — 브라우저 · 파이썬 · hf 명령 · Ollama · 주소, 토큰과 받기 조건" loading="lazy"></a><figcaption>그림 C1-22 · 연결하는 다섯 길 — 브라우저 · 파이썬 · hf 명령 · Ollama · 주소, 토큰과 받기 조건 (누르면 크게)</figcaption></figure><figure><a href="assets/img/c1_23.png" target="_blank" rel="noopener"><img src="assets/img/c1_23.png" alt="받은 파일은 어디에(캐시) · 폐쇄망으로 옮기는 길" loading="lazy"></a><figcaption>그림 C1-23 · 받은 파일은 어디에(캐시) · 폐쇄망으로 옮기는 길 (누르면 크게)</figcaption></figure></div></details></div>
 <div class="wrap lay">
 <aside class="toc">
 <div class="vals"><h3>내 값</h3><div class="d">바꾸면 아래 명령에 바로 들어갑니다(이 브라우저에만 저장).</div>
