@@ -138,6 +138,9 @@ pre .c{color:#8b949e}
 .box.exp{background:var(--soft)}
 .box.wait{background:var(--warnbg)}
 .box.read{background:var(--acc-s)}
+.box.pred{background:var(--warnbg)}
+.box.chal{background:var(--acc2-s)}
+.integ{border-left:4px solid var(--acc2);background:var(--acc2-s);border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:15px}.integ b.h{color:var(--acc2);margin-right:6px}
 .box .h{font-weight:700;font-size:13px;display:block;margin-bottom:2px}
 .box ul{margin:2px 0 0;padding-left:18px}
 .teach{border:1px dashed var(--chk);background:var(--chkbg);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:14px}
@@ -302,10 +305,12 @@ function stepHtml(m,s,i,cur){const k=s.kind||'do';const KN={listen:'듣기',do:'
  if(s.screens&&s.screens.length)h+='<div class="scr"><em>지금 화면</em>'+s.screens.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>';
  if(s.detail)h+='<div>'+inl(s.detail)+'</div>';
  if(s.do&&s.do.length)h+='<ol class="do">'+s.do.map(d=>'<li>'+(d.sc?'<b class="sc">'+esc(d.sc)+'</b>':'')+inl(d.t)+'</li>').join('')+'</ol>';
+ if(s.predict)h+='<div class="box pred"><span class="h">먼저 짐작 — 돌리기 전에</span>'+inl(s.predict)+'</div>';
  (s.cmds||[]).forEach(c=>h+=cmd(c));
  if(s.wait)h+='<div class="box wait"><span class="h">기다리는 시간</span>'+inl(s.wait)+'</div>';
  if(s.expect)h+='<div class="box exp"><span class="h">이렇게 나오면 됩니다</span>'+(Array.isArray(s.expect)?list(s.expect):inl(s.expect))+'</div>';
  if(s.read)h+='<div class="box read"><span class="h">읽는 법</span>'+(Array.isArray(s.read)?list(s.read):inl(s.read))+'</div>';
+ if(s.challenge)h+='<div class="box chal"><span class="h">빨리 끝났다면 — 한 걸음 더</span>'+list(s.challenge)+'</div>';
  if(!D._student&&s.teacher)h+='<div class="teach"><b>강사</b> '+inl(s.teacher)+'</div>';
  if(k==='listen'&&!s.detail&&!s.do)h+='<div style="color:var(--sub)">듣는 단계입니다. 강사 화면을 봅니다.</div>';
  return h+'</div></div>'}
@@ -337,6 +342,7 @@ function modView(n){const m=D.modules.find(x=>x.no===n);const idx=D.modules.inde
  if(m.goals&&m.goals.length)h+='<div class="goals"><b>마치면</b> '+m.goals.map(inl).join(' · ')+'</div>';
  h+=conceptCard(m);
  h+='<div class="grid3"><div class="card soft"><div class="lab">왜</div>'+inl(m.why)+'</div><div class="card soft"><div class="lab">남는 것</div>'+inl(m.keep)+'</div><div class="card soft"><div class="lab">순서</div>'+inl(m.order)+'</div></div>';
+ if(m.integ)h+='<div class="integ"><b class="h">기관 통합으로 보면</b>'+inl(m.integ)+'</div>';
  h+='<div class="layout"><div>';
  const S=m.steps;let cur=Math.min(state.step[n]||0,S.length-1);
  if(state.mode==='one'){h+='<div class="nav2"><button id="pv"'+(cur?'':' disabled')+'>◀ 이전 단계</button><span>단계 '+(cur+1)+' / '+S.length+'</span><button class="pri" id="nx">'+(cur<S.length-1?'다음 단계 ▶':(idx<D.modules.length-1?'다음 모듈 ▶':'처음 화면 ▶'))+'</button></div><div class="pstep"><i style="width:'+(100*(cur+1)/S.length)+'%"></i></div>'+stepHtml(m,S[cur],cur,true)}
