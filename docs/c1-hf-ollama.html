@@ -53,7 +53,7 @@ details.stk{margin-top:10px;border:1px solid var(--line);border-radius:8px}detai
 details.stk div{padding:0 12px 10px}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--soft)}
 textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit;font-size:14px;background:var(--bg);color:var(--fg)}
-.nav2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 14px}
+.nav2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px;position:sticky;top:52px;z-index:6;background:var(--bg);padding:8px 0;box-shadow:0 6px 8px -8px rgba(0,0,0,.25)}
 .nav2 button{border:1px solid var(--acc);background:var(--bg);color:var(--acc);border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}.nav2 button.pri{background:var(--acc);color:#fff}.nav2 button:disabled{opacity:.35;cursor:default}
 .nav2 span{color:var(--sub);font-size:14px}
 .fill{background:var(--acc-s);color:var(--acc-d);border-radius:3px;padding:0 2px}
@@ -249,7 +249,7 @@ function render(){var n=S.length,d=S.filter(function(_,i){return st.done[i]}).le
   m='<div class="nav2"><button id="pv"'+(c?'':' disabled')+'>◀ 이전</button><span>단계 '+(c+1)+' / '+n+' · '+PH[S[c].p]+'</span><button class="pri" id="nx"'+(c<n-1?'':' disabled')+'>다음 ▶</button></div>'+stepHtml(S[c],c,true);
  } else m=S.map(function(s,i){return stepHtml(s,i,false)}).join('');
  document.getElementById('main').innerHTML=m;bind()}
-function go(i){st.cur=Math.max(0,Math.min(S.length-1,i));save();render();if(st.mode==='all'){var e=document.getElementById('s'+i);if(e)e.scrollIntoView({block:'start'});scrollBy(0,-60)}else scrollTo(0,document.querySelector('.lay').offsetTop-60)}
+function go(i){st.cur=Math.max(0,Math.min(S.length-1,i));save();render();if(st.mode==='all'){var e=document.getElementById('s'+i);if(e)e.scrollIntoView({block:'start'});scrollBy(0,-60)}else{var c=document.querySelector('.step.cur'),nb=document.querySelector('.nav2');if(c&&nb){var want=nb.getBoundingClientRect().bottom+8,top=c.getBoundingClientRect().top;if(top<want)scrollBy(0,top-want)}}}
 function bind(){[].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){go(+b.dataset.go)}});
  var pv=document.getElementById('pv'),nx=document.getElementById('nx');if(pv)pv.onclick=function(){go(st.cur-1)};if(nx)nx.onclick=function(){go(st.cur+1)};
  [].forEach.call(document.querySelectorAll('[data-ok]'),function(c){c.onchange=function(){st.done[c.dataset.ok]=c.checked;save();var y=scrollY;render();scrollTo(0,y);if(c.checked&&st.mode==='one'&&st.cur<S.length-1)setTimeout(function(){go(st.cur+1)},350)}});

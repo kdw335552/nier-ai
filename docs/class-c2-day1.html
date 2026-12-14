@@ -152,7 +152,7 @@ pre .c{color:#8b949e}
 .box ul{margin:2px 0 0;padding-left:18px}
 .teach{border:1px dashed var(--chk);background:var(--chkbg);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:14px}
 .teach b{color:var(--chk)}
-.nav2{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}
+.nav2{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;position:sticky;top:45px;z-index:6;background:var(--bg);padding:8px 0;box-shadow:0 6px 8px -8px rgba(0,0,0,.25)}
 .nav2 button{border:1px solid var(--acc);background:var(--bg);color:var(--acc);border-radius:999px;padding:7px 18px;font-weight:700}
 .nav2 button.pri{background:var(--acc);color:#fff}
 .nav2 button:disabled{opacity:.35;cursor:default}
@@ -378,9 +378,11 @@ function render(){track();nowText();
  document.querySelectorAll('[data-me]').forEach(i=>i.oninput=()=>{const me=store.get('me',{});me[i.dataset.me]=i.value;store.set('me',me)});
  document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{const t=b.dataset.copy;const ok=()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>fallback(t,ok));else fallback(t,ok)});
- const pv=$('#pv'),nx=$('#nx');if(pv)pv.onclick=()=>{const n=+state.view.slice(1);state.step[n]=Math.max(0,(state.step[n]||0)-1);save();render();scrollTo(0,$('main').offsetTop-50)};
- if(nx)nx.onclick=()=>{const n=+state.view.slice(1);const m=D.modules.find(x=>x.no===n);const c=state.step[n]||0;if(c<m.steps.length-1){state.step[n]=c+1;save();render();scrollTo(0,$('main').offsetTop-50)}else{const i=D.modules.indexOf(m);go(i<D.modules.length-1?'m'+D.modules[i+1].no:'home')}}}
+ const pv=$('#pv'),nx=$('#nx');if(pv)pv.onclick=()=>{const n=+state.view.slice(1);state.step[n]=Math.max(0,(state.step[n]||0)-1);save();render();keepStep()};
+ if(nx)nx.onclick=()=>{const n=+state.view.slice(1);const m=D.modules.find(x=>x.no===n);const c=state.step[n]||0;if(c<m.steps.length-1){state.step[n]=c+1;save();render();keepStep()}else{const i=D.modules.indexOf(m);go(i<D.modules.length-1?'m'+D.modules[i+1].no:'home')}}}
 function fallback(t,ok){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+/* 한 단계씩: 이전 · 다음을 눌러도 화면이 튀지 않게 — 단추 줄은 위에 붙어 있고, 새 단계의 머리가 단추 줄 밑에 가려질 때만 그만큼 올림 */
+function keepStep(){const st=document.querySelector('.step.cur'),nb=$('.nav2');if(!st||!nb)return;const want=nb.getBoundingClientRect().bottom+8,top=st.getBoundingClientRect().top;if(top<want)scrollBy(0,top-want)}
 function go(v){state.view=v;state.jump=null;save();render();scrollTo(0,0)}
 $('#bHome').onclick=()=>go('home');$('#bAll').onclick=()=>{state.mode='all';save();render()};$('#bOne').onclick=()=>{state.mode='one';save();render()};
 const hv=location.hash.slice(1);if(/^m\d+$/.test(hv)&&D.modules.some(m=>'m'+m.no===hv))state.view=hv;
