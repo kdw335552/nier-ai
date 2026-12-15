@@ -684,6 +684,8 @@ python course2/70_rag_ask.py --q &quot;가상 저수지의 내년 녹조 예산�
 <ul>
 <li>결과: <code>results/운영_점검표.md</code> — 자동 점검(Ollama·반입 모델·GPU 메모리·디스크·벡터DB·이틀간 결과 표) + 정기 점검 표 + 적용 계획 칸</li>
 <li>GPU 메모리는 <strong>공용 GPU 서버</strong>의 값을 읽어 옵니다(내 서버에는 GPU가 없음)</li>
+<li>GPU에 올라간 모델 줄에는 nier-llm 이 <code>qwen3:4b-instruct = nier-llm</code> 으로 보입니다 — 같은 모델 파일로 등록해 GPU 에는 한 번만 올라갑니다</li>
+<li>다시 돌려도 3절(내가 쓴 계획)은 지워지지 않고 1 · 2절만 새로 씁니다</li>
 <li>기대 결과(참고 환경): 7개 항목 모두 「정상」 — Ollama 0.40.5, GPU에 nier-llm(2.3GB), 벡터DB docs_300(44조각)·docs_800(15조각), 이틀간 결과 표 6/6. 수업 서버(12-12)에서도 Ollama 0.40.22 · 벡터DB 44 · 15조각 · 결과 표 6/6으로 모든 항목 「정상」</li>
 </ul>
 <h3 id="실습-8-b-업무-적용-계획서-25분">실습 8-B. 업무 적용 계획서 (25분)</h3>
