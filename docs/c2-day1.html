@@ -344,7 +344,12 @@ python course2/10_import_plan.py --add exaone3.5:7.8b     # 바꿔 보기: 후�
 </ul>
 <h3 id="2-1-번들-만들기-강사-시연-20분">2-1. 번들 만들기 — 강사 시연 (20분)</h3>
 <p>인터넷 쪽에서 강사가 번들을 만드는 과정을 화면으로 보여 줍니다.</p>
-<pre><code class="language-bash">python course2/bundle_make.py --tamper     # [강사] 수강생 서버에는 미리 만들어 둠(/opt/lab/bundle)
+<pre><code class="language-bash"># [강사] t01 터미널 · 인터넷 필요(점심 아웃바운드 막기 전) · 수강생 서버에는 미리 만들어 둔 /opt/lab/bundle 이 있음
+B=~/bundle_만들기_시연 &amp;&amp; mkdir -p $B/models $B/wheels $B/docs
+cp /opt/lab/bundle/models/Modelfile_qwen2.5_1.5b-instruct $B/models/ &amp;&amp; ls -lh /opt/lab/bundle/models/   # ① 모델 원본(GGUF) · 실행 설정
+python -m pip download -q -d $B/wheels chromadb==1.5.9 pypdf==7.1.0 &amp;&amp; ls $B/wheels | wc -l          # ② 휠 — 의존 패키지까지 80여 개
+cp ~/lab/course2/data/docs/r* $B/docs/                                                                 # ③ 문서
+cd $B &amp;&amp; find . -type f ! -name MANIFEST.sha256 -exec sha256sum {} + &gt; MANIFEST.sha256 &amp;&amp; head -3 MANIFEST.sha256   # ④ 파일마다 지문
 </code></pre>
 <ol>
 <li>Ollama가 받아 둔 모델 원본(GGUF)을 꺼내고, 실행 설정(Modelfile)을 함께 적습니다 — 공용 서버용 두 개(생성·임베딩)와 <strong>수강생 등록 연습용 하나</strong>(qwen2.5:1.5b-instruct)</li>
@@ -493,8 +498,9 @@ python course2/20_bundle_view.py --show models/Modelfile_qwen2.5_1.5b-instruct  
 <h3 id="3-2-실패-원인-찾기-강사-시연-15분">3-2. 실패 원인 찾기 — 강사 시연 (15분)</h3>
 <p>강사가 번들에서 휠 하나를 빼고 다시 설치해 실패 화면을 보여 줍니다.</p>
 <pre><code class="language-bash"># [강사] 시연용 복사본에서
+python -m venv ~/venv_시연                      # 빈 가상환경 — 수업용 파이썬에는 chromadb 가 이미 있어 「이미 설치됨」으로 끝나므로
 mkdir -p ~/bundle_시연 &amp;&amp; cp -r /opt/lab/bundle/wheels ~/bundle_시연/ &amp;&amp; mv ~/bundle_시연/wheels/numpy-* /tmp/
-python -m pip install --no-index --find-links ~/bundle_시연/wheels chromadb
+~/venv_시연/bin/python -m pip install --no-index --find-links ~/bundle_시연/wheels chromadb
 # → ERROR: Could not find a version that satisfies the requirement numpy ...
 </code></pre>
 <p><strong>읽는 법</strong>: 오류 문장 속 패키지 이름(numpy)이 빠진 휠입니다. 폐쇄망에서는 이 이름을 적어 <strong>인터넷 쪽에서 받아 다시 반입</strong>해야 합니다 — 그래서 반입 전에 인터넷 쪽에서 같은 명령으로 미리 설치해 보는 것이 가장 확실한 점검입니다.</p>
