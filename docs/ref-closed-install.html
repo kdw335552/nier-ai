@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>참고 — 폐쇄망에 모델 설치·운영하기: 명령어로 한 단계씩 · 국립환경과학원 연구자 대상 AI 전문교육</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><button class="menu" aria-label="메뉴" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<a class="brand" href="index.html">국립환경과학원 연구자 대상 AI 전문교육</a><span class="upd">갱신 2026-12-14</span></header>
+<nav class="side"><a class="home" href="index.html">처음 화면</a>
+<details class="ng" data-g="class" open><summary class="grp">수업 진행 — 그날 켜 두기</summary>
+<a class="" href="class-c1-day1.html">12-14(월) 과정 1 · 1일차</a>
+<a class="" href="class-c1-day2.html">12-15(화) 과정 1 · 2일차</a>
+<a class="" href="class-c2-day1.html">12-16(수) 과정 2 · 1일차</a>
+<a class="" href="class-c2-day2.html">12-17(목) 과정 2 · 2일차</a>
+</details>
+<details class="ng" data-g="c1" open><summary class="grp">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</summary>
+<a class="" href="c1-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c1-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c1-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c1-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c1-worksheet.html">워크시트 (입력·저장)</a>
+<a class="" href="c1-hf-ollama.html">추가 실습 · HF 모델을 Ollama로</a>
+</details>
+<details class="ng" data-g="c2" open><summary class="grp">과정 2 · 폐쇄망 LLM 구축·활용 (12-16~17)</summary>
+<a class="" href="c2-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c2-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c2-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c2-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c2-worksheet.html">워크시트 (입력·저장)</a>
+</details>
+<details class="ng" data-g="ref" open><summary class="grp">참고</summary>
+<a class="" href="ref-kakaocloud.html">실습 환경을 카카오클라우드에 만든 방법</a>
+<a class="on" href="ref-closed-install.html">폐쇄망에 모델 설치·운영 — 명령어로 한 단계씩</a>
+<a class="" href="sources.html">출처 목록</a>
+</details>
+<style>
+.ng>summary.grp{cursor:pointer;list-style:none;border:0;background:none;padding:0;border-radius:0}.ng>summary.grp::-webkit-details-marker{display:none}
+.ng>summary.grp::before{content:"▾ ";font-size:11px}.ng:not([open])>summary.grp::before{content:"▸ "}
+.ng:not([open])>summary.grp::after{content:" — 펼치기";font-weight:400}
+.today{margin:10px 0 4px;border:1px solid var(--acc);border-radius:8px;padding:4px 4px 6px;background:var(--bg)}
+.today .grp{color:var(--acc)!important;margin-top:6px!important}
+.today a.now{font-weight:700}
+a.lk{color:var(--sub)!important;opacity:.55;cursor:not-allowed}a.lk:hover{background:none!important}a.lk .lkd{font-size:12px}
+</style><script>(function(){
+var nav=document.currentScript.parentNode, D={"2026-12-14": ["c1", 1, "12-14(월) 과정 1 · 1일차"], "2026-12-15": ["c1", 2, "12-15(화) 과정 1 · 2일차"], "2026-12-16": ["c2", 1, "12-16(수) 과정 2 · 1일차"], "2026-12-17": ["c2", 2, "12-17(목) 과정 2 · 2일차"]};
+var q=(location.search.match(/[?&]day=(\d{4}-\d{2}-\d{2})/)||[])[1];
+var n=new Date(), t=q||(n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2));
+/* 아직 안 온 날의 페이지는 메뉴에 보이되 열리지 않게(강사판 페이지에서는 잠그지 않음) */
+var LOCK=true, OPEN={c1:'2026-12-14',c2:'2026-12-16'};
+function when(h){var m=(h||'').split(/[?#]/)[0].split('/').pop().match(/^(?:class-|slides-)?(c[12])-(day([12])|map|labs|worksheet)\.html$/);
+ if(!m)return null;var base=OPEN[m[1]];if(m[3]!=='2')return base;return base.slice(0,8)+('0'+(+base.slice(8)+1)).slice(-2)}
+var cur0=location.pathname.split('/').pop()||'index.html', teach=/^instructor-/.test(cur0);
+function lock(a){var w=when(a.getAttribute('href'));if(!LOCK||teach||!w||w<=t||a.className.indexOf('lk')>=0)return;
+ a.className+=' lk';a.setAttribute('aria-disabled','true');a.title=w.slice(5).replace('-','/')+' 수업 날에 열립니다';
+ var s=document.createElement('span');s.className='lkd';s.textContent=' · '+w.slice(5).replace('-','/')+' 공개';a.appendChild(s)}
+function lockAll(){[].forEach.call(document.querySelectorAll('a[href]'),lock)}
+lockAll();document.addEventListener('DOMContentLoaded',lockAll);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var w=when(a.getAttribute('href'));
+ if(LOCK&&!teach&&w&&w>t){e.preventDefault();e.stopPropagation();lock(a)}},true);
+var d=D[t]; if(!d) return;
+var c=d[0], k=d[1], cur=location.pathname.split('/').pop()||'index.html', inst=/^instructor-/.test(cur);
+var L=[[(inst?'instructor-':'')+'class-'+c+'-day'+k+'.html','수업 진행 — 켜 두기','now'],[c+'-day'+k+'.html',k+'일차 안내 (모듈 · 명령)'],[c+'-map.html','개념 지도'],
+ [(inst?'instructor-':'')+c+'-labs.html','실습 안내서'],[c+'-worksheet.html','워크시트 (입력 · 저장)'],['slides-'+c+'-day'+k+'.html','발표 화면']];
+var box=document.createElement('div');box.className='today';
+box.innerHTML='<div class="grp">오늘 · '+d[2]+'</div>'+L.map(function(x){return '<a class="'+(x[2]||'')+(x[0]===cur?' on':'')+'" href="'+x[0]+'">'+x[1]+'</a>'}).join('');
+var home=nav.querySelector('a.home'); home?home.parentNode.insertBefore(box,home.nextSibling):nav.insertBefore(box,nav.firstChild);
+[].forEach.call(nav.querySelectorAll('details.ng'),function(g){var key=g.getAttribute('data-g');
+ if((key==='class'||((key==='c1'||key==='c2')&&key!==c))&&!g.querySelector('a.on')) g.open=false});
+})();</script></nav>
+<main><div class="crumb">참고</div><article><h1 id="참고-폐쇄망에-모델-설치운영하기-명령어로-한-단계씩">참고 — 폐쇄망에 모델 설치·운영하기: 명령어로 한 단계씩</h1><details class="toc" open><summary>이 페이지</summary><ol><li><a href="#a-인터넷-쪽-반입-꾸러미번들-만들기">A. 인터넷 쪽 — 반입 꾸러미(번들) 만들기</a></li><li><a href="#b-옮기기">B. 옮기기</a></li><li><a href="#c-폐쇄망-서버-설치와-운영">C. 폐쇄망 서버 — 설치와 운영</a></li><li><a href="#수업-실습-서버에서-따라-해-보기">수업 실습 서버에서 따라 해 보기</a></li><li><a href="#자주-막히는-곳">자주 막히는 곳</a></li></ol></details>
+<figure><a href="assets/img/c2_16.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c2_16.png" alt="그림 R-2. 반입 준비(인터넷 쪽) → 매체 → 폐쇄망 서버 설치·운영" loading="lazy"></a><figcaption>그림 R-2. 반입 준비(인터넷 쪽) → 매체 → 폐쇄망 서버 설치·운영</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>어디서</th>
+<th>하는 일</th>
+<th>수업 스크립트</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A-1 ~ A-6</td>
+<td>인터넷이 되는 PC</td>
+<td>모델 · 패키지 · 실행 파일 · 문서를 한 폴더에 모으고 해시(지문)를 찍어 묶음</td>
+<td><code>bundle_make.py</code>(강사 준비)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>반입 매체</td>
+<td>승인받은 매체로 옮기고 기록</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C-1</td>
+<td>폐쇄망 서버</td>
+<td>해시 검증</td>
+<td><code>21_hash_verify.py</code></td>
+</tr>
+<tr>
+<td>C-2 ~ C-4</td>
+<td>폐쇄망 서버</td>
+<td>Ollama · 파이썬 패키지 설치, 모델 등록</td>
+<td><code>31_offline_install.py</code></td>
+</tr>
+<tr>
+<td>C-5</td>
+<td>폐쇄망 서버</td>
+<td>동작 확인</td>
+<td><code>32_install_check.py</code> · <code>40_api_call.py</code></td>
+</tr>
+<tr>
+<td>C-6</td>
+<td>폐쇄망 서버</td>
+<td>운영(상태 · 로그 · 교체 · 지우기)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>두 쪽의 조건을 맞춥니다.</strong> 인터넷 쪽 PC와 폐쇄망 서버의 <strong>운영체제 · CPU 종류(x86_64) · 파이썬 버전</strong>이 같아야 받아 간 패키지 파일이 그대로 깔립니다. 다르면 A-3의 「다른 서버용으로 받기」를 씁니다.</p>
+<hr />
+<h2 id="a-인터넷-쪽-반입-꾸러미번들-만들기">A. 인터넷 쪽 — 반입 꾸러미(번들) 만들기</h2>
+<h3 id="a-1-번들-폴더">A-1. 번들 폴더</h3>
+<pre><code class="language-bash">B=~/bundle_$(date +%y%m%d)              # 예: ~/bundle_261216
+mkdir -p $B/models $B/wheels $B/bin $B/docs
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>폴더</th>
+<th>담는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>models/</code></td>
+<td>모델 원본(GGUF)과 Modelfile(실행 설정)</td>
+</tr>
+<tr>
+<td><code>wheels/</code></td>
+<td>파이썬 패키지와 의존 패키지 파일(.whl) + <code>requirements.txt</code></td>
+</tr>
+<tr>
+<td><code>bin/</code></td>
+<td>Ollama 실행 파일</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>함께 들일 문서</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a-2-모델-ollama-에서-받아-gguf-와-modelfile-꺼내기">A-2. 모델 — Ollama 에서 받아 GGUF 와 Modelfile 꺼내기</h3>
+<pre><code class="language-bash">ollama pull qwen2.5:1.5b-instruct                       # ① 인터넷 쪽 Ollama 로 받기
+ollama show --modelfile qwen2.5:1.5b-instruct | grep '^FROM'
+#   FROM /usr/share/ollama/.ollama/models/blobs/sha256-1837…   ← 실제 모델 파일(GGUF) 위치
+BLOB=$(ollama show --modelfile qwen2.5:1.5b-instruct | awk '/^FROM /{print $2; exit}')
+cp &quot;$BLOB&quot; $B/models/qwen2.5_1.5b.gguf                  # ② 모델 파일 복사(이름은 알아보기 쉽게)
+ollama show --modelfile qwen2.5:1.5b-instruct | grep -v '^#' \
+  | sed 's|^FROM .*|FROM ./qwen2.5_1.5b.gguf|' &gt; $B/models/Modelfile_qwen2.5_1.5b   # ③ 실행 설정
+head -3 $B/models/Modelfile_qwen2.5_1.5b &amp;&amp; ls -lh $B/models
+</code></pre>
+<ul>
+<li><strong>Modelfile</strong> 에는 대화 틀(TEMPLATE) · 멈춤 단어 · 기본값(PARAMETER)이 들어 있습니다. GGUF 만 들고 가면 답이 이상해질 수 있으니 <strong>둘을 꼭 함께</strong> 가져갑니다(실습 2-A ②)</li>
+<li><code>FROM</code> 을 <code>./파일이름.gguf</code> 로 바꾸는 까닭: 폐쇄망 서버에서는 blob 경로가 다르므로 Modelfile 옆의 파일을 가리키게 합니다</li>
+<li>임베딩 모델(<code>bge-m3</code>)도 같은 방법으로 꺼냅니다</li>
+<li>Hugging Face 에서 GGUF 파일을 직접 받은 경우에는 그 파일을 <code>models/</code> 에 두고, Modelfile 은 <code>FROM ./파일이름.gguf</code> 한 줄부터 시작합니다(대화 틀은 GGUF 안의 정보를 Ollama 가 읽음 — 과정 1 추가 실습 참고)</li>
+<li><strong>라이선스</strong>를 함께 적어 둡니다: <code>ollama show qwen2.5:1.5b-instruct --license | head -3</code></li>
+</ul>
+<h3 id="a-3-파이썬-패키지-의존-패키지까지-파일로-받기">A-3. 파이썬 패키지 — 의존 패키지까지 파일로 받기</h3>
+<pre><code class="language-bash">printf &quot;chromadb==1.5.9\npypdf==7.1.0\n&quot; &gt; $B/wheels/requirements.txt     # 버전을 고정
+python3 -m pip download -d $B/wheels -r $B/wheels/requirements.txt
+ls $B/wheels | wc -l          # 패키지 2개를 적었는데 파일은 85개 — 의존 패키지가 따라옴
+</code></pre>
+<p><strong>다른 서버용으로 받기</strong>(인터넷 쪽 PC와 폐쇄망 서버의 파이썬 · 운영체제가 다를 때) — 받을 대상을 직접 적습니다:</p>
+<pre><code class="language-bash">python3 -m pip download -d $B/wheels -r $B/wheels/requirements.txt \
+  --only-binary=:all: --python-version 3.12 \
+  --platform manylinux2014_x86_64 --platform manylinux_2_17_x86_64 \
+  --platform manylinux_2_27_x86_64 --platform manylinux_2_28_x86_64
+</code></pre>
+<h3 id="a-4-ollama-실행-파일">A-4. Ollama 실행 파일</h3>
+<pre><code class="language-bash">cd $B/bin
+curl -fsSLO https://ollama.com/download/ollama-linux-amd64.tar.zst    # 공식 문서의 수동 설치 파일
+zstd -d ollama-linux-amd64.tar.zst &amp;&amp; rm ollama-linux-amd64.tar.zst   # 폐쇄망에 zstd 가 없을 수 있어 미리 풀어 둠 → .tar
+ollama --version                                                       # 인터넷 쪽에서 쓴 버전을 기록
+</code></pre>
+<ul>
+<li>특정 버전이 필요하면 Ollama GitHub 의 Releases 에서 같은 이름의 파일을 받습니다</li>
+<li>GPU 서버라면 NVIDIA 드라이버도 폐쇄망 서버에 미리 있어야 합니다(이 꾸러미에는 넣지 않음 — 기관 표준 이미지 사용)</li>
+</ul>
+<h3 id="a-5-문서">A-5. 문서</h3>
+<pre><code class="language-bash">cp ~/자료/*.pdf ~/자료/*.txt $B/docs/
+</code></pre>
+<h3 id="a-6-지문해시-찍고-한-덩어리로-묶기">A-6. 지문(해시) 찍고 한 덩어리로 묶기</h3>
+<pre><code class="language-bash">cd $B
+find . -type f ! -name MANIFEST.sha256 -exec sha256sum {} + | sort -k2 &gt; MANIFEST.sha256
+wc -l MANIFEST.sha256 &amp;&amp; head -3 MANIFEST.sha256
+printf '만든날: %s\nollama: %s\npython: %s\n' &quot;$(date '+%F %R')&quot; &quot;$(ollama --version | tail -1)&quot; &quot;$(python3 -V)&quot; &gt; 번들정보.txt
+cd .. &amp;&amp; tar cf $(basename $B).tar $(basename $B)          # 모델은 이미 압축돼 있어 tar 로 묶기만
+sha256sum $(basename $B).tar | tee $(basename $B).tar.sha256   # 바깥 해시 — 반입 신청서에 적는 값
+</code></pre>
+<ul>
+<li><code>MANIFEST.sha256</code> = 파일마다의 지문 목록(안쪽 해시). <code>.tar.sha256</code> = 꾸러미 전체의 지문(바깥 해시)</li>
+<li>바깥 해시는 <strong>매체와 따로</strong>(메일 · 문서) 전달합니다. 같은 매체에 넣으면 누가 둘 다 바꿀 수 있습니다</li>
+</ul>
+<hr />
+<h2 id="b-옮기기">B. 옮기기</h2>
+<ul>
+<li>기관의 반입 절차(승인 · 악성코드 검사 · 기록)를 따릅니다. 실습 1-A 의 「반입 대상 목록」과 실습 4-C 체크리스트가 신청서 첨부가 됩니다</li>
+<li>옮긴 뒤 매체 안의 파일을 바로 쓰지 말고 서버 디스크로 복사한 다음 C-1 부터 합니다</li>
+</ul>
+<hr />
+<h2 id="c-폐쇄망-서버-설치와-운영">C. 폐쇄망 서버 — 설치와 운영</h2>
+<h3 id="c-1-해시-검증-실습-2-b-2-c">C-1. 해시 검증 (실습 2-B · 2-C)</h3>
+<pre><code class="language-bash">cd /data/import                                       # 반입 파일을 둔 곳(예)
+sha256sum -c bundle_261216.tar.sha256                 # ① 바깥 해시 — 꾸러미가 통째로 그대로인가
+tar xf bundle_261216.tar &amp;&amp; cd bundle_261216
+sha256sum -c --quiet MANIFEST.sha256 &amp;&amp; echo &quot;해시 모두 일치&quot;   # ② 안쪽 해시 — 파일 하나하나
+</code></pre>
+<p>바뀐 파일이 있으면 이렇게 나옵니다(12-15 확인):</p>
+<pre><code class="language-text">./docs/r01_대기질_연보_2025.txt: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+</code></pre>
+<p>→ <strong>반입을 멈추고 원본을 다시 받습니다.</strong> 바뀐 파일을 고쳐 쓰지 않습니다.</p>
+<h3 id="c-2-ollama-설치와-서비스-등록">C-2. Ollama 설치와 서비스 등록</h3>
+<pre><code class="language-bash">sudo tar -C /usr -xf bin/ollama-linux-amd64.tar          # /usr/bin/ollama 와 라이브러리가 풀림
+ollama --version
+sudo useradd -r -s /bin/false -U -m -d /usr/share/ollama ollama
+sudo usermod -a -G ollama $(whoami)
+sudo tee /etc/systemd/system/ollama.service &gt;/dev/null &lt;&lt;'UNIT'
+[Unit]
+Description=Ollama Service
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/ollama serve
+User=ollama
+Group=ollama
+Restart=always
+RestartSec=3
+Environment=&quot;OLLAMA_HOST=0.0.0.0:11434&quot;
+Environment=&quot;OLLAMA_NUM_PARALLEL=4&quot;
+Environment=&quot;OLLAMA_MAX_LOADED_MODELS=2&quot;
+Environment=&quot;OLLAMA_KEEP_ALIVE=-1&quot;
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now ollama
+systemctl is-active ollama &amp;&amp; curl -s http://127.0.0.1:11434/api/version
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>설정</th>
+<th>뜻</th>
+<th>수업 GPU 서버 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OLLAMA_HOST</code></td>
+<td>듣는 주소. <code>127.0.0.1</code> 이면 그 서버 안에서만, <code>0.0.0.0</code> 이면 기관 안 다른 PC 에서도</td>
+<td>GPU 마다 <code>127.0.0.1:11434~11437</code> (방화벽으로 실습 서버만 허용)</td>
+</tr>
+<tr>
+<td><code>OLLAMA_NUM_PARALLEL</code></td>
+<td>한 모델이 동시에 함께 계산하는 요청 수(실습 4-B)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>OLLAMA_MAX_LOADED_MODELS</code></td>
+<td>메모리에 함께 올려 두는 모델 수</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>OLLAMA_KEEP_ALIVE</code></td>
+<td>마지막 요청 뒤 메모리에 남겨 두는 시간(<code>-1</code> = 계속)</td>
+<td>-1</td>
+</tr>
+<tr>
+<td><code>OLLAMA_MODELS</code></td>
+<td>모델 저장 폴더(기본 <code>/usr/share/ollama/.ollama/models</code>). 큰 디스크로 옮길 때</td>
+<td>기본값</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>0.0.0.0</code> 으로 열면 서버 방화벽에서 <strong>기관 안 대역만</strong> 11434 를 허용합니다(예: <code>sudo ufw allow from 10.0.0.0/16 to any port 11434</code>)</li>
+<li>설정을 바꾼 뒤: <code>sudo systemctl daemon-reload &amp;&amp; sudo systemctl restart ollama</code></li>
+</ul>
+<h3 id="c-3-파이썬-패키지-인터넷-없이-설치-실습-3-b">C-3. 파이썬 패키지 — 인터넷 없이 설치 (실습 3-B)</h3>
+<pre><code class="language-bash">python3 -m venv ~/venv_llm                              # 패키지를 넣을 새 가상환경
+~/venv_llm/bin/python -m pip install --no-index --find-links wheels -r wheels/requirements.txt
+~/venv_llm/bin/python -c &quot;import chromadb, pypdf; print('import OK', chromadb.__version__, pypdf.__version__)&quot;
+</code></pre>
+<ul>
+<li><code>--no-index</code> = 인터넷 저장소를 아예 보지 않음, <code>--find-links wheels</code> = 이 폴더에서만 찾음</li>
+<li>하나라도 빠지면 이렇게 멈춥니다(실습 3-2 시연): <code>ERROR: Could not find a version that satisfies the requirement numpy&gt;=1.22.5</code> → 인터넷 쪽에서 A-3 을 다시 해 빠진 파일을 가져옵니다</li>
+</ul>
+<h3 id="c-4-모델-등록-실습-3-3">C-4. 모델 등록 (실습 3-3)</h3>
+<pre><code class="language-bash">cd models
+ollama create nier-mini -f Modelfile_qwen2.5_1.5b      # Modelfile 의 FROM ./…gguf 를 읽어 등록
+cd ..
+ollama list                                            # 이름 · 크기 확인
+ollama show nier-mini                                  # 구조 · 파라미터 · 양자화 · 대화 틀
+</code></pre>
+<ul>
+<li>이름은 기관에서 부를 이름으로 정합니다(수업 공용 서버는 <code>nier-llm</code>)</li>
+<li>등록이 끝나면 GGUF 원본은 Ollama 저장 폴더에 들어가므로 번들 폴더는 보관용으로 옮겨 둬도 됩니다</li>
+</ul>
+<h3 id="c-5-동작-확인-실습-3-c-4-a">C-5. 동작 확인 (실습 3-C · 4-A)</h3>
+<pre><code class="language-bash">ollama run nier-mini &quot;BOD를 한 문장으로 설명해 주세요&quot;
+curl -s http://127.0.0.1:11434/api/chat -d '{&quot;model&quot;:&quot;nier-mini&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;안녕&quot;}],&quot;stream&quot;:false}'
+curl -s http://127.0.0.1:11434/v1/chat/completions -H 'Content-Type: application/json' \
+  -d '{&quot;model&quot;:&quot;nier-mini&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;안녕&quot;}]}'      # OpenAI 호환 주소
+ollama ps                                              # 올라간 모델 · CPU/GPU · 남은 시간
+</code></pre>
+<p>다른 프로그램에서는 OpenAI 호환 주소로 부릅니다: <code>OpenAI(base_url="http://서버주소:11434/v1", api_key="ollama")</code> (키는 아무 글자).</p>
+<h3 id="c-6-운영">C-6. 운영</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>하고 싶은 것</th>
+<th>명령</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>지금 올라간 모델 · 메모리</td>
+<td><code>ollama ps</code> · GPU 서버는 <code>nvidia-smi</code></td>
+</tr>
+<tr>
+<td>서비스 상태 · 로그</td>
+<td><code>systemctl status ollama</code> · <code>journalctl -u ollama -n 50 --no-pager</code></td>
+</tr>
+<tr>
+<td>모델 미리 올리기(첫 질문이 느리지 않게)</td>
+<td><code>curl -s http://127.0.0.1:11434/api/generate -d '{"model":"nier-mini","prompt":"","keep_alive":-1}'</code></td>
+</tr>
+<tr>
+<td>메모리에서 내리기</td>
+<td><code>curl -s http://127.0.0.1:11434/api/generate -d '{"model":"nier-mini","keep_alive":0}'</code></td>
+</tr>
+<tr>
+<td>새 판으로 바꾸기 전에 지금 것을 남김</td>
+<td><code>ollama cp nier-mini nier-mini:v1</code> → 새 번들로 C-1 ~ C-4 → 문제가 있으면 <code>ollama cp nier-mini:v1 nier-mini</code></td>
+</tr>
+<tr>
+<td>모델 지우기</td>
+<td><code>ollama rm nier-mini:v1</code></td>
+</tr>
+<tr>
+<td>디스크 사용량</td>
+<td><code>sudo du -sh /usr/share/ollama/.ollama/models</code> · <code>df -h</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>모델 파일(blobs)을 <code>rm</code> 으로 직접 지우지 않습니다.</strong> 여러 이름이 같은 파일을 나눠 쓰기 때문에 다른 모델이 깨집니다. 반드시 <code>ollama rm</code> 으로 지웁니다</li>
+<li>새 모델 · 새 패키지가 필요할 때마다 <strong>A → B → C 를 처음부터</strong> 반복합니다. 폐쇄망 서버에서 인터넷을 잠깐 여는 일은 하지 않습니다</li>
+</ul>
+<hr />
+<h2 id="수업-실습-서버에서-따라-해-보기">수업 실습 서버에서 따라 해 보기</h2>
+<p>오후에는 실습 서버의 인터넷이 막혀 있으므로, A 단계의 「받기」 대신 서버에 이미 있는 반입 번들(<code>/opt/lab/bundle</code>)에서 복사합니다. 서비스 등록(C-2)은 하지 않고 실습용 Ollama(내 서버 11500)를 씁니다. 모두 내 홈 폴더 안에서만 합니다.</p>
+<pre><code class="language-bash"># A. 꾸러미 만들기(복사로 대신)
+B=~/반입연습 &amp;&amp; mkdir -p $B/models $B/wheels $B/docs
+cp /opt/lab/bundle/models/qwen2.5_1.5b-instruct.gguf /opt/lab/bundle/models/Modelfile_qwen2.5_1.5b-instruct $B/models/
+cp /opt/lab/bundle/wheels/* $B/wheels/ &amp;&amp; printf &quot;chromadb==1.5.9\npypdf==7.1.0\n&quot; &gt; $B/wheels/requirements.txt
+cp ~/lab/course2/data/docs/r0* $B/docs/
+cd $B &amp;&amp; find . -type f ! -name MANIFEST.sha256 -exec sha256sum {} + | sort -k2 &gt; MANIFEST.sha256 &amp;&amp; wc -l MANIFEST.sha256
+
+# C-1. 검증 — 그리고 일부러 하나 바꿔 보기
+sha256sum -c --quiet MANIFEST.sha256 &amp;&amp; echo &quot;해시 모두 일치&quot;
+echo 변조 &gt;&gt; docs/r01*; sha256sum -c --quiet MANIFEST.sha256      # FAILED 한 줄이 나오면 정상
+
+# C-3. 패키지
+python -m venv ~/venv_반입연습
+~/venv_반입연습/bin/python -m pip install -q --no-index --find-links wheels -r wheels/requirements.txt
+~/venv_반입연습/bin/python -c &quot;import chromadb, pypdf; print('import OK')&quot;
+
+# C-4 · C-5. 모델 — 실습용 Ollama(11500)에 내 이름으로
+export OLLAMA_HOST=127.0.0.1:11500
+mkdir -p ~/offline_lab/ollama_models
+curl -s $OLLAMA_HOST/api/version || (OLLAMA_MODELS=~/offline_lab/ollama_models nohup ollama serve &gt; ~/offline_lab/ollama.log 2&gt;&amp;1 &amp;) ; sleep 3
+cd models &amp;&amp; ollama create my-mini -f Modelfile_qwen2.5_1.5b-instruct &amp;&amp; cd ..
+ollama list &amp;&amp; ollama run my-mini &quot;폐쇄망을 한 문장으로&quot;
+curl -s http://$OLLAMA_HOST/v1/chat/completions -H 'Content-Type: application/json' -d '{&quot;model&quot;:&quot;my-mini&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;안녕&quot;}]}'
+
+# 정리 — 내 것만
+ollama rm my-mini
+rm -rf ~/반입연습 ~/venv_반입연습
+</code></pre>
+<ul>
+<li>실습용 Ollama(11500)는 모듈 3 의 <code>31_offline_install.py --only model</code> 이 켜 둡니다. 꺼져 있으면 위의 <code>nohup ollama serve</code> 줄이 켭니다</li>
+<li>공용 GPU 서버(11434~11437)에는 등록하지 않습니다 — 강사만 관리합니다</li>
+</ul>
+<h2 id="자주-막히는-곳">자주 막히는 곳</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>증상</th>
+<th>원인</th>
+<th>해결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sha256sum: … FAILED</code></td>
+<td>옮기는 중 바뀌었거나 다른 판</td>
+<td>반입 멈춤 → 원본 다시(C-1)</td>
+</tr>
+<tr>
+<td><code>Could not find a version that satisfies …</code></td>
+<td>의존 패키지 파일이 빠짐 · 파이썬/OS 가 다름</td>
+<td>인터넷 쪽에서 A-3 다시(필요하면 <code>--platform</code> 지정)</td>
+</tr>
+<tr>
+<td><code>ollama create</code> 가 <code>no such file</code></td>
+<td>Modelfile 의 <code>FROM</code> 경로가 인터넷 쪽 blob 경로 그대로</td>
+<td><code>FROM ./파일이름.gguf</code> 로 바꾸고 Modelfile 이 있는 폴더에서 실행</td>
+</tr>
+<tr>
+<td>답에 이상한 기호 · 끝없이 이어짐</td>
+<td>GGUF 만 가져오고 Modelfile(대화 틀 · 멈춤 단어)을 빠뜨림</td>
+<td>인터넷 쪽에서 <code>ollama show --modelfile</code> 로 다시 꺼냄(A-2 ③)</td>
+</tr>
+<tr>
+<td><code>could not connect to ollama</code></td>
+<td>서비스가 꺼짐 · 주소가 다름</td>
+<td><code>systemctl status ollama</code> · <code>OLLAMA_HOST</code> 확인</td>
+</tr>
+<tr>
+<td>첫 질문만 유난히 느림</td>
+<td>모델을 메모리에 올리는 시간</td>
+<td>C-6 「미리 올리기」 · <code>OLLAMA_KEEP_ALIVE=-1</code></td>
+</tr>
+<tr>
+<td>다른 PC 에서 안 불림</td>
+<td><code>OLLAMA_HOST=127.0.0.1</code> 이거나 방화벽</td>
+<td><code>0.0.0.0:11434</code> + 기관 안 대역만 허용(C-2)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<ul>
+<li>확인: 12-15 수업 실습 서버(Ubuntu 24.04 · Python 3.12.3 · Ollama 0.40.x)에서 A-2 · A-3(두 방식 모두 85개) · A-6 · C-1(일치 · 변조 FAILED) · C-3 · C-4 · C-5 · C-6(<code>cp</code> · <code>rm</code>)을 순서대로 실행. A-4 의 내려받기와 C-2 의 서비스 등록은 실습 서버에 이미 설치돼 있어 실행하지 않았고, 명령은 Ollama 공식 Linux 설치 문서를 따름</li>
+<li>그림 R-2: Mermaid 로 그림(원본 <code>그림/_생성기/c2_16.mmd</code>)</li>
+<li>출처: Ollama Linux 설치 문서 <a href="https://docs.ollama.com/linux">https://docs.ollama.com/linux</a></li>
+</ul></article>
+<footer>원고·그림 원본은 강사 저장소에서 관리합니다 · 실습 숫자 가운데 「강사 PC 시험값」은 실습 서버 값과 다를 수 있습니다</footer></main>
+<script src="assets/site.js"></script>
+</body></html>
