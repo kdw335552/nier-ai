@@ -181,6 +181,7 @@ footer{color:var(--sub);font-size:13px;border-top:1px solid var(--line);margin-t
 @media (max-width:600px){.now{display:none}.bar .brand{font-size:13px}}
 @media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:40px minmax(0,1fr)}.side{position:static}.grid3{grid-template-columns:1fr}.track{grid-template-columns:repeat(3,1fr)!important}.hd h1{font-size:24px}}
 @media print{.bar,.tg,.home-b,.copy,.nav2{display:none}.side{position:static}}
+table.stbl{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}table.stbl th,table.stbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}table.stbl th{background:var(--soft)}
 </style>
 </head><body>
 <div class="bar"><div class="wrap">
@@ -337,6 +338,7 @@ function stepHtml(m,s,i,cur){const k=s.kind||'do';const KN={listen:'듣기',do:'
  if(s.what)h+='<div class="what"><span class="h">이번에 하는 것</span>'+inl(s.what)+'</div>';
  if(s.terms&&s.terms.length)h+='<div class="terms"><span class="h">새로 나오는 말</span><dl>'+s.terms.map(t=>'<dt>'+inl(t[0])+'</dt><dd>'+inl(t[1])+'</dd>').join('')+'</dl></div>';
  if(s.detail)h+='<div>'+inl(s.detail)+'</div>';
+ if(s.table&&s.table.length)h+='<div class="scroll"><table class="stbl"><thead><tr>'+s.table[0].map(x=>'<th>'+inl(x)+'</th>').join('')+'</tr></thead><tbody>'+s.table.slice(1).map(r=>'<tr>'+r.map(x=>'<td>'+inl(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  if(s.do&&s.do.length)h+='<ol class="do">'+s.do.map(d=>'<li>'+(d.sc?'<b class="sc">'+esc(d.sc)+'</b>':'')+inl(d.t)+'</li>').join('')+'</ol>';
  if(s.predict)h+='<div class="box pred"><span class="h">먼저 짐작 — 돌리기 전에</span>'+inl(s.predict)+'</div>';
  (s.cmds||[]).forEach(c=>h+=cmd(c));
