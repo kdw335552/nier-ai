@@ -186,10 +186,186 @@ ollama -v
 ollama list &amp;&amp; ollama run nier-mini &quot;폐쇄망을 한 문장으로&quot;
 </code></pre>
 <h2 id="4-vllm-리눅스-nvidia-gpu">4. vLLM — 리눅스 + NVIDIA GPU</h2>
-<h3 id="판-고르기가-먼저">판 고르기가 먼저</h3>
+<h3 id="판-고르기-gpu-드라이버-cuda-vllm-네-가지를-맞춘다">판 고르기 — GPU · 드라이버 · CUDA · vLLM 네 가지를 맞춘다</h3>
+<p>vLLM 휠과 이미지 안에는 <strong>PyTorch 와 CUDA 라이브러리가 함께 들어</strong> 있습니다. 그래서 「vLLM 최신판을 받는다」가 아니라, <strong>운영 서버의 GPU 와 드라이버에서 거꾸로 판을 고릅니다.</strong> 수업 서버는 T4 지만 기관 운영 서버는 A100 · H100 이나 그 이후 GPU 일 수 있으므로, 같은 순서로 다시 고릅니다.</p>
+<figure><a href="assets/img/c2_18.png" target="_blank" rel="noopener" title="크게 보기"><img src="assets/img/c2_18.png" alt="그림 R-3. vLLM 판을 고르는 순서 — GPU 와 드라이버에서 거꾸로" loading="lazy"></a><figcaption>그림 R-3. vLLM 판을 고르는 순서 — GPU 와 드라이버에서 거꾸로</figcaption></figure>
+<p><strong>① ② GPU 와 계산 능력</strong> — 계산 능력(compute capability)이 높을수록 쓸 수 있는 숫자 형식과 최적화가 늘어납니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>GPU</th>
+<th>세대</th>
+<th>계산 능력</th>
+<th>쓸 수 있는 형식 (요지)</th>
+<th>운영에서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T4 (수업 서버)</td>
+<td>Turing</td>
+<td>7.5</td>
+<td>fp16 · INT8 — <strong>bf16 안 됨</strong> → <code>--dtype half</code></td>
+<td>vLLM 이 지원하는 가장 낮은 칸</td>
+</tr>
+<tr>
+<td>A10 · A30 · <strong>A100</strong></td>
+<td>Ampere</td>
+<td>8.6 · 8.0 · 8.0</td>
+<td>fp16 · <strong>bf16</strong></td>
+<td>많은 모델이 bf16 으로 나와 그대로 띄움</td>
+</tr>
+<tr>
+<td>L4 · L40S</td>
+<td>Ada</td>
+<td>8.9</td>
+<td>bf16 · <strong>FP8</strong></td>
+<td>FP8 양자화로 메모리 · 속도 이득</td>
+</tr>
+<tr>
+<td><strong>H100</strong> · H200</td>
+<td>Hopper</td>
+<td>9.0</td>
+<td>bf16 · FP8</td>
+<td>대형 모델 · 여러 장 묶기(NVLink)</td>
+</tr>
+<tr>
+<td>B200 · GB200 · B300</td>
+<td>Blackwell</td>
+<td>10.0 · 10.0 · 10.3</td>
+<td>bf16 · FP8 · <strong>FP4</strong></td>
+<td><strong>CUDA 12.8 이상</strong> 필요</td>
+</tr>
+<tr>
+<td>RTX PRO 6000 Blackwell</td>
+<td>Blackwell</td>
+<td>12.0</td>
+<td>위와 같음</td>
+<td>같음</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>③ ④ 드라이버가 정하는 CUDA 상한</strong> — CUDA 판마다 필요한 드라이버 판이 있습니다(NVIDIA 공식 표, 리눅스).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>CUDA</th>
+<th>필요한 드라이버</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12.4</td>
+<td>550.54.14 이상</td>
+<td><strong>수업 서버(550.54.14)</strong></td>
+</tr>
+<tr>
+<td>12.8</td>
+<td>570.26 이상</td>
+<td>Blackwell 첫 지원 판</td>
+</tr>
+<tr>
+<td>12.9</td>
+<td>575.51.03 이상</td>
+<td></td>
+</tr>
+<tr>
+<td>13.0</td>
+<td>580.65.06 이상</td>
+<td>13.x 는 드라이버 580 이상. Maxwell · Pascal · Volta 지원을 뺌</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li>vLLM 휠에는 CUDA 라이브러리가 들어 있어 <strong>GPU 드라이버가 지원하는 CUDA 판</strong>에 맞아야 합니다. 최신 vLLM 은 CUDA 13 용으로 만들어져 드라이버 550(CUDA 12.4)에서는 돌지 않습니다</li>
-<li>그래서 수업 GPU 서버는 <strong>vLLM 0.8.5</strong>(PyTorch 2.6.0 + CUDA 12.4)로 고정했습니다. 이 판을 깔면 transformers 5.x 가 함께 깔려 맞지 않으므로 <strong>transformers 4.51.3</strong> 으로 맞춥니다(12-13 설치 때 확인)</li>
+<li>12.x 안에서는 드라이버가 525 이상이면 더 높은 12.x 로 만든 프로그램이 도는 경우가 있지만(부 판 호환), 기능에 따라 막힐 수 있어 <strong>운영에서는 표대로 맞추는 것</strong>을 권합니다</li>
+<li>폐쇄망 서버에서는 드라이버 올리기도 반입 · 재부팅이 필요한 일입니다. <strong>드라이버를 먼저 정하고</strong> 그 안에서 vLLM 판을 고릅니다</li>
+</ul>
+<p><strong>⑤ vLLM 판과 CUDA · PyTorch</strong> (vLLM 릴리스 노트 · 설치 문서)</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>vLLM</th>
+<th>기본 휠의 CUDA · PyTorch</th>
+<th>알아 둘 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0.8.5 (수업 서버)</strong></td>
+<td>CUDA 12.4 · PyTorch 2.6.0</td>
+<td>드라이버 550 에서 돎. T4 에서는 새 엔진(V1)을 못 써 예전 엔진(V0)으로 자동 전환. transformers 4.51.3 으로 맞춤</td>
+</tr>
+<tr>
+<td>0.9.0</td>
+<td><strong>CUDA 12.8</strong> · PyTorch 2.7</td>
+<td>CUDA 12.4 지원을 뺌 → 드라이버 570 이상 필요. Blackwell 최적화 시작. 0.9.x 는 transformers 4.54 미만</td>
+</tr>
+<tr>
+<td>0.10.0</td>
+<td>PyTorch 2.7.1</td>
+<td>예전 엔진(V0) 정리 시작</td>
+</tr>
+<tr>
+<td>0.11.0</td>
+<td>(CUDA 13 대응 시작)</td>
+<td><strong>예전 엔진(V0) 완전 제거</strong> — V1 하나만</td>
+</tr>
+<tr>
+<td>~ 0.32.0</td>
+<td>CUDA 12.9 판까지 제공</td>
+<td>0.32.0 이 CUDA 12.9 휠을 낸 마지막 판</td>
+</tr>
+<tr>
+<td>지금 최신</td>
+<td><strong>CUDA 13.0</strong> · 파이썬 3.11 ~ 3.14</td>
+<td>드라이버 580 이상. 지원 GPU 는 계산 능력 7.5 이상(T4 · A100 · H100 · B200 …)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>예: <strong>A100 + 드라이버 550</strong> 이면 CUDA 12.4 까지 → vLLM 0.8.5 대. <strong>A100 · H100 + 드라이버 570</strong> 이면 CUDA 12.8 → vLLM 0.9 이후 12.8 휠. <strong>H100 · B200 + 드라이버 580</strong> 이면 최신 vLLM(CUDA 13)</li>
+<li>판마다 쓸 수 있는 모델 종류도 다릅니다. <strong>새로 나온 모델은 새 vLLM 판</strong>이 필요할 때가 많아, 「쓰려는 모델 → 필요한 vLLM 판 → 필요한 CUDA → 필요한 드라이버」 순으로 거꾸로 확인하기도 합니다</li>
+</ul>
+<p><strong>⑥ 함께 고정</strong> — <code>requirements.txt</code> 에 판을 적어 둡니다(수업 서버 예).</p>
+<pre><code class="language-text">vllm==0.8.5
+transformers==4.51.3
+# 파이썬 3.12 · torch 2.6.0+cu124 (vllm 이 함께 깖)
+</code></pre>
+<p><strong>⑦ 반입 전 확인</strong> — 같은 종류의 GPU 와 같은 드라이버 판에서 한 번 띄워 보고, 번들 정보에 <strong>GPU · 드라이버 · CUDA · vLLM · PyTorch · transformers · 파이썬 판</strong>을 적습니다. 판 하나만 달라도 폐쇄망 안에서는 다시 받을 수 없습니다.</p>
+<p><strong>A100 · H100 이상에서 더 생각할 것</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>여러 장 묶기</td>
+<td>한 모델을 GPU 여러 장에 나눠 올림 — <code>--tensor-parallel-size 8</code>(8장). 같은 서버 안은 NVLink 가 빠름. GPU 사이 통신 라이브러리(NCCL)는 의존 패키지(nvidia-nccl)로 함께 받아짐</td>
+</tr>
+<tr>
+<td>형식</td>
+<td>A100 이상은 <code>--dtype bfloat16</code>(모델 기본값) 그대로. H100 · L40S 이상은 FP8 양자화 모델로 메모리를 줄일 수 있음</td>
+</tr>
+<tr>
+<td>한 장을 나눠 쓰기</td>
+<td>A100 · H100 은 MIG 로 GPU 한 장을 여러 칸으로 나눌 수 있음 — 칸마다 vLLM 하나</td>
+</tr>
+<tr>
+<td>메모리 몫</td>
+<td><code>--gpu-memory-utilization</code> 기본 0.9. 같은 GPU 에 다른 서비스가 없으면 그대로, 함께 쓰면 낮춤</td>
+</tr>
+<tr>
+<td>컨테이너</td>
+<td>이미지 태그가 판을 한꺼번에 고정해 줌(<code>vllm/vllm-openai:v0.8.5</code> 등). 이미지의 CUDA 를 호스트 드라이버가 지원해야 하는 것은 같음</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>그 밖의 수업 서버 메모</strong></p>
+<ul>
 <li>T4(계산 능력 7.5)는 bfloat16 을 못 써서 <code>--dtype half</code> 로 띄웁니다</li>
 <li>윈도에서는 vLLM 이 바로 돌지 않습니다(WSL 필요). 폐쇄망 운영 서버는 리눅스로 둡니다</li>
 </ul>
@@ -255,7 +431,12 @@ docker run --gpus all --ipc=host -p 8000:8000 -v /opt/vllm/models:/models \
 <tr>
 <td>vLLM 이 켜지다 CUDA 오류</td>
 <td>휠 · 이미지의 CUDA 판이 드라이버보다 높음</td>
-<td><code>nvidia-smi</code> 의 CUDA 판에 맞는 vLLM 판으로 다시 받기(수업: 0.8.5 · cu124)</td>
+<td>드라이버 표에서 상한을 보고 그 안의 vLLM 판으로 다시 받기(수업: 드라이버 550 → 0.8.5 · cu124)</td>
+</tr>
+<tr>
+<td><code>no kernel image is available</code> 류 오류</td>
+<td>그 GPU 의 계산 능력용으로 만든 부분이 없음(아주 새 GPU · 아주 옛 판)</td>
+<td>Blackwell 은 CUDA 12.8 이상 판, 옛 GPU 는 지원 목록(계산 능력 7.5 이상) 확인</td>
 </tr>
 <tr>
 <td><code>pip install --no-index</code> 가 <code>Could not find a version</code></td>
@@ -292,7 +473,8 @@ docker run --gpus all --ipc=host -p 8000:8000 -v /opt/vllm/models:/models \
 <hr />
 <ul>
 <li>확인: 12-16 수업 GPU 서버(gpu2)에서 버전 값(<code>vllm 0.8.5 · torch 2.6.0+cu124 · transformers 4.51.3</code> · 가상환경 7.9GB · 모델 폴더 3.8GB)과 <code>pip install --dry-run</code> 으로 설치될 패키지 156개를 확인. 같은 날 <strong>인터넷을 끊은 상태</strong>(네트워크 격리)에서 vLLM 서버가 45초 만에 준비되고 답하는 것, 등록된 Ollama 모델이 답하는 것, <code>ollama pull</code> 은 실패하는 것을 확인. 윈도 · 맥 설치와 방법 B(컨테이너)는 공식 문서를 따른 것으로 수업 서버에서 실행하지 않음</li>
-<li>출처: Ollama 설치 문서(Linux · Windows · macOS) <a href="https://docs.ollama.com/linux">https://docs.ollama.com/linux</a> · <a href="https://docs.ollama.com/windows">https://docs.ollama.com/windows</a> · <a href="https://docs.ollama.com/macos">https://docs.ollama.com/macos</a> · vLLM GPU 설치 문서 <a href="https://docs.vllm.ai/en/stable/getting_started/installation/gpu/">https://docs.vllm.ai/en/stable/getting_started/installation/gpu/</a></li>
+<li>출처: Ollama 설치 문서(Linux · Windows · macOS) <a href="https://docs.ollama.com/linux">https://docs.ollama.com/linux</a> · <a href="https://docs.ollama.com/windows">https://docs.ollama.com/windows</a> · <a href="https://docs.ollama.com/macos">https://docs.ollama.com/macos</a> · vLLM GPU 설치 문서 <a href="https://docs.vllm.ai/en/stable/getting_started/installation/gpu/">https://docs.vllm.ai/en/stable/getting_started/installation/gpu/</a> · vLLM 릴리스 노트(v0.9.0 · v0.10.0 · v0.11.0) <a href="https://github.com/vllm-project/vllm/releases">https://github.com/vllm-project/vllm/releases</a> · CUDA 13.0 릴리스 노트(드라이버 표) <a href="https://docs.nvidia.com/cuda/archive/13.0.0/cuda-toolkit-release-notes/">https://docs.nvidia.com/cuda/archive/13.0.0/cuda-toolkit-release-notes/</a> · GPU 계산 능력 표 <a href="https://developer.nvidia.com/cuda/gpus">https://developer.nvidia.com/cuda/gpus</a></li>
+<li>그림 R-3: Mermaid 로 그림(원본 <code>그림/_생성기/c2_18.mmd</code>)</li>
 </ul></article>
 <footer>원고·그림 원본은 강사 저장소에서 관리합니다 · 실습 숫자 가운데 「강사 PC 시험값」은 실습 서버 값과 다를 수 있습니다</footer></main>
 <script src="assets/site.js"></script>
