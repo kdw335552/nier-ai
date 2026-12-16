@@ -68,7 +68,7 @@ var home=nav.querySelector('a.home'); home?home.parentNode.insertBefore(box,home
 [].forEach.call(nav.querySelectorAll('details.ng'),function(g){var key=g.getAttribute('data-g');
  if((key==='class'||((key==='c1'||key==='c2')&&key!==c))&&!g.querySelector('a.on')) g.open=false});
 })();</script></nav>
-<main><div class="crumb">참고</div><article><h1 id="참고-ollama-pull-로-받은-모델을-번들로-전달하기-단계별">참고 — ollama pull 로 받은 모델을 번들로 전달하기 (단계별)</h1><details class="toc" open><summary>이 페이지</summary><ol><li><a href="#인터넷-쪽-받아서-번들로-만들기">인터넷 쪽 — 받아서 번들로 만들기</a></li><li><a href="#옮기기">옮기기</a></li><li><a href="#폐쇄망-쪽-검증하고-등록하기">폐쇄망 쪽 — 검증하고 등록하기</a></li><li><a href="#수업-실습-서버에서-시연할-때">수업 실습 서버에서 시연할 때</a></li><li><a href="#다른-방법-저장-폴더를-통째로-옮기기">다른 방법 — 저장 폴더를 통째로 옮기기</a></li></ol></details>
+<main><div class="crumb">참고</div><article><h1 id="참고-ollama-pull-로-받은-모델을-번들로-전달하기-단계별">참고 — ollama pull 로 받은 모델을 번들로 전달하기 (단계별)</h1><details class="toc" open><summary>이 페이지</summary><ol><li><a href="#인터넷-쪽-받아서-번들로-만들기">인터넷 쪽 — 받아서 번들로 만들기</a></li><li><a href="#옮기기">옮기기</a></li><li><a href="#폐쇄망-쪽-검증하고-등록하기">폐쇄망 쪽 — 검증하고 등록하기</a></li><li><a href="#주의-이름에-_-가-들어갈-때">주의 — 이름에 : · _ 가 들어갈 때</a></li><li><a href="#수업-실습-서버에서-시연할-때">수업 실습 서버에서 시연할 때</a></li><li><a href="#다른-방법-저장-폴더를-통째로-옮기기">다른 방법 — 저장 폴더를 통째로 옮기기</a></li></ol></details>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -161,6 +161,69 @@ ollama list &amp;&amp; ollama run nier-mini &quot;폐쇄망을 한 문장으로&
 <li>등록하면 GGUF 가 그 서버의 Ollama 저장 폴더로 다시 들어가고, <strong>내가 정한 이름</strong>(<code>nier-mini</code>)이 붙습니다</li>
 <li>수업 실습 3-3(<code>31_offline_install.py --only model</code>)이 이 명령입니다</li>
 </ul>
+<h2 id="주의-이름에-_-가-들어갈-때">주의 — 이름에 <code>:</code> · <code>_</code> 가 들어갈 때</h2>
+<p>모델 이름(<code>qwen2.5:1.5b-instruct</code>)에는 <code>:</code> 가 들어 있지만, <strong>파일 이름 · 꾸러미 이름에는 <code>:</code> 를 쓰지 않고 <code>_</code> 로 바꿉니다</strong>(③ 의 <code>qwen2.5_1.5b-instruct.gguf</code>). 12-16 수업 실습 서버에서 직접 시험한 결과입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>자리</th>
+<th><code>:</code> 를 쓰면 (실측)</th>
+<th>그래서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelfile 의 <code>FROM ./qwen2.5:1.5b.gguf</code></td>
+<td><strong><code>ollama create</code> 실패</strong> — <code>400 Bad Request: file path must be relative</code></td>
+<td>모델 파일 이름의 <code>:</code> → <code>_</code></td>
+</tr>
+<tr>
+<td><code>tar cf a:b.tar …</code></td>
+<td><code>Cannot connect to a</code> — <code>:</code> 앞을 다른 서버 이름으로 봄</td>
+<td>꾸러미 이름에 <code>:</code> 를 쓰지 않음(꼭 써야 하면 <code>--force-local</code>)</td>
+</tr>
+<tr>
+<td><code>scp qwen2.5:1.5b.gguf …</code></td>
+<td><code>:</code> 앞을 서버 이름으로 봄</td>
+<td>같음</td>
+</tr>
+<tr>
+<td>USB(exFAT) · Windows 로 옮기기</td>
+<td>Windows 는 파일 이름에 <code>:</code> 를 쓸 수 없음</td>
+<td>같음 — Ollama 도 Windows 에서는 <code>sha256-…</code> 처럼 <code>-</code> 를 씀</td>
+</tr>
+<tr>
+<td><code>sha256sum</code> 기록 · 검증</td>
+<td>문제없음</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ollama 모델 이름</strong> — <code>:</code> 는 「이름 : 태그」를 나누는 기호라 <strong>한 번만</strong> 씁니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>등록 이름</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>my_mini</code> · <code>my-mini:v1</code> · <code>my_mini:2026_12</code></td>
+<td>등록됨</td>
+</tr>
+<tr>
+<td><code>my:mini:x</code></td>
+<td><code>invalid model name</code></td>
+</tr>
+<tr>
+<td><code>내모델</code>(한글)</td>
+<td><code>invalid model name</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>sed</strong> — ④ 의 <code>sed 's|찾을 것|바꿀 것|'</code> 은 <code>:</code> · <code>_</code> 가 들어가도 그대로 바뀝니다. 조심할 글자는 바꿀 것 안의 <code>&amp;</code>(찾은 글자 전체로 바뀜) · <code>\</code> · 구분 기호로 쓴 <code>|</code> 입니다. 명령은 <strong>작은따옴표 <code>'…'</code></strong> 로 감쌉니다(백틱 <code>`…`</code> 은 안의 내용을 명령으로 실행해 버림).</p>
+<p><strong>셸 변수 뒤의 <code>_</code></strong> — <code>$B_시연</code> 은 <code>B_</code> 라는 변수로 읽혀 빈 값이 됩니다. 변수 바로 뒤에 <code>_</code> 를 붙일 때는 <code>${B}_시연</code> 으로 씁니다(이 페이지는 <code>$B/models</code> 처럼 <code>/</code> 로 이어 써서 문제없음).</p>
 <h2 id="수업-실습-서버에서-시연할-때">수업 실습 서버에서 시연할 때</h2>
 <ul>
 <li>실습 서버의 <code>ollama</code> 명령은 따로 정하지 않으면 <strong>공용 GPU 서버</strong>를 봅니다. ① ~ ④ 는 내 서버 안에 따로 켠 Ollama 에서 합니다</li>
@@ -182,7 +245,7 @@ export OLLAMA_HOST=127.0.0.1:11599
 <hr />
 <ul>
 <li>함께 보기: 「폐쇄망에 모델 설치·운영 — 명령어로 한 단계씩」(Ollama 설치 · 서비스 등록 · 운영까지)</li>
-<li>확인: 12-15 수업 실습 서버(Ubuntu 24.04 · Python 3.12.3 · Ollama 0.40.x)에서 ② · ③ · ④ · ⑤ · ⑥ · ⑧ · ⑨ 실행. ① 의 <code>ollama pull</code> 은 저장소 연결만 확인</li>
+<li>확인: 12-16 11:4x 수업 실습 서버(t01)에서 ① ~ ⑥ · ⑧ · ⑨ 를 그대로 다시 실행해 모두 정상(① 7초 · tar 1.1GB · 해시 모두 일치 · nier-mini 등록 · 답 확인). 처음 확인: 12-15 수업 실습 서버(Ubuntu 24.04 · Python 3.12.3 · Ollama 0.40.x)에서 ② · ③ · ④ · ⑤ · ⑥ · ⑧ · ⑨ 실행. ① 의 <code>ollama pull</code> 은 저장소 연결만 확인</li>
 </ul></article>
 <footer>원고·그림 원본은 강사 저장소에서 관리합니다 · 실습 숫자 가운데 「강사 PC 시험값」은 실습 서버 값과 다를 수 있습니다</footer></main>
 <script src="assets/site.js"></script>
