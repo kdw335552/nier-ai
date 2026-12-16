@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>참고 — 한국어 문서 변환기 kordoc 을 폐쇄망에 반입해 쓰기 · 국립환경과학원 연구자 대상 AI 전문교육</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><button class="menu" aria-label="메뉴" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<a class="brand" href="index.html">국립환경과학원 연구자 대상 AI 전문교육</a><span class="upd">갱신 2026-12-14</span></header>
+<nav class="side"><a class="home" href="index.html">처음 화면</a>
+<details class="ng" data-g="class" open><summary class="grp">수업 진행 — 그날 켜 두기</summary>
+<a class="" href="class-c1-day1.html">12-14(월) 과정 1 · 1일차</a>
+<a class="" href="class-c1-day2.html">12-15(화) 과정 1 · 2일차</a>
+<a class="" href="class-c2-day1.html">12-16(수) 과정 2 · 1일차</a>
+<a class="" href="class-c2-day2.html">12-17(목) 과정 2 · 2일차</a>
+</details>
+<details class="ng" data-g="c1" open><summary class="grp">과정 1 · Hugging Face 최신 모델 실습 (12-14~15)</summary>
+<a class="" href="c1-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c1-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c1-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c1-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c1-worksheet.html">워크시트 (입력·저장)</a>
+<a class="" href="c1-hf-ollama.html">추가 실습 · HF 모델을 Ollama로</a>
+</details>
+<details class="ng" data-g="c2" open><summary class="grp">과정 2 · 폐쇄망 LLM 구축·활용 (12-16~17)</summary>
+<a class="" href="c2-map.html">개념 지도 (먼저 보기)</a>
+<a class="" href="c2-labs.html">실습 안내서 (따라 하기)</a>
+<a class="" href="c2-day1.html">1일차 · 모듈 1~4</a>
+<a class="" href="c2-day2.html">2일차 · 모듈 5~8</a>
+<a class="" href="c2-worksheet.html">워크시트 (입력·저장)</a>
+</details>
+<details class="ng" data-g="ref" open><summary class="grp">참고</summary>
+<a class="" href="ref-kakaocloud.html">실습 환경을 카카오클라우드에 만든 방법</a>
+<a class="" href="ref-pull-bundle.html">ollama pull 로 받은 모델을 번들로 전달하기</a>
+<a class="" href="ref-closed-install.html">폐쇄망에 모델 설치·운영 — 명령어로 한 단계씩</a>
+<a class="" href="ref-runtime-offline.html">Ollama · vLLM 실행 도구를 운영체제별로 받아 쓰기</a>
+<a class="on" href="ref-kordoc-offline.html">한국어 문서 변환기 kordoc 을 폐쇄망에서 쓰기</a>
+<a class="" href="sources.html">출처 목록</a>
+</details>
+<style>
+.ng>summary.grp{cursor:pointer;list-style:none;border:0;background:none;padding:0;border-radius:0}.ng>summary.grp::-webkit-details-marker{display:none}
+.ng>summary.grp::before{content:"▾ ";font-size:11px}.ng:not([open])>summary.grp::before{content:"▸ "}
+.ng:not([open])>summary.grp::after{content:" — 펼치기";font-weight:400}
+.today{margin:10px 0 4px;border:1px solid var(--acc);border-radius:8px;padding:4px 4px 6px;background:var(--bg)}
+.today .grp{color:var(--acc)!important;margin-top:6px!important}
+.today a.now{font-weight:700}
+a.lk{color:var(--sub)!important;opacity:.55;cursor:not-allowed}a.lk:hover{background:none!important}a.lk .lkd{font-size:12px}
+</style><script>(function(){
+var nav=document.currentScript.parentNode, D={"2026-12-14": ["c1", 1, "12-14(월) 과정 1 · 1일차"], "2026-12-15": ["c1", 2, "12-15(화) 과정 1 · 2일차"], "2026-12-16": ["c2", 1, "12-16(수) 과정 2 · 1일차"], "2026-12-17": ["c2", 2, "12-17(목) 과정 2 · 2일차"]};
+var q=(location.search.match(/[?&]day=(\d{4}-\d{2}-\d{2})/)||[])[1];
+var n=new Date(), t=q||(n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2));
+/* 아직 안 온 날의 페이지는 메뉴에 보이되 열리지 않게(강사판 페이지에서는 잠그지 않음) */
+var LOCK=true, OPEN={c1:'2026-12-14',c2:'2026-12-16'};
+function when(h){var m=(h||'').split(/[?#]/)[0].split('/').pop().match(/^(?:class-|slides-)?(c[12])-(day([12])|map|labs|worksheet)\.html$/);
+ if(!m)return null;var base=OPEN[m[1]];if(m[3]!=='2')return base;return base.slice(0,8)+('0'+(+base.slice(8)+1)).slice(-2)}
+var cur0=location.pathname.split('/').pop()||'index.html', teach=/^instructor-/.test(cur0);
+function lock(a){var w=when(a.getAttribute('href'));if(!LOCK||teach||!w||w<=t||a.className.indexOf('lk')>=0)return;
+ a.className+=' lk';a.setAttribute('aria-disabled','true');a.title=w.slice(5).replace('-','/')+' 수업 날에 열립니다';
+ var s=document.createElement('span');s.className='lkd';s.textContent=' · '+w.slice(5).replace('-','/')+' 공개';a.appendChild(s)}
+function lockAll(){[].forEach.call(document.querySelectorAll('a[href]'),lock)}
+lockAll();document.addEventListener('DOMContentLoaded',lockAll);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var w=when(a.getAttribute('href'));
+ if(LOCK&&!teach&&w&&w>t){e.preventDefault();e.stopPropagation();lock(a)}},true);
+var d=D[t]; if(!d) return;
+var c=d[0], k=d[1], cur=location.pathname.split('/').pop()||'index.html', inst=/^instructor-/.test(cur);
+var L=[[(inst?'instructor-':'')+'class-'+c+'-day'+k+'.html','수업 진행 — 켜 두기','now'],[c+'-day'+k+'.html',k+'일차 안내 (모듈 · 명령)'],[c+'-map.html','개념 지도'],
+ [(inst?'instructor-':'')+c+'-labs.html','실습 안내서'],[c+'-worksheet.html','워크시트 (입력 · 저장)'],['slides-'+c+'-day'+k+'.html','발표 화면']];
+var box=document.createElement('div');box.className='today';
+box.innerHTML='<div class="grp">오늘 · '+d[2]+'</div>'+L.map(function(x){return '<a class="'+(x[2]||'')+(x[0]===cur?' on':'')+'" href="'+x[0]+'">'+x[1]+'</a>'}).join('');
+var home=nav.querySelector('a.home'); home?home.parentNode.insertBefore(box,home.nextSibling):nav.insertBefore(box,nav.firstChild);
+[].forEach.call(nav.querySelectorAll('details.ng'),function(g){var key=g.getAttribute('data-g');
+ if((key==='class'||((key==='c1'||key==='c2')&&key!==c))&&!g.querySelector('a.on')) g.open=false});
+})();</script></nav>
+<main><div class="crumb">참고</div><article><h1 id="참고-한국어-문서-변환기-kordoc-을-폐쇄망에-반입해-쓰기">참고 — 한국어 문서 변환기 kordoc 을 폐쇄망에 반입해 쓰기</h1><details class="toc" open><summary>이 페이지</summary><ol><li><a href="#1-바깥-연결이-필요한가">1. 바깥 연결이 필요한가</a></li><li><a href="#2-받아-갈-것">2. 받아 갈 것</a></li><li><a href="#3-반입-순서">3. 반입 순서</a></li><li><a href="#4-운영에서-정할-것">4. 운영에서 정할 것</a></li><li><a href="#5-자주-막히는-곳">5. 자주 막히는 곳</a></li></ol></details>
+<h2 id="1-바깥-연결이-필요한가">1. 바깥 연결이 필요한가</h2>
+<p>변환 자체(HWP · HWPX · DOCX · XLSX · PPTX · PDF → Markdown)는 <strong>모두 로컬</strong>에서 합니다. 바깥으로 나가는 곳은 아래뿐입니다(패키지 코드에서 확인).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>바깥 연결</th>
+<th>언제</th>
+<th>폐쇄망에서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AI 모델 받기</strong>(Hugging Face)</td>
+<td>그 기능을 <strong>처음 쓸 때 자동으로</strong> — 텍스트 OCR(약 18MB) · 수식 OCR(약 155MB) · 손글씨 · 개인정보 탐지 모델</td>
+<td><strong>인터넷 쪽에서 받아 반입</strong></td>
+</tr>
+<tr>
+<td><strong>설치 때 NuGet</strong></td>
+<td>리눅스 x64 에서 OCR 엔진(onnxruntime-node)이 GPU 용 파일을 받으려 함</td>
+<td>실패하면 npm 이 <strong>OCR 엔진을 조용히 빼고</strong> 설치를 끝냄 → 3절 ③ 으로 막음</td>
+</tr>
+<tr>
+<td><strong>npm 저장소</strong></td>
+<td>안내서의 <code>npx kordoc</code> · <code>npx -y kordoc setup</code> 은 실행 때마다 저장소를 봄</td>
+<td>설치된 파일을 직접 실행</td>
+</tr>
+<tr>
+<td>webhook 알림</td>
+<td><code>watch</code> 에 webhook 을 줬을 때만</td>
+<td>막힘 — 결과 폴더 감시로 대체</td>
+</tr>
+<tr>
+<td>PDF 로 그리기(<code>render</code> PDF)</td>
+<td>Chromium 필요(puppeteer-core 를 따로 설치)</td>
+<td>쓰려면 Chromium 도 반입. SVG · PNG · HTML 은 없이 됨</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong><code>KORDOC_OFFLINE=1</code></strong> 을 켜면 위의 바깥 통신을 모두 막고, 막힐 때 「폐쇄망 모드(KORDOC_OFFLINE)에서 차단됨 — <code>kordoc models --import</code> 하세요」라고 알려 줍니다</li>
+<li><strong><code>KORDOC_ROOT</code></strong> 는 MCP 로 쓸 때 열 수 있는 폴더를 제한합니다</li>
+</ul>
+<p><strong>인터넷을 끊은 상태에서 실행한 결과</strong>(12-16)</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>시험</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HWPX · DOCX · PDF</td>
+<td>제목 · 표 · 본문이 그대로 Markdown 으로</td>
+</tr>
+<tr>
+<td>PNG 스캔(OCR)</td>
+<td>「2025년 대기질 연보 요약 / PM2.5 연평균 농도는 18μg/m²입니다」 1초 — 원문 ㎍/㎥ 단위 기호는 조금 다르게 읽음</td>
+</tr>
+<tr>
+<td>수식 모델을 반입 안 하고 쓰려 할 때</td>
+<td>차단되고 반입 방법을 안내</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-받아-갈-것">2. 받아 갈 것</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>무엇</th>
+<th>크기(실측)</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node.js 실행 파일(20 이상, 예 <code>node-v22.x-linux-x64.tar.xz</code>)</td>
+<td>수십 MB</td>
+<td><code>kordoc serve</code>(HTTP 서버)는 Node 24.15 이상</td>
+</tr>
+<tr>
+<td>kordoc 설치 폴더(<code>node_modules</code> 포함)</td>
+<td>430MB</td>
+<td><strong>폐쇄망 서버와 같은 운영체제 · CPU 에서</strong> 만듦</td>
+</tr>
+<tr>
+<td>OCR 모델(<code>ppocr/det.onnx</code> · <code>rec_korean.onnx</code> · <code>rec_korean.yml</code>)</td>
+<td>18MB</td>
+<td>운영체제와 상관없음</td>
+</tr>
+<tr>
+<td>(필요하면) 수식 OCR 모델 · Chromium</td>
+<td>약 155MB · 수백 MB</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-반입-순서">3. 반입 순서</h2>
+<h3 id="인터넷-쪽">인터넷 쪽</h3>
+<p><strong>① Node.js 와 판 정하기</strong> — kordoc 판을 고정해 반입 목록에 적습니다(이 페이지는 <code>4.25.92</code>).</p>
+<p><strong>② 설치 폴더 만들기</strong> — 가장 중요한 단계</p>
+<pre><code class="language-bash">mkdir kordoc-app &amp;&amp; cd kordoc-app &amp;&amp; npm init -y
+ONNXRUNTIME_NODE_INSTALL=skip npm install kordoc@4.25.92
+ls node_modules | grep onnxruntime-node      # 반드시 있어야 함 — 없으면 OCR 이 안 됨
+npx kordoc --version                          # 4.25.92
+</code></pre>
+<ul>
+<li><code>ONNXRUNTIME_NODE_INSTALL=skip</code> 은 OCR 엔진의 GPU 용 추가 파일 받기를 건너뜁니다(CPU 용은 패키지에 들어 있음). 빼면 NuGet 에 못 닿을 때 OCR 엔진이 빠진 채 「설치 완료」가 됩니다 — 12-16 에 실제로 그렇게 됐습니다</li>
+<li>사진 처리(sharp) 등은 <strong>운영체제별 파일</strong>을 받습니다. 윈도에서 만든 폴더는 리눅스에서 못 씁니다</li>
+</ul>
+<p><strong>③ 모델 받아 내보내기</strong></p>
+<pre><code class="language-bash">export KORDOC_MODEL_CACHE=$PWD/cache
+npx kordoc check-ocr-models          # 텍스트 OCR 3개
+npx kordoc check-formula-models      # 수식 OCR 이 필요하면
+npx kordoc models --export ./models  # 반입용으로 내보내기
+</code></pre>
+<ul>
+<li>모델은 운영체제와 상관없습니다 — 12-16 에 노트북(윈도)에서 내보낸 모델을 리눅스에서 그대로 썼습니다</li>
+</ul>
+<p><strong>④ 묶기</strong> — <code>kordoc-app/</code> · <code>models/</code> · Node 파일을 한 폴더에 두고 <code>MANIFEST.sha256</code> → <code>tar</code> → 바깥 해시(「ollama pull 로 받은 모델을 번들로 전달하기」 ⑥ 과 같음). 실측 437MB.</p>
+<h3 id="폐쇄망-쪽">폐쇄망 쪽</h3>
+<p><strong>⑤ 해시 검증 · 풀기</strong></p>
+<pre><code class="language-bash">sha256sum -c bundle_kordoc.tar.sha256 &amp;&amp; tar xf bundle_kordoc.tar &amp;&amp; cd bundle_kordoc
+sha256sum -c --quiet MANIFEST.sha256 &amp;&amp; echo &quot;해시 모두 일치&quot;
+</code></pre>
+<p><strong>⑥ 설정 · 모델 넣기</strong></p>
+<pre><code class="language-bash">export KORDOC_OFFLINE=1                       # 바깥 통신 모두 차단
+export KORDOC_MODEL_CACHE=/opt/kordoc/cache   # 모델 위치(기본 ~/.cache/kordoc/models)
+export PATH=/opt/kordoc/kordoc-app/node_modules/.bin:$PATH
+kordoc models --import /opt/kordoc/models     # SHA-256 을 검증하며 넣음 → 「설치 완료 (3개)」
+kordoc models --status                        # verified: true
+</code></pre>
+<p><strong>⑦ 쓰기</strong> — <code>npx</code> 없이</p>
+<pre><code class="language-bash">kordoc 보고서.hwpx -o 보고서.md
+kordoc 스캔본.png                 # OCR
+</code></pre>
+<p><strong>⑧ MCP 로 쓸 때</strong> — <code>KORDOC_OFFLINE=1</code> 을 켠 채 <code>kordoc setup</code> 을 돌리면, <code>npx -y kordoc</code> 대신 <strong>설치된 <code>mcp.js</code> 를 직접 실행</strong>하도록 설정을 써 줍니다. <code>KORDOC_ROOT</code> 로 열 수 있는 폴더를 정합니다.</p>
+<h2 id="4-운영에서-정할-것">4. 운영에서 정할 것</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>판 올리기</td>
+<td>새 판마다 ② ~ ⑥ 반복. 모델도 판에 따라 바뀔 수 있어 다시 내보냄</td>
+</tr>
+<tr>
+<td>라이선스</td>
+<td>kordoc 은 MIT. 함께 쓰는 OCR 모델(PaddleOCR 등)의 라이선스도 반입 목록에</td>
+</tr>
+<tr>
+<td>다른 언어에서</td>
+<td>Python · Java SDK 는 따로 반입(이 페이지에서는 확인하지 않음)</td>
+</tr>
+<tr>
+<td>환경 변수</td>
+<td><code>KORDOC_OFFLINE=1</code> · <code>KORDOC_MODEL_CACHE</code> · <code>KORDOC_ROOT</code> 를 서비스 설정에 고정</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-자주-막히는-곳">5. 자주 막히는 곳</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>증상</th>
+<th>원인</th>
+<th>해결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>스캔 PDF · 이미지에서 글자가 안 나옴</td>
+<td>설치 때 OCR 엔진이 빠짐</td>
+<td>인터넷 쪽에서 <code>ONNXRUNTIME_NODE_INSTALL=skip</code> 으로 다시 설치 · <code>node_modules/onnxruntime-node</code> 확인</td>
+</tr>
+<tr>
+<td><code>폐쇄망 모드(KORDOC_OFFLINE)에서 차단됨: … 모델 다운로드</code></td>
+<td>그 기능의 모델을 반입 안 함</td>
+<td>인터넷 쪽 <code>check-…-models</code> → <code>models --export</code> → 반입 → <code>models --import</code></td>
+</tr>
+<tr>
+<td><code>npx kordoc</code> 가 멈추거나 실패</td>
+<td>npx 가 npm 저장소를 찾음</td>
+<td><code>node_modules/.bin/kordoc</code> 를 직접 실행(PATH 에 추가)</td>
+</tr>
+<tr>
+<td>리눅스에서 sharp · onnxruntime 오류</td>
+<td>다른 운영체제에서 만든 설치 폴더</td>
+<td>폐쇄망 서버와 같은 운영체제에서 ② 다시</td>
+</tr>
+<tr>
+<td><code>kordoc serve</code> 가 안 켜짐</td>
+<td>Node 판이 낮음</td>
+<td>Node 24.15 이상</td>
+</tr>
+<tr>
+<td>PDF 렌더 오류(Chromium)</td>
+<td>puppeteer-core · Chromium 없음</td>
+<td>SVG · PNG 로 그리거나 Chromium 반입 후 <code>PUPPETEER_EXECUTABLE_PATH</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<ul>
+<li>확인: 12-16 kordoc 4.25.92 · 리눅스 x64 · Node 22 에서 설치(node_modules 430MB), 노트북(윈도 · Node 22)에서 OCR 모델 3개(18MB) 내보내기, 인터넷을 끊은 상태에서 해시 검증 → <code>models --import</code> → HWPX · DOCX · PDF · PNG(OCR) 변환. 수업 서버에서는 실행하지 않음. 바깥 연결 목록은 npm 패키지 코드(모델 주소 · <code>assertNetworkAllowed</code> · <code>KORDOC_*</code> 환경 변수)에서 확인</li>
+<li>출처: kordoc 저장소 <a href="https://github.com/chrisryugj/kordoc">https://github.com/chrisryugj/kordoc</a> · npm 패키지 <code>kordoc@4.25.92</code> · onnxruntime-node 설치 스크립트(<code>script/install.js</code>)</li>
+</ul></article>
+<footer>원고·그림 원본은 강사 저장소에서 관리합니다 · 실습 숫자 가운데 「강사 PC 시험값」은 실습 서버 값과 다를 수 있습니다</footer></main>
+<script src="assets/site.js"></script>
+</body></html>
